@@ -38,7 +38,7 @@ test("AC-06 reversing sunrise keeps the button aligned and returns to the night 
   if (!start) throw new Error("Missing sun");
   await sun.click();
   await expectTheme(page, "light");
-  const result = await page.evaluate(async () => {
+  const result = await page.evaluate(() => {
     const button = document.querySelector("button.sun-toggle");
     const scene = document.querySelector(".scene");
     const disc = document.querySelector(".sun-position");
@@ -51,9 +51,9 @@ test("AC-06 reversing sunrise keeps the button aligned and returns to the night 
       );
     if (!travel?.effect) throw new Error("Missing sunrise");
     const duration = travel.effect.getTiming().duration;
-    while (travel.playState === "running" && Number(travel.currentTime) < 300) {
-      await new Promise(requestAnimationFrame);
-    }
+    // Hold one moment of the sunrise, so the comparison does not depend on the frame rate.
+    travel.pause();
+    travel.currentTime = 300;
     const before = button.getBoundingClientRect().top;
     const artwork = disc.getBoundingClientRect().top;
     button.click();
@@ -63,9 +63,7 @@ test("AC-06 reversing sunrise keeps the button aligned and returns to the night 
   expect(result.duration).toBe(1250);
   expect(result.before).toBeLessThan(start.y);
   expect(result.artwork).toBeCloseTo(result.before);
-  // Firefox reverses from the current moment, not from the last painted frame. A jump would be
-  // far larger than the distance covered in one frame.
-  expect(Math.abs(result.after - result.before)).toBeLessThan(3);
+  expect(result.after).toBeCloseTo(result.before, 1);
   await expectTheme(page, "dark");
   await expect.poll(() => sun.boundingBox()).toEqual(start);
 });
