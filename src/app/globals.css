@@ -53,6 +53,72 @@
     grid-template-rows: minmax(0, 1fr);
   }
 
+  .scene {
+    container: scene / size;
+    --sun-x: var(--sun-night-x);
+    --sun-y: var(--sun-night-y);
+  }
+
+  [data-theme="light"] .scene {
+    --sun-x: var(--sun-day-x);
+    --sun-y: var(--sun-day-y);
+  }
+
+  .sun-position {
+    position: absolute;
+    left: var(--sun-x);
+    top: var(--sun-y);
+    translate: -50% -50%;
+    width: var(--sun-hit);
+    height: var(--sun-hit);
+    display: grid;
+    place-items: center;
+  }
+
+  .sun-disc {
+    width: var(--sun-disc);
+    height: var(--sun-disc);
+    border-radius: 50%;
+    background: var(--sun-night);
+  }
+
+  .sun-day {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--sun-day);
+    opacity: 0;
+  }
+
+  [data-theme="light"] .sun-day {
+    opacity: 1;
+  }
+
+  .mountains {
+    --scene-edge: linear-gradient(
+      to right,
+      transparent,
+      var(--title) clamp(0px, 50vw - 600px, 16%),
+      var(--title) 63%,
+      transparent
+    );
+    scale: -1 1;
+    mask-image: var(--scene-edge), linear-gradient(var(--title) 63%, transparent);
+    mask-repeat: no-repeat;
+    mask-composite: intersect;
+  }
+
+  @variant split {
+    .mountains {
+      scale: none;
+      mask-image: var(--scene-edge);
+    }
+  }
+
+  .contour {
+    fill: none;
+    stroke: color-mix(in srgb, var(--title) 14%, transparent);
+  }
+
   .section-nav a {
     color: var(--quiet);
     transition: color var(--motion-nav);

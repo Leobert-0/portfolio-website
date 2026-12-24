@@ -769,6 +769,8 @@ Hover, focus:  brighten the label only; never move the active marker
 
 ```
 Scene:     container: scene / size; aspect ratio 2 / 1; right edge fades from 63% to 100%
+Edge masks (derived): soften the outer edge by the width of the page margin, capped at 16% of the artwork. The stacked band mirrors the horizontal mask and fades vertically from 63% to its bottom.
+Contours (derived): 1 SVG unit strokes use the contour color above. Coordinates are local to the 600 × 300 artwork.
 Split:     fills the space left under the contact links, up to 48cqw wide, anchored bottom left
 Stacked:   115px tall, mirrored, bottom edge fades out, 8px below the window edge (derived)
 Position:  --sun-night-x/y or --sun-day-x/y, measured to the center of the disc
