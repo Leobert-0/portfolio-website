@@ -30,6 +30,13 @@ for (const input of ["mouse", "keyboard", "touch"]) {
   });
 }
 
+test("AC-09 the résumé response carries the chosen file name", async ({ request }) => {
+  const response = await request.head(profile.resume.href);
+  expect(response.headers()["content-disposition"]).toBe(
+    `inline; filename="${profile.resume.downloadName}"`,
+  );
+});
+
 test("the profile links keep their labels, targets and keyboard focus at 320px", async ({
   page,
   browserName,

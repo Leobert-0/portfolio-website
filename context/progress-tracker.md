@@ -190,6 +190,7 @@ The current decisions in short. Details are in the two tables below.
 | 2026-12-25 | Run every browser test in Chromium, Firefox and WebKit | Item 15 asks for all three, and two of the defects appeared only in Firefox | playwright.config.ts, library-docs.md |
 | 2026-12-25 | Draft six thumbnails from public sources: the live Health Radar and Rhodesian sites, the owner's Atlag and Mirror Match repositories, and IronCore and Burial-DBMS run locally with their own sample data | Real screenshots without private data. The owner still approves each one | public/projects/, projects.ts |
 | 2026-12-25 | Render thumbnails on the server with `ProjectThumbnail`. A project marked `private` shows a lock instead of an image | The owner confirmed that ArgoNavis is exclusive to the company | ProjectThumbnail.tsx, ProjectsSection.tsx, ProjectEntry.tsx |
+| 2026-12-25 | Send the résumé's download name in a `Content-Disposition` header | On Vercel, the download was saved as `resume.pdf`, because its own header overrides the `download` attribute | next.config.ts, profile-actions.spec.ts, architecture.md, library-docs.md |
 
 ---
 
@@ -244,6 +245,7 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 
 ## Notes
 
+- 2026-12-25: Item 17. The owner connected Vercel, and `main` is live at the production address. The content check passes. The branch preview needs a Vercel login and sends `X-Robots-Tag: noindex`, so the browser tests could not open it. They ran against the public address instead. Everything passed there except the title and metadata tests, which need this branch, and the résumé file name, which is fixed here. On the local production build of this branch, Chromium passed 79 tests, Firefox 78 with one skipped, and WebKit 54 with 25 skipped. One WebKit spotlight test failed first, because it moved the mouse before the script started. The test now waits. After the merge, repeat the tests on the public address and check that the saved file is `Leobert-resume.pdf`.
 - 2026-12-25: The owner answered the item 16 questions. Three résumé lines were replaced in the PDF. A pixel comparison found changes only at those lines, all seven links kept their destinations, and the text extracts in the right order. The content check reports only the production URL. The suite now has 78 tests per browser: Chromium passed 78, Firefox 77 with one skipped, WebKit 53 with 25 skipped. Type checking, lint, nine unit tests and the static build passed.
 - 2026-12-25: Item 16 is prepared and waits for the owner. The page text was compared with the résumé and the owner notes, and all seven public links opened. Six thumbnails and descriptions are drafted, each delivered at 25 KB or less. The content check now reports three open items: the ArgoNavis image, its description and the production URL. One WebKit run of the AC-03 test at 1440px failed once. It did not fail again in 219 further attempts, or with fonts, images, scripts and styles delayed. Record a trace if it returns.
 

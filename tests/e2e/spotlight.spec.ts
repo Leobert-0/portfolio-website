@@ -62,8 +62,7 @@ test("AC-12 selection, scrolling and clicks pass through the fixed glow", async 
   await page.mouse.up();
   expect(await page.evaluate(() => window.getSelection()?.toString().length)).toBeGreaterThan(1);
   const glow = page.locator(".spotlight");
-  await page.mouse.move(80, 90);
-  await expect(glow).toHaveCSS("background-image", /at 80px 90px/);
+  await moveUntilFollowed(page, 80, 90);
   await page.mouse.wheel(0, 350);
   await expect
     .poll(() => page.locator("[data-scroll-surface]").evaluate((el) => el.scrollTop))

@@ -502,7 +502,7 @@ Read the computed `overflow-y` of the element marked `data-scroll-surface`. The 
 <a href="/resume.pdf" download={profile.resume.downloadName}>Download résumé</a>
 ```
 
-The `download` attribute works because the file is on the same site. Some mobile browsers open the PDF in a viewer instead and offer to save it there. Note what happens on a real phone in item 15.
+The `download` attribute works because the file is on the same site. A file name in the `Content-Disposition` response header takes priority over it, so `next.config.ts` sends the same name. Some mobile browsers open the PDF in a viewer instead and offer to save it there. Note what happens on a real phone in item 15.
 
 ### Track layout changes
 
