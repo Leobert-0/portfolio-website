@@ -198,7 +198,9 @@ Docs: https://nextjs.org/docs/messages/missing-data-scroll-behavior
 
 ### Metadata
 
-Export `metadata` from the root layout: title, description, `metadataBase` with the production URL, canonical URL and Open Graph fields. All values come from `src/content/site.ts`.
+Export the shared title, description and `metadataBase` from the root layout. Set the canonical URL and Open Graph fields in `page.tsx` so they apply only to the portfolio. All values come from `src/content/site.ts`.
+
+Next.js 16.5.3 can override a layout's image settings with a colocated `opengraph-image.png`. Until the production URL is set, use `images: []` on the page and the not-found route to prevent localhost image tags. The build can still warn about the missing base while resolving the image. Verify the final HTML.
 
 Docs: https://nextjs.org/docs/app/getting-started/metadata-and-og-images
 
@@ -210,7 +212,7 @@ Docs: https://nextjs.org/docs/app/api-reference/file-conventions/metadata
 
 ### Robots and sitemap
 
-`robots.ts` allows everything and points to the sitemap. `sitemap.ts` lists one URL. Preview deployments should not be indexed. Confirm how Vercel handles this in item 17.
+`robots.ts` allows everything. Once the production address is set, it points to the sitemap and `sitemap.ts` lists the single page. Preview deployments should not be indexed. Confirm how Vercel handles this in item 17.
 
 ### Not found page
 
