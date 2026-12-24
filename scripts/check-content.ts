@@ -37,9 +37,11 @@ if (hasFile("src/content/profile.ts")) {
 if (hasFile("src/content/projects.ts")) {
   const { projects } = await import("../src/content/projects.ts");
   for (const project of projects) {
-    const src = project.thumbnail?.src;
-    if (!src?.startsWith("/projects/") || !hasFile(join("public", src))) {
-      issues.add(`${project.id}: missing thumbnail ${src || "(no source)"}`);
+    if (project.thumbnail !== "private") {
+      const src = project.thumbnail?.src;
+      if (!src?.startsWith("/projects/") || !hasFile(join("public", src))) {
+        issues.add(`${project.id}: missing thumbnail ${src || "(no source)"}`);
+      }
     }
     for (const [kind, href] of Object.entries(project.links)) {
       if (typeof href !== "string" || !href.trim()) issues.add(`${project.id}: empty ${kind} link`);

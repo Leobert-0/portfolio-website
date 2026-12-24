@@ -2,7 +2,7 @@
 
 The list of components, what each one is responsible for, and its variants and states. Read this before building any component. If a similar one exists, use it or extend it with a variant. Never create a second component that does the same job.
 
-The page has a shared style foundation. `tests/e2e/accessibility.spec.ts` checks axe results, text contrast under the spotlight and the browser console in both themes and layouts. `keyboard-focus.spec.ts` checks every Tab stop, and `zoom-and-text-size.spec.ts` checks zoom and larger browser text. Use neutral thumbnail blocks while the project screenshots are missing.
+The page has a shared style foundation. `tests/e2e/accessibility.spec.ts` checks axe results, text contrast under the spotlight and the browser console in both themes and layouts. `keyboard-focus.spec.ts` checks every Tab stop, and `zoom-and-text-size.spec.ts` checks zoom and larger browser text. Private projects use a neutral thumbnail block with a lock icon.
 
 ---
 
@@ -74,7 +74,7 @@ Item 05 added four server components in `src/components/layout/`. All four take 
 
 - Root classes `min-w-0 scroll-mt-nav-clearance space-y-sections px-gutter pt-[26px] pb-panel-y split:scroll-mt-0 split:pt-panel-y split:pl-[2cqw]`.
 - The `main` landmark has `id="content"` and `tabIndex={-1}`. It has no independent scroll area. Verified focus, heading order and scrolling in both layouts.
-- About, Experience and Projects render in order. Only the project thumbnails still use neutral blocks.
+- About, Experience and Projects render in order. ArgoNavis is private and uses the lock block.
 
 **SkipLink** — built, `SkipLink.tsx`, R-01
 
@@ -136,11 +136,16 @@ Item 07 added these server components under `src/components/`. Verified in split
 
 **ProjectEntry** — built, client, `src/components/entries/ProjectEntry.tsx`, R-09
 
-- Takes `project: Omit<ProjectItem, "thumbnail" | "technologies">` and `children: ReactNode` for the tags. Each button controls its own details with `aria-expanded` and `aria-controls`. Collapsed details remain in the HTML with `hidden`.
-- Root classes `entry grid grid-cols-[24%_1fr] items-start gap-x-[4.3%]`. Neutral thumbnail classes `aspect-[330/204] w-full rounded-thumb bg-row`.
+- Takes `project: Omit<ProjectItem, "thumbnail" | "technologies">`, `thumbnail: ReactNode` and `children: ReactNode` for the tags. Each button controls its own details with `aria-expanded` and `aria-controls`. Collapsed details remain in the HTML with `hidden`.
+- Root classes `entry grid grid-cols-[24%_1fr] items-start gap-x-[4.3%]`.
 - Button classes `group flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 text-left`. Chevron classes `shrink-0 transition-transform duration-(--motion-nav) group-aria-expanded:rotate-180`. The shared `entry` styles in `globals.css` highlight rows on hover, focus within and expansion.
 - Optional links use `inline-flex min-h-11 items-center gap-1 hover:underline focus-visible:underline`. The link row is omitted when empty.
 - Verified collapsed and expanded states, hover, keyboard focus, multiple open projects, reduced motion and reserved thumbnail proportions. Reviewed split and stacked views in both themes. Checked zero and one link in the actual content and two links with temporary data.
+
+**ProjectThumbnail** — built, server, `src/components/ui/ProjectThumbnail.tsx`, R-09
+
+- Takes `thumbnail: ProjectItem["thumbnail"]`. Renders `next/image` with `aspect-[330/204] w-full rounded-thumb bg-row object-cover text-tag` and `sizes="150px"`.
+- For a `private` project it renders a neutral block with the same proportions and a labeled 20px Lock icon in `text-quiet`.
 
 ### Section navigation
 

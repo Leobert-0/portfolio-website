@@ -53,35 +53,38 @@ test.describe("page zoom", () => {
 });
 
 for (const size of [20, 24, 32]) {
-  test(`AC-14 the page works with a ${size}px browser text size`, async ({
-    playwright,
-    browserName,
-    baseURL,
-  }) => {
-    test.skip(browserName === "webkit", "WebKit has no text size setting that a test can reach.");
-    // Use the browser setting itself. Media queries ignore a font size set by the page.
-    const browser = await playwright[browserName].launch({
-      firefoxUserPrefs: { "font.size.variable.x-western": size },
-    });
-    const page = await browser.newPage({ baseURL, reducedMotion: "reduce" });
-    if (browserName === "chromium") {
-      const client = await page.context().newCDPSession(page);
-      await client.send("Page.setFontSizes", { fontSizes: { standard: size, fixed: size } });
-    }
-    for (const [width, height] of [
-      [1440, 900],
-      [1366, 650],
-      [1024, 768],
-      [699, 768],
-      [390, 844],
-      [320, 640],
-    ] as const) {
-      await page.setViewportSize({ width, height });
+  for (const [width, height] of [
+    [1440, 900],
+    [1366, 650],
+    [1024, 768],
+    [699, 768],
+    [390, 844],
+    [320, 640],
+  ] as const) {
+    test(`AC-14 the page works with ${size}px browser text at ${width} × ${height}`, async ({
+      playwright,
+      browserName,
+      baseURL,
+    }) => {
+      test.skip(browserName === "webkit", "WebKit has no text size setting that a test can reach.");
+      // Use the browser setting itself. Media queries ignore a font size set by the page.
+      const browser = await playwright[browserName].launch({
+        firefoxUserPrefs: { "font.size.variable.x-western": size },
+      });
+      const page = await browser.newPage({
+        baseURL,
+        reducedMotion: "reduce",
+        viewport: { width, height },
+      });
+      if (browserName === "chromium") {
+        const client = await page.context().newCDPSession(page);
+        await client.send("Page.setFontSizes", { fontSizes: { standard: size, fixed: size } });
+      }
       await page.goto("/");
       await page.evaluate(() => document.fonts.ready);
       await expect(page.locator("html")).toHaveCSS("font-size", `${size}px`);
       await expectUsable(page, `${width} × ${height}`);
-    }
-    await browser.close();
-  });
+      await browser.close();
+    });
+  }
 }

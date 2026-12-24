@@ -1,6 +1,6 @@
 import type { ProjectItem } from "./types";
 
-// Reserve the planned image size until the owner supplies each screenshot.
+// Every screenshot is exported at this size.
 const thumbnailSize = { width: 660, height: 408 };
 
 export const projects = [
@@ -9,16 +9,16 @@ export const projects = [
     title: "Health Radar",
     problem: "How do outbreak trends vary by country, and how have case counts changed over time?",
     contribution:
-      "I combined WHO data with live disease.sh reports and used weekly case growth to calculate country risk scores.",
+      "I developed the backend and the API integrations that fetch data from sources such as WHO and disease.sh. I also built the risk score feature, with an algorithm based on weekly case growth.",
     result:
-      "I built a dashboard where people can explore outbreaks on a world map and compare 30 days of case history.",
+      "Our team’s dashboard lets people explore outbreaks on a world map and compare 30 days of case history.",
     technologies: ["React", "TypeScript", "Node.js", "Express.js", "Supabase", "PostgreSQL"],
     thumbnail: {
       ...thumbnailSize,
       src: "/projects/health-radar.webp",
-      alt: "[PLACEHOLDER: describe the Health Radar screenshot]",
+      alt: "World map in Health Radar with a red marker on each reporting country and a country search box",
     },
-    links: {},
+    links: { demo: "https://healthradarsurveillance.vercel.app/home" },
   },
   {
     id: "argonavis",
@@ -29,25 +29,20 @@ export const projects = [
       "I built REST APIs for booking validation, vehicle records and trip tracking. I also implemented authentication with NextAuth and JWT.",
     result: "The fleet platform validates bookings and supports five user roles.",
     technologies: ["Next.js", "TypeScript", "MongoDB", "NextAuth", "JWT"],
-    thumbnail: {
-      ...thumbnailSize,
-      src: "/projects/argonavis.webp",
-      alt: "[PLACEHOLDER: describe the ArgoNavis screenshot]",
-    },
+    thumbnail: "private",
     links: {},
   },
   {
     id: "burial-dbms",
     title: "Burial-DBMS",
     problem: "How can someone check a burial plot’s availability without leaving the map?",
-    contribution:
-      "I co-developed a map with 505 clickable areas that retrieve records through FastAPI.",
+    contribution: "I was in charge of plotting the cemetery map, making its 505 areas clickable.",
     result: "Selecting an area shows the plot details and availability directly on the map.",
     technologies: ["JavaScript", "Python", "FastAPI", "SQLAlchemy", "SQLite"],
     thumbnail: {
       ...thumbnailSize,
       src: "/projects/burial-dbms.webp",
-      alt: "[PLACEHOLDER: describe the Burial-DBMS screenshot]",
+      alt: "Aerial view of cemetery plots in Burial-DBMS, beside a guide to plot types",
     },
     links: { repository: "https://github.com/dandee77/Burial-DBMS" },
   },
@@ -61,7 +56,7 @@ export const projects = [
     thumbnail: {
       ...thumbnailSize,
       src: "/projects/atlag-drainage-monitoring.webp",
-      alt: "[PLACEHOLDER: describe the Atlag Drainage Monitoring screenshot]",
+      alt: "Drainage dashboard with simulated data, showing nodes online, active alerts and a site map",
     },
     links: { repository: "https://github.com/Leobert-0/atlag-node-capstone" },
   },
@@ -76,7 +71,7 @@ export const projects = [
     thumbnail: {
       ...thumbnailSize,
       src: "/projects/rhodesian-sales-corp.webp",
-      alt: "[PLACEHOLDER: describe the Rhodesian Sales Corp Website screenshot]",
+      alt: "Rhodesian Sales Corp home page with the headline Trusted Partner in Distribution and Wholesale",
     },
     links: { demo: "https://rhodesian.netlify.app/" },
   },
@@ -92,7 +87,7 @@ export const projects = [
     thumbnail: {
       ...thumbnailSize,
       src: "/projects/ironcore-gym-management.webp",
-      alt: "[PLACEHOLDER: describe the IronCore Gym Management screenshot]",
+      alt: "IronCore dashboard with sample data, showing today’s visits, active members and expiring memberships",
     },
     links: { repository: "https://github.com/Leobert-0/Gym-management-system" },
   },
@@ -107,7 +102,7 @@ export const projects = [
     thumbnail: {
       ...thumbnailSize,
       src: "/projects/mirror-match.webp",
-      alt: "[PLACEHOLDER: describe the Mirror Match screenshot]",
+      alt: "Pixel art arena in Mirror Match, where a knight and a mage face each other across a river",
     },
     links: { repository: "https://github.com/Leobert-0/mirror-match" },
   },

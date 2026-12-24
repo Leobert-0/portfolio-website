@@ -6,10 +6,11 @@ import type { ProjectItem } from "@/content/types";
 
 type Props = {
   project: Omit<ProjectItem, "thumbnail" | "technologies">;
+  thumbnail: ReactNode;
   children: ReactNode;
 };
 
-export function ProjectEntry({ project, children }: Props) {
+export function ProjectEntry({ project, thumbnail, children }: Props) {
   const [expanded, setExpanded] = useState(false);
   const detailsId = `${project.id}-details`;
   const links = [
@@ -23,7 +24,7 @@ export function ProjectEntry({ project, children }: Props) {
 
   return (
     <li className="entry grid grid-cols-[24%_1fr] items-start gap-x-[4.3%]">
-      <div aria-hidden="true" className="aspect-[330/204] w-full rounded-thumb bg-row" />
+      {thumbnail}
       <div className="min-w-0 wrap-anywhere">
         <h3 className="text-entry">
           <button

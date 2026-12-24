@@ -23,7 +23,20 @@ test("projects reserve thumbnails and expose only the supplied links outside the
       const link = entry.getByRole("link", { name: `${prefix} ${project.title}`, exact: true });
       await expect(link).toHaveAttribute("href", href);
     }
-    const thumbnail = await entry.locator(":scope > [aria-hidden=true]").boundingBox();
+    const isPrivate = project.thumbnail === "private";
+    const image = entry.getByRole("img", {
+      name:
+        project.thumbnail === "private" ? "Private project, no screenshot" : project.thumbnail.alt,
+      exact: true,
+    });
+    await expect(image).toHaveCount(1);
+    if (!isPrivate) {
+      await image.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => image.evaluate((el) => el instanceof HTMLImageElement && el.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+    const thumbnail = await entry.locator(":scope > :first-child").boundingBox();
     const row = await entry.boundingBox();
     if (!thumbnail || !row) throw new Error("Missing reserved project space");
     expect(thumbnail.width / row.width).toBeCloseTo(0.24);
