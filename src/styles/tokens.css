@@ -309,6 +309,7 @@
   --spacing-title-intro: var(--space-title-intro);
   --spacing-intro-actions: var(--space-intro-actions);
   --spacing-actions-nav: var(--space-actions-nav);
+  --spacing-nav-clearance: calc(var(--space-nav-height, 3.5rem) + var(--spacing-paragraph));
   --spacing-sections: var(--space-sections);
 }
 

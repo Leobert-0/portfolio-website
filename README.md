@@ -8,7 +8,9 @@ The profile stays in view on desktop while the reading column scrolls. You can s
 
 The profile links to my projects, résumé, GitHub and email. About, Experience and all seven projects are visible in the reading column. Select a project title to see my contribution and the result. You can keep multiple projects open.
 
-The blank shapes reserve space for section navigation, project screenshots and the mountain illustration. Both color palettes are in place. The sun control comes later.
+Use the section links to jump to About, Experience or Projects. On smaller screens the links stay at the top while you read. Back to top returns to the start of the page.
+
+The blank shapes reserve space for project screenshots and the mountain illustration. Both color palettes are in place. The sun control comes later.
 
 ## Run locally
 

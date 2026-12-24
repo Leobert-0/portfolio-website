@@ -53,6 +53,44 @@
     grid-template-rows: minmax(0, 1fr);
   }
 
+  .section-nav a {
+    color: var(--quiet);
+    transition: color var(--motion-nav);
+  }
+
+  .section-nav a:is(:hover, :focus-visible, [aria-current]) {
+    color: var(--title);
+  }
+
+  .section-nav a[aria-current]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--teal);
+  }
+
+  @variant split {
+    .section-nav a[aria-current]::after {
+      display: none;
+    }
+
+    .section-nav a::before {
+      content: "";
+      width: 29px;
+      height: 1px;
+      background: currentColor;
+      transition:
+        width var(--motion-nav),
+        background-color var(--motion-nav);
+    }
+
+    .section-nav a[aria-current]::before {
+      width: 58px;
+      background: var(--teal);
+    }
+  }
+
   .entry h3 {
     color: var(--title);
   }
