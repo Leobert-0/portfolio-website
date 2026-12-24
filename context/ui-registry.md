@@ -60,7 +60,7 @@ Item 05 added four server components in `src/components/layout/`. All four take 
 
 **PortfolioShell** — built, `PortfolioShell.tsx`, P-01
 
-- Renders the skip link outside the query container, then the profile and reading column in document order.
+- Renders the skip link and spotlight outside the query container, then the profile and reading column in document order.
 - Container classes `portfolio`. Grid classes `portfolio-grid relative grid grid-cols-1 split:grid-cols-[47%_53%] wide:grid-cols-[48%_52%]`.
 - Verified that the grid marked `data-scroll-surface` spans the window and scrolls in split mode. Only the document scrolls in stacked mode.
 
@@ -171,6 +171,14 @@ Item 07 added these server components under `src/components/`. Verified in split
 - The disc lifts with a warm halo on hover and keyboard focus. Reduced motion keeps only the halo. Position, ridge fill and disc opacity transitions reverse on activation.
 - Verified rest, hover, keyboard focus and reversal in split and stacked layouts. Both themes passed keyboard, simulated touch, reload, blocked storage, active section and expanded project checks.
 
+### Effects
+
+**Spotlight** — built, client, `src/components/effects/Spotlight.tsx`, P-01
+
+- No props. Root classes `spotlight pointer-events-none fixed inset-0 z-0`. The decorative gradient sits behind both columns, outside the query container.
+- Starts at 18% from the left and 16% from the top. A fine hover pointer updates the root coordinates once per frame. Touch events are ignored. Changing to reduced motion removes tracking and restores the resting position.
+- Verified both palettes, selection, clicks, wheel input, simulated touch and live motion preference changes.
+
 ---
 
 ## Shared Style Foundation
@@ -195,19 +203,6 @@ None planned. Motion uses CSS transitions and native browser APIs, so no animati
 ### Charts
 
 Not applicable: the page has no charts.
-
-### Effects
-
-**Spotlight**
-- Path: `src/components/effects/Spotlight.tsx`
-- Status: planned
-- Type: client
-- Responsibility: Paints the glow and follows a fine pointer.
-- Variants: dark and light, through tokens
-- States: resting (18%, 16%), following
-- Props: none
-- Used by: P-01, outside the portfolio container
-- Notes: Writes CSS variables, never React state. Resting on touch devices and with reduced motion.
 
 ### Admin console
 
@@ -236,7 +231,7 @@ Check the window sizes in AC-01, AC-02 and AC-10 of `project-overview.md`.
 | SunToggle | Rest, hover, focus and mid-transition, in both themes |
 | ProjectEntry | Collapsed, expanded, no links, one link, two links |
 | SocialLinks | Three links, one link, no links |
-| Spotlight | Resting, following, off with reduced motion |
+| Spotlight | Resting, following, resting again with reduced motion |
 
 ### Content review
 
