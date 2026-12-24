@@ -1,0 +1,108 @@
+/* src/app/globals.css */
+/* biome-ignore-all lint/complexity/noImportantStyles: reduced motion must win over every utility. */
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  html {
+    background: var(--paper);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    color: var(--copy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+  }
+}
+
+@layer components {
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  .portfolio {
+    container: portfolio / inline-size;
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+
+  .landscape-slot {
+    container-type: size;
+    display: grid;
+    align-items: end;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  /* Temporary shapes for the sections that will replace them in items 07 and 08. */
+  .shell-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .shell-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .shell-lines {
+    display: grid;
+    gap: var(--spacing-paragraph);
+    padding-block: var(--spacing-entry-body);
+  }
+
+  .shell-lines > div {
+    height: var(--spacing-name-title);
+    background: var(--row);
+    border-radius: var(--radius-thumb);
+  }
+
+  :is(#experience, #projects) .shell-lines > :first-child {
+    height: var(--spacing-paragraph);
+    background: var(--rule);
+  }
+
+  :is(#experience, #projects) .shell-lines > :last-child {
+    height: var(--spacing-heading-content);
+    background: var(--tint);
+    border-radius: var(--radius-tag);
+  }
+
+  /* Split layout: the grid is the only scroll area. It reaches the window edges, */
+  /* and equal padding keeps its content inside the 1200px container. */
+  @container portfolio (width >= 700px) {
+    @media (height >= 640px) {
+      .portfolio-grid {
+        height: 100dvh;
+        overflow-y: auto;
+        margin-inline: calc(50% - 50vw);
+        padding-inline: calc(50vw - 50%);
+        scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: var(--thumb) transparent;
+      }
+    }
+  }
+}

@@ -1,0 +1,223 @@
+# Progress Tracker
+
+Update this file after every completed build-plan item. Anyone reading it should immediately know what is done, what is in progress, what is next, which content is missing, which decisions were made, and which questions are open.
+
+---
+
+## Current Status
+
+**Phase:** 1 complete. The responsive shell is ready for owner review.
+**Last completed:** Item 05, layout shell (24 December 2026).
+**In progress:** Nothing.
+**Next:** Item 06, profile introduction, actions and verified contact links. The profile text already in the shell provides the sizing baseline.
+**Blocked:** Nothing for item 06. Keep LinkedIn out until verified and use text links if official marks are unavailable. Release still needs screenshots, alt text, a production URL and owner review.
+**Build target:** First public release (Phases 0 to 6)
+
+Review the [profile](../src/content/profile.ts), [About](../src/content/about.ts), [experience](../src/content/experience.ts), [projects](../src/content/projects.ts) and [site metadata](../src/content/site.ts) in source form. The [GitHub repository](https://github.com/Leobert-0/portfolio-website) holds the source. The site has not been deployed.
+
+---
+
+## How to Update
+
+After finishing an item:
+
+1. Tick the item below, and add the date and the commit or pull request: `- [x] 04 Tokens, font and base styles (YYYY-MM-DD, #3)`.
+2. Update Current Status.
+3. Update Content Status if any text, file or link changed.
+4. Add decisions to Decisions Made During Build, with date, reason and the files you changed.
+5. Add workarounds, surprises and deviations to Notes.
+6. After a browser or device check, add a row to the Browser and Device QA Log.
+
+Tick an item only when it meets the Definition of Done in `code-standards.md`.
+
+---
+
+## Pinned Versions
+
+Checked the direct dependencies against `package.json`, `package-lock.json` and installed package manifests on 24 December 2026.
+
+| Package | Pinned | Notes |
+|---|---|---|
+| node | 24.11.1 | Recorded in `.nvmrc`. npm 11.6.2 |
+| next | 16.5.3 | Item 01 |
+| react, react-dom | 19.3.1 | Item 01 |
+| typescript | 5.9.3 | Item 01 |
+| tailwindcss, @tailwindcss/turbopack | 4.3.5 | Item 01, same version for both |
+| lucide-react | 1.96.0 | Item 01 |
+| @types/node, @types/react, @types/react-dom | 24.19.5, 19.3.4, 19.3.0 | Item 01 |
+| @biomejs/biome | 2.6.12 | Configured in item 02 |
+| vitest | 5.1.2 | Item 02 |
+| @playwright/test, @axe-core/playwright | 1.66.1, 4.14.1 | Item 02 |
+
+---
+
+## Progress
+
+### Phase 0: Foundation and Content Intake
+
+- [x] 01 Project scaffold (2026-12-24, initial commit)
+- [x] 02 Tooling and checks (2026-12-24, initial commit)
+- [x] 03 Content intake from the résumé (2026-12-24, initial commit)
+
+### Phase 1: Design Foundation
+
+- [x] 04 Tokens, font and base styles (2026-12-24, initial commit)
+- [x] 05 Layout shell (2026-12-24, initial commit)
+
+### Phase 2: Content Sections
+
+- [ ] 06 Profile introduction, actions and contact links
+- [ ] 07 About and Experience
+- [ ] 08 Projects with expandable details
+
+### Phase 3: Navigation and Scrolling
+
+- [ ] 09 Section navigation and Back to top
+- [ ] 10 Active section tracking
+
+### Phase 4: Landscape and Theme
+
+- [ ] 11 Mountain landscape
+- [ ] 12 Sun theme control
+- [ ] 13 Spotlight and reduced motion
+
+### Phase 5: Quality and Content Approval
+
+- [ ] 14 Metadata, social preview and icons
+- [ ] 15 Accessibility, browser and device review
+- [ ] 16 Content approval
+
+### Phase 6: Release
+
+- [ ] 17 Vercel deployment
+- [ ] 18 Release check
+
+### After the First Release (Phases 7 to 8)
+
+- [ ] Phase 7: Content upkeep
+- [ ] Phase 8: Optional improvements
+
+---
+
+## Content Status
+
+One row per content item. Status values: `missing`, `placeholder`, `drafted`, `approved`. Project rows refer to the copy. Screenshots and alt text are tracked separately.
+
+| Content | File | Status | Required | Notes |
+|---|---|---|---|---|
+| Résumé PDF | `public/resume.pdf` | drafted | Yes | Phone number and telephone link removed. Dates updated. Review the revised PDF before release |
+| Résumé download name | `src/content/profile.ts` | drafted | Yes | Based on the full name. Owner review pending |
+| Name | `src/content/profile.ts` | drafted | Yes | Full name from the résumé |
+| Professional title | `src/content/profile.ts` | drafted | Yes | Role from the résumé headline |
+| Introduction | `src/content/profile.ts` | drafted | Yes | Review the focus on bookings and memberships |
+| GitHub link | `src/content/profile.ts` | approved | No | Owner approved. Profile returned HTTP 200 |
+| LinkedIn link | `src/content/profile.ts` | missing | No | Owner approved. Omitted because LinkedIn redirected to a sign-up page |
+| Email address | `src/content/profile.ts` | approved | Yes | Owner approved. Matches the PDF mail link |
+| About paragraphs | `src/content/about.ts` | drafted | Yes | Three paragraphs based on the résumé and owner notes |
+| Experience 1 · `setpoint-qa-engineer` | `src/content/experience.ts` | drafted | Yes | Current role first. Year-only start |
+| Experience 2 · `prime-philippines-qa-intern` | `src/content/experience.ts` | drafted | Yes | Matching start and end years should display once |
+| Project 1 · `health-radar` | `src/content/projects.ts` | drafted | Yes | No public link supplied |
+| Project 2 · `argonavis` | `src/content/projects.ts` | drafted | Yes | No public link supplied |
+| Project 3 · `burial-dbms` | `src/content/projects.ts` | drafted | Yes | Shared contribution. Repository opens |
+| Project 4 · `atlag-drainage-monitoring` | `src/content/projects.ts` | drafted | Yes | In progress. Repository opens |
+| Project 5 · `rhodesian-sales-corp` | `src/content/projects.ts` | drafted | Yes | From the owner notes. Live site opens |
+| Project 6 · `ironcore-gym-management` | `src/content/projects.ts` | drafted | Yes | Repository opens |
+| Project 7 · `mirror-match` | `src/content/projects.ts` | drafted | Yes | In development. Repository opens |
+| Project thumbnails | `public/projects/` | missing | Yes | Seven images, one per project ID. Reserve 660 × 408 until real dimensions are known |
+| Thumbnail descriptions | `src/content/projects.ts` | placeholder | Yes | Write alt text after inspecting each approved screenshot |
+| Demo and repository links | `src/content/projects.ts` | drafted | No | Checked four repositories and one demo on 2026-12-24. Confirm publication preferences |
+| GitHub and LinkedIn marks | `src/components/ui/` | missing | No | Official files. Text links are the fallback |
+| Landscape artwork | `src/components/landscape/` | missing | Yes | Original SVG, made in item 11 |
+| Page title and description | `src/content/site.ts` | drafted | Yes | Review alongside the profile |
+| Production address | `src/content/site.ts` | placeholder | Yes | Vercel address or custom domain |
+| Social preview image | `src/app/opengraph-image.png` | missing | Yes | Made in item 14 |
+| Site icon | `src/app/icon.svg` | missing | Yes | Made in item 14 |
+
+---
+
+## Decisions Made
+
+The current decisions in short. Details are in the two tables below.
+
+- One static page with Next.js, React, TypeScript and Tailwind CSS on Vercel. No backend.
+- Sections are About, Experience and Projects, in that order.
+- Dark mode first. The sun is the only theme control.
+- The résumé and direct owner input are the sources for personal details. Nothing is invented.
+
+## Decisions Made During Planning
+
+"Brief" means the owner's written requirements.
+
+| Date | Decision | Reason | Files |
+|---|---|---|---|
+| 2026-12-24 | `design.md` is the file titled "Developer portfolio design reference" | It matches the brief: Inter, deep navy and teal, and the interactive sun | AGENTS.md, ui-tokens.md |
+| 2026-12-24 | `public/resume.pdf` is both the content source and the download | One file, so page and PDF cannot come from different versions | architecture.md |
+| 2026-12-24 | Default static rendering on Vercel, without `output: "export"` | Keeps image optimization, and the page is static either way | architecture.md, library-docs.md |
+| 2026-12-24 | npm, Biome, Vitest, and Playwright with axe | The brief leaves tooling open. This is a small set, used in development only | code-standards.md, library-docs.md |
+| 2026-12-24 | Layout depends on the container width and window height, in CSS only. JavaScript asks CSS which element scrolls | One source for the thresholds. It also handles zoom | architecture.md, ui-tokens.md |
+| 2026-12-24 | Added a short desktop range from 640 to 799px of window height | At the design's full sizes, a two-line name left no space for the sun at 1366 × 650 | ui-tokens.md |
+| 2026-12-24 | Owner's decision: on desktop, scrolling works wherever the pointer is, including over the left column. The scroll area spans the window, and the profile column is pinned inside it | Otherwise the wheel does nothing over half of the page. This is native scrolling, so mouse, trackpad and touch all feel normal. It replaces the instruction in `design.md` that the right column itself is the scroll region. The right column is still the only part that moves, with one scrollbar | architecture.md, ui-rules.md, ui-tokens.md, code-standards.md, project-overview.md |
+| 2026-12-24 | The stacked landscape has its own space at the top and never overlaps the name | Works for names of any length | ui-rules.md |
+| 2026-12-24 | The sun button is a transparent layer above the artwork | A focus ring on the disc would be hidden behind a ridge | architecture.md, ui-rules.md |
+| 2026-12-24 | The focus ring uses the title color | Teal is too faint against the light-mode ridges | ui-tokens.md |
+| 2026-12-24 | GitHub and LinkedIn marks are official files in white or black, not tinted | Lucide 1.x has no brand icons, and both companies forbid recoloring. This replaces the quiet icon color in `design.md` for these two | library-docs.md, ui-rules.md |
+| 2026-12-24 | No analytics, form, blog or extra pages in the first release | Not in the brief | project-overview.md |
+| 2026-12-24 | Preserve year-only dates and display matching years once | The owner chose year precision for both roles | architecture.md, ui-rules.md, public/resume.pdf |
+| 2026-12-24 | Use the owner's additional project, project order, interests and publication preferences alongside the résumé | The résumé alone does not include all requested content | src/content/owner-notes.md, build-plan.md |
+
+## Decisions Made During Build
+
+| Date | Decision | Reason | Files |
+|---|---|---|---|
+| 2026-12-24 | Disable only Biome's Markdown formatter | The installed version tried to rewrite the tables in the protected design reference and existing instructions | biome.json, library-docs.md |
+| 2026-12-24 | Run production browser tests on loopback port 3100 | Reusing port 3000 could test the active development server | playwright.config.ts, library-docs.md |
+| 2026-12-24 | Use the right two fifths of the medium stacked layout for the landscape and fit the desktop artwork slot to its remaining height | Keeps the drafted name clear of the artwork at 536px and above | ui-tokens.md, ProfilePanel.tsx, globals.css |
+| 2026-12-24 | Allow one pixel at the sticky profile's bottom boundary | Rounding a fractional scroll height caused the profile to shift by up to half a pixel at the end in Chromium. The AC-01 tests now check that position | ui-tokens.md, ProfilePanel.tsx, desktop-scrolling.spec.ts |
+
+---
+
+## Open Questions
+
+| # | Question | Owner | Needed by |
+|---|---|---|---|
+| 4 | Does the draft describe your part in the shared map accurately? Which individual tasks, if any, should be called out? | Owner | Item 16 |
+| 6 | Can you verify the LinkedIn destination from the PDF opens your profile when signed in? The automated check reached a sign-up page. | Owner | Item 06 |
+| 7 | Official GitHub and LinkedIn marks, or plain text links? Default: official marks | Owner | Item 06 |
+| 8 | Vercel address or custom domain? | Owner | Item 17 |
+| 11 | Which screenshots may be published for the seven projects? May the four linked repositories and the live demo appear on the page? | Owner | Item 16 |
+
+---
+
+## Owner Review List
+
+Text that is drafted but not approved. List the file and entry here, and remove it after approval.
+
+- `public/resume.pdf` — review the revised download before release.
+- `src/content/profile.ts`, `about.ts`, `site.ts` — review the introduction, download name, personal wording and metadata.
+- `src/content/experience.ts` and `projects.ts` — review the two roles, all seven project descriptions, shared contributions and links.
+- Phase 1 — review the desktop and stacked proportions. The controls, artwork and reading entries still use decorative blocks.
+
+---
+
+## Browser and Device QA Log
+
+| Date | Browser or device | Version | Item | Window size | Theme and motion | Result and notes |
+|---|---|---|---|---|---|---|
+| 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 05 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes with reduced motion, default motion for scrolling tests | AC-01 and AC-02 passed. Wheel and simulated touch worked across the window. All 33 width and height combinations had one scroll surface and no horizontal overflow. Skip link, End key and axe passed at the six review sizes in both themes |
+| 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 04 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Dark and light, reduced motion for snapshots | Both palettes matched. All 11 text styles used Inter. Weights 550, 650 and 730 rendered distinctly. Sample buttons, gradients and colors reviewed. Default palette, type, radius and breakpoint probes produced no CSS |
+| 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 03 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both theme attributes, unstyled | Scaffold unchanged. No overflow or console errors. Separate default viewport axe scan passed |
+| 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 02 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both theme attributes, unstyled | No overflow or console errors. PDF matched. Separate default viewport axe scan passed |
+| 2026-12-24 | Chromium on Windows | 159.0.8154.6 | 01 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both theme attributes, no theme styles or motion yet | Dev server showed the heading. Production showed one heading with no horizontal overflow, console warnings or errors at all sizes. Served PDF matched the file byte for byte |
+
+---
+
+## Notes
+
+- 2026-12-24: Phase 1 checkpoint. The sample page was removed. The shell shows the drafted name, title and introduction. At 1366 × 650, 184px remained for the landscape after the contact gap, above the 140px requirement. Recheck once the actual buttons and navigation are present. Type checking, lint, two unit tests, six browser tests and the static build passed. The same 15 content checks remain open.
+- 2026-12-24: Phase 0 checkpoint. Type checking, lint, both unit tests, static production build and Playwright with axe passed. Verified the project order against the owner notes. The content check reports exactly 15 pending items (seven image files, seven descriptions and one production URL). The image paths reserve filenames for future use. Use neutral blocks until the files arrive.
+- 2026-12-24: Type, lint, Vitest, static build and Playwright with axe passed for item 02. The content check correctly returned exit code 1 for five missing modules. The default Chromium download ran out of space, so only the new full browser was removed and `npx playwright install --only-shell --no-remove chromium` installed the matching headless browser. Existing browser versions were preserved.
+- 2026-12-24: Item 01 used a temporary Next.js scaffold and preserved the résumé, owner notes and original instructions. Next.js appended its managed block. `npm run typecheck`, `npm run lint` and `npm run build` passed. The build listed `○ /`. Four one-off Node tests passed for configuration, dependency versions and instruction preservation. `npm run test` reported a missing script. Browser checks used the existing local Playwright installation.
+- 2026-12-24: Removed the phone text and telephone link, centered the remaining contact line and checked the rendered PDF. Two PDF readers confirmed the removal. All seven remaining links kept their original destinations. The original file's embedded Content Credentials applied to the unedited document and were left out of the new PDF.
+- 2026-12-24: Confirmed that `design.md` is titled "Developer portfolio design reference". Verified that the one-page PDF opens and its SHA-256 hash stayed the same after the move. The website content files have not been drafted.
+- 2026-12-24: Some sections in the context files say "Not applicable". They are kept on purpose, so the files keep a stable structure and each exclusion is a recorded decision.
+- 2026-12-24: The measurements marked "derived" and the technical patterns were tried in a disposable prototype, in Chromium only. The prototype was discarded. It does not count as progress on any item. The scope of those checks is listed at the end of `library-docs.md`.
