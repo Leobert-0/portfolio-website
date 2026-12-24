@@ -74,7 +74,7 @@ Item 05 added four server components in `src/components/layout/`. All four take 
 
 - Root classes `min-w-0 space-y-sections px-gutter pt-[26px] pb-panel-y split:pt-panel-y split:pl-[2cqw]`.
 - The `main` landmark has `id="content"` and `tabIndex={-1}`. It has no independent scroll area. Verified focus, heading order and scrolling in both layouts.
-- About and Experience use the drafted content. The Projects block remains temporary until item 08.
+- About, Experience and Projects render in order. Only the project thumbnails still use neutral blocks.
 
 **SkipLink** — built, `SkipLink.tsx`, R-01
 
@@ -126,6 +126,21 @@ Item 07 added these server components under `src/components/`. Verified in split
 - **AboutSection** — built, `sections/AboutSection.tsx`, R-07. No props. Root classes `scroll-mt-14 split:scroll-mt-panel-y`. Renders the supplied paragraphs with `space-y-paragraph text-about text-copy`.
 - **ExperienceSection** — built, `sections/ExperienceSection.tsx`, R-08. No props. Root classes `scroll-mt-14 split:scroll-mt-panel-y`. The ordered list preserves the supplied order and uses `space-y-entries`.
 - **ExperienceEntry** — built, `entries/ExperienceEntry.tsx`, R-08. Takes `role: ExperienceItem`. Root classes `entry grid gap-y-[5px] medium:grid-cols-[24%_1fr] medium:gap-x-[4.3%]`. An optional organization link uses `inline-flex min-h-11 items-center`. Verified both date layouts, unlinked roles without outcomes, and a temporary linked role with hover highlighting, an outcome and no tags.
+
+### Projects
+
+**ProjectsSection** — built, server, `src/components/sections/ProjectsSection.tsx`, R-09
+
+- No props. Root classes `scroll-mt-14 split:scroll-mt-panel-y`. The list uses `space-y-entries`.
+- Preserves the supplied order, renders `SectionHeading` and passes server-rendered technology tags into each project. Back to top follows in item 09.
+
+**ProjectEntry** — built, client, `src/components/entries/ProjectEntry.tsx`, R-09
+
+- Takes `project: Omit<ProjectItem, "thumbnail" | "technologies">` and `children: ReactNode` for the tags. Each button controls its own details with `aria-expanded` and `aria-controls`. Collapsed details remain in the HTML with `hidden`.
+- Root classes `entry grid grid-cols-[24%_1fr] items-start gap-x-[4.3%]`. Neutral thumbnail classes `aspect-[330/204] w-full rounded-thumb bg-row`.
+- Button classes `group flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 text-left`. Chevron classes `shrink-0 transition-transform duration-(--motion-nav) group-aria-expanded:rotate-180`. The shared `entry` styles in `globals.css` highlight rows on hover, focus within and expansion.
+- Optional links use `inline-flex min-h-11 items-center gap-1 hover:underline focus-visible:underline`. The link row is omitted when empty.
+- Verified collapsed and expanded states, hover, keyboard focus, multiple open projects, reduced motion and reserved thumbnail proportions. Reviewed split and stacked views in both themes. Checked zero and one link in the actual content and two links with temporary data.
 
 ---
 
@@ -215,15 +230,6 @@ Not applicable: the page has no charts.
 - Props: none
 - Used by: P-01, outside the portfolio container
 - Notes: Writes CSS variables, never React state. Resting on touch devices and with reduced motion.
-
-### Sections and entries
-
-| Component | Path | Type | Responsibility | States | Used by |
-|---|---|---|---|---|---|
-| ProjectsSection | `src/components/sections/ProjectsSection.tsx` | Server | Heading, the list of projects, Back to top | Rest | R-09, R-10 |
-| ProjectEntry | `src/components/entries/ProjectEntry.tsx` | Client | One project, with its disclosure and links | Collapsed, expanded, hover, focus; with or without demo and repository links | R-09 |
-
-`ProjectEntry` props: `project: ProjectItem`. Project details stay in the HTML while collapsed, marked `hidden`.
 
 ### Admin console
 
