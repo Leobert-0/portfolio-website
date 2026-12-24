@@ -71,7 +71,7 @@ export const projects = [
     thumbnail: {
       ...thumbnailSize,
       src: "/projects/rhodesian-sales-corp.webp",
-      alt: "Rhodesian Sales Corp home page with the headline Trusted Partner in Distribution and Wholesale",
+      alt: "Rhodesian Sales Corp home page showing statistics on active retail doors and partnerships",
     },
     links: { demo: "https://rhodesian.netlify.app/" },
   },

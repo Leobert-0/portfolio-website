@@ -469,7 +469,7 @@ Fixed order: GitHub, LinkedIn, email. An unavailable link is left out, and the o
 ### Résumé file
 
 - Location: `public/resume.pdf`, served from the same origin at `/resume.pdf`.
-- The button is a normal link with a `download` attribute. The file name comes from `profile.resume.downloadName`, for example `firstname-lastname-resume.pdf`.
+- The button is a normal link with a `download` attribute. The file name comes from `profile.resume.downloadName`, for example `firstname-lastname-resume.pdf`. `next.config.ts` sends the same name in `Content-Disposition`, because Vercel otherwise sends `resume.pdf` and browsers prefer the response over the attribute.
 - Everything in `public/` is reachable by anyone who knows the URL. Before release, the owner confirms that the PDF contains no home address, phone number or other detail they do not want online.
 
 ---
@@ -615,7 +615,7 @@ The host is Vercel, connected to the Git repository.
 
 - Every branch other than `main` gets a preview URL.
 - `main` publishes to production.
-- The site address is `[PLACEHOLDER: production URL]`. It is needed for metadata, the sitemap and the social preview.
+- The site address is `https://leobertjaspe.vercel.app`, set in `src/content/site.ts`. It is needed for metadata, the sitemap and the social preview.
 
 ---
 
