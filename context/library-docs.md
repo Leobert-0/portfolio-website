@@ -231,7 +231,8 @@ Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event
 - `scroll` events do not bubble from the split layout's scroll area, but they can be captured. One listener on `document` with `{ capture: true, passive: true }` receives scrolling from both surfaces.
 - A wheel or touch gesture scrolls the nearest scrollable ancestor under the pointer. The profile column must therefore sit inside the scroll area, pinned with `position: sticky`, and not beside it.
 - Anchors scroll nested containers correctly without JavaScript.
-- In Chromium, Enter on a section link can leave focus on the body after native fragment navigation. Restore focus with `focus({ preventScroll: true })` on the next frame only if the browser cleared it.
+- In Chromium and Firefox, Enter on a section link can leave focus on the body after native fragment navigation. Restore focus with `focus({ preventScroll: true })` on the next frame only if the browser cleared it. Do not use `event.detail` to recognize the keyboard, because Firefox reports 1 for Enter.
+- Firefox gives every scroll area its own Tab stop, and does not scroll to a focused control that is already partly in view.
 - Observe the navigation height for wrapped rows. Set `--space-nav-height` on the grid so stacked scroll margins clear the entire navigation.
 - `scroll-margin-top` on a section keeps its heading clear of the sticky navigation.
 - `scrollTo({ behavior: "instant" })` ignores CSS smooth scrolling. Use it in tests.
@@ -415,7 +416,10 @@ export default defineConfig({
 
 - Use a dedicated loopback port for production tests so the development server at port 3000 cannot be mistaken for a production build.
 - For AC-01, use `page.mouse.wheel` and Chromium touch events through `page.context().newCDPSession(page)` on a touch-enabled context. Wait for a changed scroll offset and verify the pinned position again at the end. Device review still requires a real phone.
-- Install a browser once with `npx playwright install chromium`. Add WebKit and Firefox for the review in item 15.
+- Install the browsers once with `npx playwright install chromium firefox webkit`. The configuration runs every test in all three. Use `--project=chromium` for a quick check.
+- WebKit follows Safari's default and leaves links out of the plain Tab order. Tests focus them directly there.
+- To test the browser's text size, use `Page.setFontSizes` in Chromium and the `font.size.variable.x-western` preference in Firefox. A font size set by the page does not change media queries.
+- With JavaScript off, Firefox never settles a promise inside `page.evaluate`. Poll a plain value instead.
 - Reduced motion: `page.emulateMedia({ reducedMotion: "reduce" })`.
 - Download: wait for the `download` event, then compare the file with `public/resume.pdf`.
 - Smooth scrolling takes time. Wait for the result, such as `aria-current` on the expected link, not for a fixed delay.
@@ -558,6 +562,8 @@ Run it after the theme change has finished. Colors measured in the middle of a b
 | Page Down does nothing right after the page loads on desktop | Nothing has focus yet. It works after the first click or Tab, anywhere on the page |
 | Scrolling stops working over the left column | The profile is outside the scroll area, or `overflow-y` was set on the reading column. Set it on the grid and pin the profile |
 | The scroll area does not reach the window edges on wide screens | The negative margins on `.portfolio-grid` are missing. See `ui-tokens.md` |
+| The sun glides into place on load in Firefox | A transition on `left` or `top`. Transition `--sun-rise` instead |
+| The profile is cut off with large browser text | A height threshold in `px`. Use `rem` |
 | The wrong theme flashes on load | The theme script is missing from `<head>`, or runs too late |
 | A hydration warning appears on `<html>` | Add `suppressHydrationWarning` to `<html>` only |
 

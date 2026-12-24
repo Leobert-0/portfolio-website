@@ -31,7 +31,7 @@ The page has one shell. Never build page structure inside a section or an entry.
 
 ### Stacked layout
 
-Applies below a container width of 700px, or when the window is shorter than 640px.
+Applies below a container width of 700px, or when the window is shorter than 640px. With a larger browser text size, the height threshold grows in proportion.
 
 - The page is the only scroll surface. No element has its own vertical scrollbar.
 - Visual order: landscape band, name, title, introduction, buttons, navigation, contact links, About, Experience, Projects.
@@ -301,7 +301,7 @@ Not applicable: the page shows no data visualizations. If a project needs a char
 
 - Use landmarks: `<header>` for the introduction, `<nav>` for sections, a second labeled `<nav>` for contact links, and `<main>` for the reading column. All content sits inside a landmark.
 - The first focusable element is a skip link to the reading column.
-- Focus order follows the DOM order in both layouts.
+- Focus order follows the DOM order in both layouts. The sticky row and the window edges never hide a focused control.
 - The focus ring is 2px with a 3px offset, in the title color. Never remove it without an equal replacement.
 - Color is never the only signal. The current section also has a longer line or an underline.
 - Text contrast is at least 4.5:1 everywhere, including under the spotlight. Measured values are in `ui-tokens.md`.

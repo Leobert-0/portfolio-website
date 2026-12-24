@@ -9,7 +9,10 @@ export function SocialLinks({ links }: Props) {
   if (links.length === 0) return null;
 
   return (
-    <nav aria-label="Contact" className="flex flex-wrap items-center gap-2 px-gutter">
+    <nav
+      aria-label="Contact"
+      className="flex flex-wrap items-center gap-2 px-gutter pt-1.5 split:pt-0"
+    >
       {links.map(({ kind, href, label }) => (
         <a
           key={kind}

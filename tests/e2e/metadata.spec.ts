@@ -63,14 +63,18 @@ test("the tab icon and 1200 by 630 social preview load", async ({ page }) => {
     const image = new Image();
     image.src = link.href;
     await image.decode();
-    image.src = "/opengraph-image.png";
-    await image.decode();
-    return [image.naturalWidth, image.naturalHeight];
+    const preview = new Image();
+    preview.src = "/opengraph-image.png";
+    await preview.decode();
+    return [preview.naturalWidth, preview.naturalHeight];
   });
   expect(dimensions).toEqual([1200, 630]);
 });
 
-test("P-02 keeps the saved theme and offers a keyboard route home", async ({ page }) => {
+test("P-02 keeps the saved theme and offers a keyboard route home", async ({
+  page,
+  browserName,
+}) => {
   await page.addInitScript((key) => localStorage.setItem(key, "light"), THEME_STORAGE_KEY);
   const response = await page.goto("/unknown/page");
   expect(response?.status()).toBe(404);
@@ -81,7 +85,9 @@ test("P-02 keeps the saved theme and offers a keyboard route home", async ({ pag
   await expect(page.locator(".mountains")).toHaveCount(0);
   await expect(page.getByRole("link")).toHaveCount(1);
   const back = page.getByRole("link", { name: "Go to the portfolio" });
-  await page.keyboard.press("Tab");
+  // Safari leaves links out of the plain Tab order by default.
+  if (browserName === "webkit") await back.focus();
+  else await page.keyboard.press("Tab");
   await expect(back).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL("/");

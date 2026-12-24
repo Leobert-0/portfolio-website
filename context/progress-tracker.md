@@ -8,9 +8,9 @@ Update this file after every completed build-plan item. Anyone reading it should
 
 **Phase:** 5, quality and content approval.
 **Last completed:** Item 14, metadata, social preview and icons (24 December 2026).
-**In progress:** Nothing.
-**Next:** Item 15, accessibility, browser and device review.
-**Blocked:** Nothing for item 15. Keep LinkedIn out until verified. Release still needs screenshots, alt text, a production URL and owner review.
+**In progress:** Item 15, accessibility, browser and device review. The automated part is finished on `feat/15-accessibility-browser-and-device-review`.
+**Next:** The owner's real phone check, which completes item 15. Then item 16.
+**Blocked:** Item 15 needs a real phone, see Open Question 12. Keep LinkedIn out until verified. Release still needs screenshots, alt text, a production URL and owner review.
 **Build target:** First public release (Phases 0 to 6)
 
 Review the [profile](../src/content/profile.ts), [About](../src/content/about.ts), [experience](../src/content/experience.ts), [projects](../src/content/projects.ts) and [site metadata](../src/content/site.ts) in source form. The [GitHub repository](https://github.com/Leobert-0/portfolio-website) holds the source. The site has not been deployed.
@@ -183,6 +183,11 @@ The current decisions in short. Details are in the two tables below.
 | 2026-12-24 | Keep the button above the SVG and share its coordinates with the disc. Use the 32px spacing token for the halo blur | The focus ring stays visible across the ridges and CSS reverses the moving target and artwork together | MountainScene.tsx, SunToggle.tsx, globals.css, ui-tokens.md |
 | 2026-12-24 | Reset the fixed spotlight when motion or pointer preferences change | Stops tracking and restores the resting position without a reload | PortfolioShell.tsx, Spotlight.tsx, globals.css |
 | 2026-12-24 | Defer the production address to item 17 at the owner’s request. Export the canonical link and Open Graph metadata from the home page | Next.js applies the local file after layout metadata. Page overrides prevent localhost sharing links and keep the canonical off the 404 | layout.tsx, page.tsx, siteUrl.ts, not-found.tsx, robots.ts, sitemap.ts, library-docs.md |
+| 2026-12-25 | Transition one registered number, `--sun-rise`, instead of `left` and `top` | Firefox resolves container values in a second pass, so the sun traveled about 115px on every page load | tokens.css, globals.css, architecture.md, ui-tokens.md |
+| 2026-12-25 | Write the window height thresholds as 40rem and 50rem | Equal to 640px and 800px at the default text size. With 32px browser text, the contact links were cut off below the pinned profile | tokens.css, globals.css, ui-tokens.md, ui-rules.md |
+| 2026-12-25 | Give links and buttons a scroll margin, add 6px above the stacked contact links and draw the scroll area's ring inside the window | The sticky row could cover a focused control, and Firefox makes the scroll area a Tab stop | globals.css, SocialLinks.tsx, ui-tokens.md |
+| 2026-12-25 | Restore focus on a section link without reading `event.detail` | Firefox reports 1 for Enter, so keyboard focus was lost there | SectionNav.tsx, library-docs.md |
+| 2026-12-25 | Run every browser test in Chromium, Firefox and WebKit | Item 15 asks for all three, and two of the defects appeared only in Firefox | playwright.config.ts, library-docs.md |
 
 ---
 
@@ -196,6 +201,7 @@ Resolved in item 09. The Buttons paragraph of `ui-rules.md` mentions a button fo
 | 6 | Can you verify the LinkedIn destination from the PDF opens your profile when signed in? The automated check reached a sign-up page. | Owner | Before including LinkedIn |
 | 7 | Keep text links or supply official black and white marks? | Owner | Optional, before replacing the text fallback |
 | 8 | Vercel address or custom domain? | Owner | Item 17 |
+| 12 | On a real phone: does the page scroll normally, does the sun respond to a tap, does the section row stay at the top, and what happens after tapping “Download résumé”? Which phone and browser? | Owner | Item 15 |
 | 11 | Which screenshots may be published for the seven projects? May the four linked repositories and the live demo appear on the page? | Owner | Item 16 |
 
 ---
@@ -216,6 +222,11 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 
 | Date | Browser or device | Version | Item | Window size | Theme and motion | Result and notes |
 |---|---|---|---|---|---|---|
+| 2026-12-25 | Chromium on Windows | 161.0.8219.4 | 15 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced motion | Reviewed screenshots at all six sizes. Axe, contrast under the spotlight, every Tab stop, 200% and 400% zoom, and 20, 24 and 32px browser text passed |
+| 2026-12-25 | Firefox on Windows | 162.0.1 | 15 | Sizes in the browser tests | Both themes, default and reduced motion | The same checks passed, except touch drags, which need Chromium. Firefox does not scroll to a control that is partly in view. At least 66% of each focused control stayed visible in 54 combinations of width and height |
+| 2026-12-25 | WebKit on Windows (Playwright) | 27.2 | 15 | Sizes in the browser tests | Both themes, default and reduced motion | Axe, contrast, zoom and behavior passed. Skipped here: Tab order, browser text size and touch drags. This is Safari's engine, not Safari itself |
+| 2026-12-25 | Chrome on Windows, Lighthouse 13.9.1 mobile profile | 159.0.8154.113 | 15 | Mobile emulation | Default | Three runs: performance 99, accessibility, best practices and SEO 100. LCP 0.76 s, CLS 0, no third-party requests. The slowest of 36 recorded interaction events took 80 ms with a 4× slower processor, in Chromium 161 |
+| Pending | Real phone | | 15 | | | Waiting for the owner |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 14 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced motion | Verified P-02 with a 404 status, saved theme, visible focus and keyboard navigation home. Axe passed. No unexpected console errors. Checked the tab icon, social image dimensions and metadata without JavaScript |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 13 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, default and reduced motion | AC-11 and AC-12 passed. Checked pointer tracking, selection, scrolling, clicks, simulated touch, preference changes, navigation and chevrons. Axe and console checks passed |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 12 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, default and reduced motion | AC-06 to AC-08 passed. Verified click, tap, Enter, Space, reversal, saved light before rendering, blocked storage, focus, expansion and reading state. No separation between the button and disc wrapper during a full rise at 390px and 1440px. Axe and console checks passed |
@@ -234,6 +245,8 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 ---
 
 ## Notes
+
+- 2026-12-25: Item 15, automated part. AC-10 and AC-14 passed in the browser tests, and the technical part of AC-16 passed. Type checking, lint, nine unit tests and the static build passed. The suite has 63 tests per browser. In the last full run, Firefox passed 62 with one skipped, WebKit passed 53 with ten skipped, and Chromium passed 62 of 63. The failure was a timing assumption in the spotlight test. After the correction, that file passed ten times in a row in all three browsers. The JavaScript file with the project's components is 4.2 KB gzipped and the PDF is 77 KB. Thumbnail sizes can be measured once the images exist. The same 15 content checks remain open.
 
 - 2026-12-24: Item 14 passed type checking, lint, nine unit tests, 41 browser tests and the static build. Next.js warns about metadataBase until deployment. Checked that the generated pages omit localhost links. A separate build with a test origin verified the canonical, absolute social image and alt text, robots reference and one-entry sitemap. The same 15 content checks remain open.
 

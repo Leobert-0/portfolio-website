@@ -2,7 +2,7 @@
 
 The list of components, what each one is responsible for, and its variants and states. Read this before building any component. If a similar one exists, use it or extend it with a variant. Never create a second component that does the same job.
 
-The page has a shared style foundation. `tests/e2e/accessibility.spec.ts` checks the page heading, main landmark, browser console and axe results. Use neutral thumbnail blocks while the project screenshots are missing.
+The page has a shared style foundation. `tests/e2e/accessibility.spec.ts` checks axe results, text contrast under the spotlight and the browser console in both themes and layouts. `keyboard-focus.spec.ts` checks every Tab stop, and `zoom-and-text-size.spec.ts` checks zoom and larger browser text. Use neutral thumbnail blocks while the project screenshots are missing.
 
 ---
 
@@ -108,7 +108,7 @@ Item 06 added five server components. Reviewed in Chromium in both themes, split
 **SocialLinks** — built, `src/components/profile/SocialLinks.tsx`, R-05
 
 - Takes `links: ContactLink[]`. Renders the Contact navigation in the supplied order and returns nothing for an empty array.
-- Root classes `flex flex-wrap items-center gap-2 px-gutter`. Link classes `grid place-items-center transition-colors duration-(--motion-nav) hover:text-title focus-visible:text-title`.
+- Root classes `flex flex-wrap items-center gap-2 px-gutter pt-1.5 split:pt-0`. The top padding keeps the focus rings clear of the sticky row. Link classes `grid place-items-center transition-colors duration-(--motion-nav) hover:text-title focus-visible:text-title`.
 - Email adds `size-11 text-quiet` with a 20px Mail icon. Text links add `min-h-11 min-w-11 text-action text-teal`.
 - Verified GitHub and email at rest, hover and focus. Checked three, one and zero links using temporary data at 320px in both themes.
 
@@ -149,6 +149,7 @@ Item 07 added these server components under `src/components/`. Verified in split
 - Takes `sections: SectionDefinition[]`. Root classes `section-nav sticky top-0 z-10 mt-actions-nav flex flex-wrap gap-x-heading-content bg-paper px-gutter py-1.5 split:static split:flex-col split:flex-nowrap split:items-start split:bg-transparent split:py-0`.
 - Link classes `relative flex min-h-11 items-center gap-[13px] text-nav uppercase split:min-h-[39px]`. The current item has a teal underline in stacked mode or a longer line in split mode.
 - Verified both themes, both layouts, hover, keyboard focus, touch and wrapped navigation. About starts current in the HTML. With JavaScript, `useActiveSection` marks exactly one link based on the heading positions from `useScrollSurface`.
+- Item 15 verified that Enter keeps focus on the link in Chromium, Firefox and WebKit.
 - Item 10 verified all three current states, direct fragments, both scroll directions, layout changes and the end of a short Projects section before and after expanding a project.
 
 **BackToTop** — built, client, `src/components/ui/BackToTop.tsx`, R-10
@@ -168,7 +169,7 @@ Item 07 added these server components under `src/components/`. Verified in split
 **SunToggle** — built, client, `src/components/landscape/SunToggle.tsx`, R-06
 
 - No props. Root classes `sun-toggle z-[3] cursor-pointer rounded-full bg-transparent`. One native button uses `useTheme` to label the next action, “Switch to light mode” or “Switch to dark mode”.
-- The disc lifts with a warm halo on hover and keyboard focus. Reduced motion keeps only the halo. Position, ridge fill and disc opacity transitions reverse on activation.
+- The disc lifts with a warm halo on hover and keyboard focus. Reduced motion keeps only the halo. The `--sun-rise`, ridge fill and disc opacity transitions reverse on activation. Nothing moves on load.
 - Verified rest, hover, keyboard focus and reversal in split and stacked layouts. Both themes passed keyboard, simulated touch, reload, blocked storage, active section and expanded project checks.
 
 ### Not found page

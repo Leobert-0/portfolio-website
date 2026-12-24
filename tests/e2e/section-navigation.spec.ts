@@ -19,7 +19,8 @@ for (const javaScriptEnabled of [true, false]) {
       for (const width of [320, 699, 700, 1440]) {
         await page.setViewportSize({ width, height: 768 });
         await page.goto("/");
-        await page.evaluate(() => document.fonts.ready);
+        // Firefox never settles a promise while JavaScript is off.
+        await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe("loaded");
         const nav = page.getByRole("navigation", { name: "Sections" });
         const main = page.getByRole("main");
         const content = await main.innerText();
@@ -56,6 +57,17 @@ test("keyboard navigation retains focus and clears a wrapped sticky row", async 
     document.documentElement.style.fontSize = "24px";
   });
   const nav = page.getByRole("navigation", { name: "Sections" });
+  await expect
+    .poll(() =>
+      nav.evaluate((el) => {
+        const clearance = el.closest<HTMLElement>("[data-scroll-surface]")?.style;
+        return (
+          clearance?.getPropertyValue("--space-nav-height") ===
+          `${el.getBoundingClientRect().height}px`
+        );
+      }),
+    )
+    .toBe(true);
   const link = nav.getByRole("link", { name: "Experience" });
   await link.focus();
   await link.press("Enter");

@@ -32,6 +32,7 @@ for (const input of ["mouse", "keyboard", "touch"]) {
 
 test("the profile links keep their labels, targets and keyboard focus at 320px", async ({
   page,
+  browserName,
 }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -54,7 +55,9 @@ test("the profile links keep their labels, targets and keyboard focus at 320px",
 
   await page.getByRole("link", { name: "Skip to content" }).focus();
   for (const link of links) {
-    await page.keyboard.press("Tab");
+    // Safari leaves links out of the plain Tab order by default.
+    if (browserName === "webkit") await link.focus();
+    else await page.keyboard.press("Tab");
     await expect(link).toBeFocused();
     await expect(link).toBeInViewport({ ratio: 1 });
     await expect(link).toHaveCSS("outline-style", "solid");

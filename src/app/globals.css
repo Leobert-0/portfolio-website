@@ -55,6 +55,23 @@
     margin-inline: auto;
   }
 
+  /* Focus moved by the keyboard stops clear of the sticky navigation and the window edge. */
+  .portfolio-grid :is(a, button):not(.section-nav a) {
+    scroll-margin-block: calc(var(--space-nav-height, 3.5rem) + var(--spacing-paragraph))
+      var(--spacing-paragraph);
+  }
+
+  @variant split {
+    .portfolio-grid :is(a, button):not(.section-nav a) {
+      scroll-margin-block: var(--spacing-paragraph);
+    }
+  }
+
+  /* Firefox makes the scroll area a Tab stop. Its ring must stay inside the window. */
+  .portfolio-grid:focus-visible {
+    outline-offset: -2px;
+  }
+
   .landscape-slot {
     container-type: size;
     display: grid;
@@ -64,26 +81,24 @@
 
   .scene {
     container: scene / size;
-    --sun-x: var(--sun-night-x);
-    --sun-y: var(--sun-night-y);
+    /* Only the theme moves the sun. A transition on left and top would also run in Firefox */
+    /* when the container values resolve on load. */
+    --sun-rise: 0;
+    transition: --sun-rise var(--motion-sun) var(--ease-sunrise);
   }
 
   [data-theme="light"] .scene {
-    --sun-x: var(--sun-day-x);
-    --sun-y: var(--sun-day-y);
+    --sun-rise: 1;
   }
 
   .sun-position,
   .sun-toggle {
     position: absolute;
-    left: var(--sun-x);
-    top: var(--sun-y);
+    left: calc(var(--sun-night-x) + (var(--sun-day-x) - var(--sun-night-x)) * var(--sun-rise));
+    top: calc(var(--sun-night-y) + (var(--sun-day-y) - var(--sun-night-y)) * var(--sun-rise));
     translate: -50% -50%;
     width: var(--sun-hit);
     height: var(--sun-hit);
-    transition:
-      left var(--motion-sun) var(--ease-sunrise),
-      top var(--motion-sun) var(--ease-sunrise);
   }
 
   .sun-position {
@@ -154,6 +169,7 @@
   }
 
   .section-nav a {
+    scroll-margin-bottom: var(--spacing-paragraph);
     color: var(--quiet);
     transition: color var(--motion-nav);
   }
@@ -222,7 +238,7 @@
   /* Split layout: the grid is the only scroll area. It reaches the window edges, */
   /* and equal padding keeps its content inside the 1200px container. */
   @container portfolio (width >= 700px) {
-    @media (height >= 640px) {
+    @media (height >= 40rem) {
       .portfolio-grid {
         height: 100dvh;
         overflow-y: auto;
