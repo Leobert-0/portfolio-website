@@ -40,12 +40,14 @@ test("AC-06 reversing sunrise keeps the button aligned and returns to the night 
   await expectTheme(page, "light");
   const result = await page.evaluate(async () => {
     const button = document.querySelector("button.sun-toggle");
+    const scene = document.querySelector(".scene");
     const disc = document.querySelector(".sun-position");
-    if (!(button instanceof HTMLButtonElement) || !disc) throw new Error("Missing sun");
-    const travel = button
+    if (!(button instanceof HTMLButtonElement) || !scene || !disc) throw new Error("Missing sun");
+    const travel = scene
       .getAnimations()
       .find(
-        (animation) => animation instanceof CSSTransition && animation.transitionProperty === "top",
+        (animation) =>
+          animation instanceof CSSTransition && animation.transitionProperty === "--sun-rise",
       );
     if (!travel?.effect) throw new Error("Missing sunrise");
     const duration = travel.effect.getTiming().duration;
@@ -61,7 +63,9 @@ test("AC-06 reversing sunrise keeps the button aligned and returns to the night 
   expect(result.duration).toBe(1250);
   expect(result.before).toBeLessThan(start.y);
   expect(result.artwork).toBeCloseTo(result.before);
-  expect(result.after).toBeCloseTo(result.before);
+  // Firefox reverses from the current moment, not from the last painted frame. A jump would be
+  // far larger than the distance covered in one frame.
+  expect(Math.abs(result.after - result.before)).toBeLessThan(3);
   await expectTheme(page, "dark");
   await expect.poll(() => sun.boundingBox()).toEqual(start);
 });
@@ -122,10 +126,8 @@ test("AC-08 starts dark and restores light before the body renders without a sun
       observer.disconnect();
     });
     observer.observe(document, { childList: true, subtree: true });
-    document.addEventListener("transitionrun", (event) => {
-      if (event.propertyName === "top" || event.propertyName === "--paper")
-        performance.mark("sunrise");
-    });
+    // Nothing may animate on load, including values that a browser resolves in a second pass.
+    document.addEventListener("transitionrun", () => performance.mark("load-transition"));
   });
   await page.goto("/");
   await expectTheme(page, "dark");
@@ -136,7 +138,7 @@ test("AC-08 starts dark and restores light before the body renders without a sun
   await page.reload();
   await expectTheme(page, "light");
   expect(await page.evaluate(() => performance.getEntriesByName("initial-light").length)).toBe(1);
-  expect(await page.evaluate(() => performance.getEntriesByName("sunrise").length)).toBe(0);
+  expect(await page.evaluate(() => performance.getEntriesByName("load-transition").length)).toBe(0);
   await page.evaluate((key) => localStorage.setItem(key, "invalid"), THEME_STORAGE_KEY);
   await page.reload();
   await expectTheme(page, "dark");

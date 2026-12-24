@@ -73,6 +73,13 @@
   initial-value: #445876;
 }
 
+/* Sun position between night (0) and day (1). */
+@property --sun-rise {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 /* 1. Theme values. Dark is the default and the first-visit theme. */
 :root,
 [data-theme="dark"] {
@@ -162,7 +169,7 @@
 }
 
 @container portfolio (width >= 700px) {
-  @media (height >= 640px) {
+  @media (height >= 40rem) {
     .portfolio-grid {
       --type-name: clamp(2.375rem, 5.65cqw, 3.875rem);
       --type-about: clamp(0.8125rem, 1.5cqw, 0.9375rem);
@@ -186,7 +193,7 @@
 }
 
 @container portfolio (width >= 876px) {
-  @media (height >= 640px) {
+  @media (height >= 40rem) {
     .portfolio-grid {
       --space-gutter: 6cqw;
       --space-panel-y: 5.8cqw;
@@ -196,7 +203,7 @@
 
 /* Short desktop windows, such as a 1366 x 768 laptop with browser toolbars. */
 @container portfolio (width >= 700px) {
-  @media (640px <= height < 800px) {
+  @media (40rem <= height < 50rem) {
     .portfolio-grid {
       --type-name: clamp(2.375rem, min(5.65cqw, 6.4dvh), 3.875rem);
       --space-panel-y: min(5.8cqw, 6dvh);
@@ -318,7 +325,7 @@
 
 @custom-variant split {
   @container portfolio (width >= 700px) {
-    @media (height >= 640px) {
+    @media (height >= 40rem) {
       @slot;
     }
   }
@@ -326,7 +333,7 @@
 
 @custom-variant wide {
   @container portfolio (width >= 876px) {
-    @media (height >= 640px) {
+    @media (height >= 40rem) {
       @slot;
     }
   }

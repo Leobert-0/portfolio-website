@@ -186,7 +186,7 @@ In-page positions are anchors, not routes: `#about`, `#experience`, `#projects`.
 
 ### Layouts
 
-The layout depends on the width of the portfolio container and the height of the window, not on the device type. Exact values are in `ui-tokens.md`.
+The layout depends on the width of the portfolio container and the height of the window, not on the device type. The height threshold is 40rem, so it grows with the text size chosen in the browser. Exact values are in `ui-tokens.md`.
 
 | Layout | When | Contents |
 |---|---|---|
@@ -359,7 +359,7 @@ The focus ring uses the title color, because teal is too faint against the light
 
 - **Spotlight.** A fixed, full-window layer behind the content, with one radial gradient. `Spotlight` listens to `pointermove`, stores the latest coordinates, and writes `--spot-x` and `--spot-y` at most once per frame. It starts at 18% from the left and 16% from the top.
 - **Theme.** Theme colors are registered with `@property` as colors, so one transition on `<html>` blends every token at once.
-- **Sun.** `left` and `top` inside the scene transition with the sunrise easing. The scene is small, so the layout cost is limited to one absolutely positioned element.
+- **Sun.** One registered number, `--sun-rise`, transitions on the scene from 0 to 1 with the sunrise easing. The disc and the button calculate `left` and `top` from it. Do not transition `left` and `top` themselves: Firefox resolves container values in a second pass, so the sun would travel on every page load.
 - **Navigation lines and chevrons.** Short CSS transitions of 240ms.
 - **Reduced motion.** One CSS media query sets every transition to zero and turns off smooth scrolling. `Spotlight` stops listening.
 

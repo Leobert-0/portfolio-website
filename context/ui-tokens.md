@@ -121,6 +121,13 @@ The default Tailwind palette, type scale, radii, shadows and breakpoints are rem
   initial-value: #445876;
 }
 
+/* Sun position between night (0) and day (1). */
+@property --sun-rise {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 /* 1. Theme values. Dark is the default and the first-visit theme. */
 :root,
 [data-theme="dark"] {
@@ -210,7 +217,7 @@ The default Tailwind palette, type scale, radii, shadows and breakpoints are rem
 }
 
 @container portfolio (width >= 700px) {
-  @media (height >= 640px) {
+  @media (height >= 40rem) {
     .portfolio-grid {
       --type-name: clamp(2.375rem, 5.65cqw, 3.875rem);
       --type-about: clamp(0.8125rem, 1.5cqw, 0.9375rem);
@@ -234,7 +241,7 @@ The default Tailwind palette, type scale, radii, shadows and breakpoints are rem
 }
 
 @container portfolio (width >= 876px) {
-  @media (height >= 640px) {
+  @media (height >= 40rem) {
     .portfolio-grid {
       --space-gutter: 6cqw;
       --space-panel-y: 5.8cqw;
@@ -244,7 +251,7 @@ The default Tailwind palette, type scale, radii, shadows and breakpoints are rem
 
 /* Short desktop windows, such as a 1366 x 768 laptop with browser toolbars. */
 @container portfolio (width >= 700px) {
-  @media (640px <= height < 800px) {
+  @media (40rem <= height < 50rem) {
     .portfolio-grid {
       --type-name: clamp(2.375rem, min(5.65cqw, 6.4dvh), 3.875rem);
       --space-panel-y: min(5.8cqw, 6dvh);
@@ -366,7 +373,7 @@ The default Tailwind palette, type scale, radii, shadows and breakpoints are rem
 
 @custom-variant split {
   @container portfolio (width >= 700px) {
-    @media (height >= 640px) {
+    @media (height >= 40rem) {
       @slot;
     }
   }
@@ -374,7 +381,7 @@ The default Tailwind palette, type scale, radii, shadows and breakpoints are rem
 
 @custom-variant wide {
   @container portfolio (width >= 876px) {
-    @media (height >= 640px) {
+    @media (height >= 40rem) {
       @slot;
     }
   }
@@ -462,7 +469,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
   /* Split layout: the grid is the only scroll area. It reaches the window edges, */
   /* and equal padding keeps its content inside the 1200px container. */
   @container portfolio (width >= 700px) {
-    @media (height >= 640px) {
+    @media (height >= 40rem) {
       .portfolio-grid {
         height: 100dvh;
         overflow-y: auto;
@@ -635,8 +642,8 @@ Visitors can raise the default text size in their browser. Pixel sizes ignore th
 | Two-column threshold | Container 700px | `design.md` |
 | Wide proportions | Container 876px: 48% and 52%, instead of 47% and 53% | `design.md` |
 | Medium stacked threshold | Container 536px | `design.md` |
-| Two-column minimum height | Window 640px | derived |
-| Short desktop range | Window 640 to 799px | derived |
+| Two-column minimum height | Window 40rem, which is 640px at the default text size | derived |
+| Short desktop range | Window 40rem up to 50rem, 640 to 799px at the default text size | derived |
 | Padding beside the column gap | 2cqw each side; profile side 1cqw from 700 to 875px | `design.md` |
 | Introduction width | 31ch | `design.md` |
 | Entry columns | 24% for dates or thumbnail, 4.3% gap, remainder for text | `design.md` |
@@ -645,6 +652,8 @@ Visitors can raise the default text size in their browser. Pixel sizes ignore th
 | Smallest touch target | 44px; 48px for the sun | `design.md` |
 
 **Why the short desktop range exists.** `design.md` asks for the artwork to shrink first, then for a switch to the stacked layout. With a two-line name at full size, the profile text alone is about 640px tall. A 1366 × 768 laptop shows roughly 650px of page, which left no space for the landscape or the sun. In this range, the name and the vertical gaps also shrink with the window height. In the prototype, the landscape stayed at least 148px tall at every two-column size tested.
+
+**Why the height thresholds use `rem`.** In a media query, `rem` follows the text size chosen in the browser. The pinned profile cannot scroll, so at a 32px text size its contact links ended up below a 900px window. With `40rem`, larger text switches to the stacked layout before anything clips.
 
 These numbers were measured with a 21-character name and a three-line introduction. Measure again with the approved content in build-plan item 05.
 
@@ -760,6 +769,7 @@ Split link:    flex h-[39px] items-center gap-[13px] text-nav uppercase text-qui
 Split line:    29px × 1px, current color; active 58px, teal
 Stacked row:   sticky top-0 z-10 flex flex-wrap bg-paper px-gutter
 Stacked link:  min-h-11; active: 2px teal underline
+Focus clearance (derived): links and buttons use the same clearance as scroll-margin above, and the 12px paragraph gap below. In the split layout both are 12px. The scroll area draws its own ring 2px inside the window.
 Anchor clearance (derived): scroll-mt-nav-clearance uses the measured navigation height plus the paragraph gap. The fallback is one 44px row and 6px above and below for the focus ring, scaled with browser text.
 Active label:  text-title
 Hover, focus:  brighten the label only; never move the active marker
@@ -773,7 +783,7 @@ Edge masks (derived): soften the outer edge by the width of the page margin, cap
 Contours (derived): 1 SVG unit strokes use the contour color above. Coordinates are local to the 600 × 300 artwork.
 Split:     fills the space left under the contact links, up to 48cqw wide, anchored bottom left
 Stacked:   115px tall, mirrored, bottom edge fades out, 8px below the window edge (derived)
-Position:  --sun-night-x/y or --sun-day-x/y, measured to the center of the disc
+Position:  between --sun-night-x/y and --sun-day-x/y, measured to the center of the disc. The registered number --sun-rise (derived) runs from 0 to 1 and is the only part that transitions
 Button:    --sun-hit square, transparent, on top of the artwork
 Disc:      --sun-disc of the button size
 Hover:     disc lifts 4px and scales to 1.06 with a halo; the button does not move
@@ -793,6 +803,7 @@ Stops:     --spot-core at 0, --spot-mid at 46%, transparent at 100%
 ### Contact links
 
 ```
+Row:    pt-1.5 split:pt-0 (derived), so the sticky row does not cover the focus rings
 Link:   grid size-11 place-items-center
 Email:  Lucide Mail icon, 20px, text-quiet; hover and focus text-title
 Marks:  official GitHub and LinkedIn files, white in dark mode, black in light mode, 20px, never recolored

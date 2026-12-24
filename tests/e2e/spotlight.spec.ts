@@ -1,4 +1,16 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
+
+async function moveUntilFollowed(page: Page, x: number, y: number): Promise<void> {
+  await expect(async () => {
+    await page.mouse.move(x - 10, y - 10);
+    await page.mouse.move(x, y);
+    await expect(page.locator(".spotlight")).toHaveCSS(
+      "background-image",
+      new RegExp(`at ${x}px ${y}px`),
+      { timeout: 250 },
+    );
+  }).toPass({ timeout: 5000 });
+}
 
 test("AC-12 the spotlight paints the last mouse position once per frame and ignores touch", async ({
   page,
@@ -7,8 +19,8 @@ test("AC-12 the spotlight paints the last mouse position once per frame and igno
   const glow = page.locator(".spotlight");
   await expect(glow).toHaveCSS("background-image", /385px at 18% 16%/);
   await expect(glow).toHaveCSS("pointer-events", "none");
-  await page.mouse.move(100, 120);
-  await expect(glow).toHaveCSS("background-image", /at 100px 120px/);
+  // Tracking starts after hydration.
+  await moveUntilFollowed(page, 100, 120);
 
   const updates = await page.evaluate(async () => {
     const root = document.documentElement;
@@ -34,10 +46,8 @@ test("AC-12 the spotlight paints the last mouse position once per frame and igno
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(glow).toHaveCSS("background-image", /at 18% 16%/);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  // Chromium dispatches the media query change during the next rendering update.
-  await page.evaluate(() => new Promise(requestAnimationFrame));
-  await page.mouse.move(80, 90);
-  await expect(glow).toHaveCSS("background-image", /at 80px 90px/);
+  // Browsers deliver the media query change during a later rendering update.
+  await moveUntilFollowed(page, 80, 90);
 });
 
 test("AC-12 selection, scrolling and clicks pass through the fixed glow", async ({ page }) => {

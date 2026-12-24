@@ -6,11 +6,11 @@ import { useActiveSection } from "@/hooks/useActiveSection";
 
 type Props = { sections: SectionDefinition[] };
 
-function keepKeyboardFocus(event: MouseEvent<HTMLAnchorElement>): void {
-  if (event.detail !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
-    return;
+function keepFocus(event: MouseEvent<HTMLAnchorElement>): void {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const link = event.currentTarget;
-  // Fragment navigation can move keyboard focus to the body after Enter.
+  // Fragment navigation can move focus to the body. Firefox reports keyboard clicks with a
+  // detail of 1, so the input type cannot be read from the event.
   requestAnimationFrame(() => {
     if (document.activeElement === document.body) link.focus({ preventScroll: true });
   });
@@ -30,7 +30,7 @@ export function SectionNav({ sections }: Props) {
         <a
           key={id}
           href={`#${id}`}
-          onClick={keepKeyboardFocus}
+          onClick={keepFocus}
           aria-current={id === active ? "location" : undefined}
           className="relative flex min-h-11 items-center gap-[13px] text-nav uppercase split:min-h-[39px]"
         >
