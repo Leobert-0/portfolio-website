@@ -184,7 +184,7 @@ Not applicable: there is no form. Contact happens through email, GitHub and Link
 
 - The first screen answers who, what and where next, without scrolling or waiting.
 - Nothing appears on top of the page by itself: no welcome screen, banner or cookie notice. A project dialog opens only when the visitor asks for it.
-- On load, the text starts at 30% opacity and brightens as it rises into place, once, within about 1.6 seconds. It is never fully hidden, because hidden text breaks the Largest Contentful Paint budget. It needs no JavaScript and never blocks input. Nothing fades in on scroll.
+- On load, the text starts at 30% opacity and brightens as it rises into place, once, within about 2.5 seconds. The ridges climb and the sun rises from behind them within about 3 seconds. It is never fully hidden, because hidden text breaks the Largest Contentful Paint budget. It needs no JavaScript and never blocks input. Nothing fades in on scroll.
 - The visitor stays in control of scrolling, zoom, text size, text selection and the cursor.
 - The page is complete without discovering the sun. The switch is a pleasant extra and never carries information.
 
@@ -204,7 +204,7 @@ Not applicable: there is no form. Contact happens through email, GitHub and Link
 
 ## Landscape and Sun Rules
 
-- Five layered ridges, fine contour lines and three small birds. The ridges rise once on load and then never move.
+- Five layered ridges, fine contour lines and three small birds. The ridges rise once on load and then never move. They stay opaque, so the sun appears from behind them.
 - The artwork is original and made for this project. It does not copy a mountain, city or scene from a reference site.
 - The sun is the only theme control. There is no second toggle or menu.
 - In dark mode, the disc sits partly behind the farthest ridge, with enough showing to be recognized and selected.
@@ -285,7 +285,7 @@ Not applicable: there is no form. Contact happens through email, GitHub and Link
 
 - Motion has three jobs: show where the visitor is, show what can be activated, and make the theme change feel like a sunrise.
 - Durations and easing come from `ui-tokens.md`. Do not tune them inside components.
-- The theme never animates on page load, not even for a saved light theme.
+- The theme never animates on page load, not even for a saved light theme. The sun rises to the position of the saved theme, but the colors do not change.
 - Movement stops by itself. Nothing loops.
 - With reduced motion, the end state appears immediately and all states stay visible.
 - Haptics are not used.

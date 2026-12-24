@@ -178,7 +178,7 @@ Item 07 added these server components under `src/components/`. Verified in split
 **SunToggle** — built, client, `src/components/landscape/SunToggle.tsx`, R-06
 
 - No props. Root classes `sun-toggle z-[3] cursor-pointer rounded-full bg-transparent`. One native button uses `useTheme` to label the next action, “Switch to light mode” or “Switch to dark mode”.
-- The disc lifts with a warm halo on hover and keyboard focus. Reduced motion keeps only the halo. The `--sun-rise`, ridge fill and disc opacity transitions reverse on activation. Nothing moves on load.
+- The disc lifts with a warm halo on hover and keyboard focus. Reduced motion keeps only the halo. The `--sun-rise`, ridge fill and disc opacity transitions reverse on activation. On load, only the `dawn` entrance moves the disc. The button stays in place.
 - Verified rest, hover, keyboard focus and reversal in split and stacked layouts. Both themes passed keyboard, simulated touch, reload, blocked storage, active section and expanded project checks.
 
 ### Not found page
@@ -211,7 +211,7 @@ Item 07 added these server components under `src/components/`. Verified in split
 
 ## Animation Components
 
-None. The entrance is a set of CSS keyframes in `globals.css`: `enter` for text, `rise` for the ridges, `appear` and `draw`. Each part sets `--step` to take its turn.
+None. The entrance is a set of CSS keyframes in `globals.css`: `enter` for text, `rise` for the ridges, `dawn` for the sun, `appear` and `draw`. Each part sets `--step` to take its turn.
 
 ---
 

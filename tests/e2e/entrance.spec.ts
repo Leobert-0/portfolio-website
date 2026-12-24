@@ -18,7 +18,7 @@ test("the content enters once on load and ends fully visible", async ({ page }) 
   await page.goto("/");
   await expect
     .poll(() => page.evaluate(() => [...((window as { seen?: Set<string> }).seen ?? [])].sort()))
-    .toEqual(["appear", "draw", "enter", "rise"]);
+    .toEqual(["appear", "dawn", "draw", "enter", "rise"]);
   await expect.poll(() => entranceNames(page)).toEqual([]);
   const hidden = await page.evaluate(() =>
     Array.from(document.querySelectorAll("header > *, nav, main h2, main p, main li, .mountains g"))

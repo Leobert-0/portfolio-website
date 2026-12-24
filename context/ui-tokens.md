@@ -704,10 +704,10 @@ The design separates content with alignment, spacing and type, not with shadows.
 | `--motion-disc` | 1000ms | Disc color crossfade |
 | `--motion-paper` | 850ms | Page colors |
 | `--motion-dialog` | 320ms | Opening and closing a project dialog |
-| `--motion-enter` | 800ms | Each part of the entrance. The ridges take twice as long |
-| `--motion-enter-step` | 70ms | Delay between one part and the next |
+| `--motion-enter` | 1300ms | Each part of the entrance. The ridges and the sun take twice as long |
+| `--motion-enter-step` | 120ms | Delay between one part and the next |
 | `--ease-sunrise` | `cubic-bezier(.36, 0, .18, 1)` | Sun path, ridges, page colors |
-| `--ease-enter` | `cubic-bezier(.16, 1, .3, 1)` | Entrance and dialog panel |
+| `--ease-enter` | `cubic-bezier(.22, 1, .36, 1)` | Entrance and dialog panel |
 
 - With reduced motion, every duration is 0 and smooth scrolling is off.
 - An element with its own `color` transition, such as a navigation label, trails the page blend by up to 240ms. That is expected and settles before the sun stops.
