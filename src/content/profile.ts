@@ -10,6 +10,6 @@ export const profile = {
   ],
   resume: {
     href: "/resume.pdf",
-    downloadName: "leobert-vasquez-jaspe-resume.pdf",
+    downloadName: "Leobert-resume.pdf",
   },
 } satisfies Profile;

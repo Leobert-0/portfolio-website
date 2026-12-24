@@ -1,19 +1,11 @@
+import { ProfileIntro } from "@/components/profile/ProfileIntro";
+import { SocialLinks } from "@/components/profile/SocialLinks";
 import { profile } from "@/content/profile";
 
 export function ProfilePanel() {
   return (
     <div className="contents split:sticky split:top-0 split:-mb-px split:flex split:h-dvh split:flex-col split:self-start">
-      <header className="col-start-1 px-gutter pt-panel-y medium:row-start-1 split:pr-[1cqw] wide:pr-[2cqw]">
-        <h1 className="text-name text-title wrap-anywhere medium:w-3/5 split:w-full">
-          {profile.name}
-        </h1>
-        <p className="mt-name-title text-role text-title">{profile.title}</p>
-        <p className="mt-title-intro max-w-[31ch] text-intro">{profile.introduction}</p>
-        <div aria-hidden="true" className="mt-intro-actions flex gap-2 text-action">
-          <div className="h-11 w-36 max-w-2/5 rounded-action bg-tint" />
-          <div className="h-11 w-44 max-w-1/2 rounded-action border border-rule" />
-        </div>
-      </header>
+      <ProfileIntro />
 
       <div
         aria-hidden="true"
@@ -26,13 +18,7 @@ export function ProfilePanel() {
           </div>
         ))}
       </div>
-      <div aria-hidden="true" className="flex items-center px-gutter">
-        {profile.contactLinks.map(({ kind }) => (
-          <div key={kind} className="grid size-11 place-items-center">
-            <span className="size-5 rounded-full bg-rule" />
-          </div>
-        ))}
-      </div>
+      <SocialLinks links={profile.contactLinks} />
       <div
         data-landscape-slot
         aria-hidden="true"
