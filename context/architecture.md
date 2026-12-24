@@ -558,7 +558,7 @@ TypeScript checks them at build time. No runtime validation library is needed, b
 | `SectionDefinition` | id: `SectionId`, label |
 | `AboutContent` | paragraphs: string[] (two or three) |
 | `ExperienceItem` | id, role, organization, organizationUrl?, start (`YYYY` or `YYYY-MM`), end (`YYYY`, `YYYY-MM` or `present`), contribution, outcome?, technologies: string[] |
-| `ProjectItem` | id, title, problem, contribution, result, technologies: string[], thumbnail { src, alt, width, height }, links { demo?, repository? } |
+| `ProjectItem` | id, title, problem, contribution, result, technologies: string[], thumbnail { src, alt, width, height } or `private`, links { demo?, repository? } |
 
 `outcome` is optional, because not every role has a result the owner can state. When it is missing, the line is left out. One helper in `lib/` formats dates at the precision supplied by the owner. For year-only dates, show a single year when both years match and use “YYYY – Present” for a current role. Never fill in an unknown month.
 

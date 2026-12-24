@@ -53,6 +53,7 @@ export type ProjectItem = {
   contribution: string;
   result: string;
   technologies: string[];
-  thumbnail: { src: string; alt: string; width: number; height: number };
+  // “private” means that the project may be described but not shown.
+  thumbnail: { src: string; alt: string; width: number; height: number } | "private";
   links: { demo?: WebAddress; repository?: WebAddress };
 };

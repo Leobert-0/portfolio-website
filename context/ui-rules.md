@@ -273,6 +273,7 @@ Not applicable: there is no form. Contact happens through email, GitHub and Link
 ## Illustrations and Imagery
 
 - The landscape is inline SVG, drawn from tokens so it follows the theme.
+- A project that may not be shown is marked `private` and gets a neutral block with a lock icon.
 - Thumbnails show the actual project. Use a neutral block until a real image exists. Never use a stock photo or an unrelated screenshot.
 - Remove private data, customer names and access details from screenshots before adding them.
 - The GitHub and LinkedIn marks are the official files, white in dark mode and black in light mode. Both companies ask that their marks are not recolored.

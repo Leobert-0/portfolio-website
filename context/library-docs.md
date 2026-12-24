@@ -292,7 +292,7 @@ Docs: https://tailwindcss.com/docs
 Docs: https://lucide.dev/guide/packages/lucide-react
 
 - Purpose: interface icons.
-- Icons used: `ArrowDown`, `Download`, `ChevronDown`, `ArrowUp`, `Mail`, `ExternalLink`.
+- Icons used: `ArrowDown`, `Download`, `ChevronDown`, `ArrowUp`, `Mail`, `ExternalLink`, `Lock`.
 - Import by name, so only used icons are shipped: `import { ArrowDown } from "lucide-react"`.
 - Set the size with the `size` prop. Icons take the text color.
 - An icon next to a visible label is decorative. An icon-only link gets its name from the link's `aria-label`.
