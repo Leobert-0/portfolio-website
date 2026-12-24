@@ -57,12 +57,12 @@
     color: var(--title);
   }
 
-  .entry:has(a) {
+  .entry:has(a, button) {
     position: relative;
     isolation: isolate;
   }
 
-  .entry:has(a)::before {
+  .entry:has(a, button)::before {
     content: "";
     position: absolute;
     inset: -10px -12px;
@@ -71,49 +71,14 @@
     pointer-events: none;
   }
 
-  .entry:has(a):is(:hover, :focus-within)::before {
-    background: var(--row);
-  }
+  .entry:has(a, button):is(:hover, :focus-within, :has([aria-expanded="true"])) {
+    &::before {
+      background: var(--row);
+    }
 
-  .entry:has(a):is(:hover, :focus-within) h3 {
-    color: var(--teal);
-  }
-
-  /* Temporary project shapes until item 08. */
-  .shell-heading {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-  }
-
-  .shell-heading::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--rule);
-  }
-
-  .shell-lines {
-    display: grid;
-    gap: var(--spacing-paragraph);
-    padding-block: var(--spacing-entry-body);
-  }
-
-  .shell-lines > div {
-    height: var(--spacing-name-title);
-    background: var(--row);
-    border-radius: var(--radius-thumb);
-  }
-
-  .shell-lines > :first-child {
-    height: var(--spacing-paragraph);
-    background: var(--rule);
-  }
-
-  .shell-lines > :last-child {
-    height: var(--spacing-heading-content);
-    background: var(--tint);
-    border-radius: var(--radius-tag);
+    & h3 {
+      color: var(--teal);
+    }
   }
 
   /* Split layout: the grid is the only scroll area. It reaches the window edges, */

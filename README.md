@@ -6,7 +6,9 @@ A single-page portfolio for my full-stack development and QA work. I’m buildin
 
 The profile stays in view on desktop while the reading column scrolls. You can scroll from anywhere in the window, including over the profile. On smaller screens, the columns stack and the whole page scrolls. Press Tab, then Enter to skip to the reading column.
 
-The layout and both color palettes are in place. The blank shapes reserve space for the controls, project images, and mountain illustration. The [experience](src/content/experience.ts) and [seven project drafts](src/content/projects.ts) are available in the source while I build those sections.
+The profile links to my projects, résumé, GitHub and email. About, Experience and all seven projects are visible in the reading column. Select a project title to see my contribution and the result. You can keep multiple projects open.
+
+The blank shapes reserve space for section navigation, project screenshots and the mountain illustration. Both color palettes are in place. The sun control comes later.
 
 ## Run locally
 

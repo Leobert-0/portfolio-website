@@ -6,11 +6,11 @@ Update this file after every completed build-plan item. Anyone reading it should
 
 ## Current Status
 
-**Phase:** 2, content sections.
-**Last completed:** Item 07, About and Experience (24 December 2026).
+**Phase:** 2 complete. The content sections are ready for owner review.
+**Last completed:** Item 08, Projects with expandable details (24 December 2026).
 **In progress:** Nothing.
-**Next:** Item 08, Projects with expandable details. Use neutral blocks for the missing thumbnails.
-**Blocked:** Nothing for item 08. Keep LinkedIn out until verified. Release still needs screenshots, alt text, a production URL and owner review.
+**Next:** Item 09, section navigation and Back to top.
+**Blocked:** Nothing for item 09. Keep LinkedIn out until verified. Release still needs screenshots, alt text, a production URL and owner review.
 **Build target:** First public release (Phases 0 to 6)
 
 Review the [profile](../src/content/profile.ts), [About](../src/content/about.ts), [experience](../src/content/experience.ts), [projects](../src/content/projects.ts) and [site metadata](../src/content/site.ts) in source form. The [GitHub repository](https://github.com/Leobert-0/portfolio-website) holds the source. The site has not been deployed.
@@ -67,8 +67,8 @@ Checked the direct dependencies against `package.json`, `package-lock.json` and 
 ### Phase 2: Content Sections
 
 - [x] 06 Profile introduction, actions and contact links (2026-12-24, [feat/06-profile-actions-and-contact-links](https://github.com/Leobert-0/portfolio-website/tree/feat/06-profile-actions-and-contact-links))
-- [x] 07 About and Experience (2026-12-24, `feat/07-about-and-experience`)
-- [ ] 08 Projects with expandable details
+- [x] 07 About and Experience (2026-12-24, `46edd81` on `feat/07-about-and-experience`)
+- [x] 08 Projects with expandable details (2026-12-24, `feat/08-expandable-projects`)
 
 ### Phase 3: Navigation and Scrolling
 
@@ -176,6 +176,7 @@ The current decisions in short. Details are in the two tables below.
 | 2026-12-24 | Serve the original PDF with the download name `Leobert-resume.pdf` | The owner chose the filename. The source stays at `public/resume.pdf` | profile.ts, ProfileActions.tsx, ActionLink.tsx, profile-actions.spec.ts |
 | 2026-12-24 | Use the documented GitHub text fallback and a Mail icon | Official marks were unavailable. Only the two verified links appear | ProfilePanel.tsx, SocialLinks.tsx, BrandMark.tsx, ui-registry.md |
 | 2026-12-24 | Preserve the supplied date precision and show matching years once | Both roles have year-only dates. Missing outcomes take no space | formatExperienceDates.ts, ExperienceEntry.tsx, ExperienceSection.tsx |
+| 2026-12-24 | Pass server-rendered tags into each disclosure and reserve neutral thumbnail space | Keeps the tag list on the server and placeholder descriptions out of the page | ProjectsSection.tsx, ProjectEntry.tsx |
 
 ---
 
@@ -198,7 +199,7 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 - `public/resume.pdf` — review the revised download before release.
 - `src/content/profile.ts`, `about.ts`, `site.ts` — review the introduction, personal wording and metadata.
 - `src/content/experience.ts` and `projects.ts` — review the two roles, all seven project descriptions, shared contributions and links.
-- Review the desktop and stacked proportions with the profile actions, contacts, About and Experience. Section navigation, artwork and Projects still use decorative blocks.
+- Review the full page, project order and expanded details. Section navigation, artwork and project thumbnails still use decorative blocks.
 
 ---
 
@@ -206,6 +207,7 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 
 | Date | Browser or device | Version | Item | Window size | Theme and motion | Result and notes |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 08 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced and default motion | AC-13 disclosure interactions passed for all seven projects by click, simulated touch, Enter and Space at 320px and 1440px. Multiple panels stayed open. Checked expanded layouts, axe and browser console at all six sizes |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 07 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced motion for visual review | Both roles appeared in order with a 12px gap before tags. Dates moved above titles at 535px with a 5px gap. Axe and browser console checks passed |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 06 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced motion for visual and focus checks, default motion for downloads | AC-09 passed by click, Enter and simulated tap. File bytes and filename matched. Hover, keyboard focus, 44px targets, axe and browser console passed at all six sizes. Both labels fit at 320px and wrap with larger text. The laptop landscape slot remains 184px tall |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 05 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes with reduced motion, default motion for scrolling tests | AC-01 and AC-02 passed. Wheel and simulated touch worked across the window. All 33 width and height combinations had one scroll surface and no horizontal overflow. Skip link, End key and axe passed at the six review sizes in both themes |
@@ -217,6 +219,8 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 ---
 
 ## Notes
+
+- 2026-12-24: Item 08 passed type checking, lint, four unit tests, 16 browser tests and the static build. The content check still reports seven missing screenshots, seven missing descriptions and the production URL. The tracking part of AC-13 awaits item 10.
 
 - 2026-12-24: Item 07 passed type checking, lint, four unit tests, 13 browser tests and the static build. Reviewed a temporary linked role with an outcome and no tags. Personal wording is unchanged.
 
