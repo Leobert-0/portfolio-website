@@ -53,7 +53,33 @@
     grid-template-rows: minmax(0, 1fr);
   }
 
-  /* Temporary shapes for the sections that will replace them in items 07 and 08. */
+  .entry h3 {
+    color: var(--title);
+  }
+
+  .entry:has(a) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .entry:has(a)::before {
+    content: "";
+    position: absolute;
+    inset: -10px -12px;
+    z-index: -1;
+    border-radius: var(--radius-row);
+    pointer-events: none;
+  }
+
+  .entry:has(a):is(:hover, :focus-within)::before {
+    background: var(--row);
+  }
+
+  .entry:has(a):is(:hover, :focus-within) h3 {
+    color: var(--teal);
+  }
+
+  /* Temporary project shapes until item 08. */
   .shell-heading {
     display: flex;
     align-items: center;
@@ -79,12 +105,12 @@
     border-radius: var(--radius-thumb);
   }
 
-  :is(#experience, #projects) .shell-lines > :first-child {
+  .shell-lines > :first-child {
     height: var(--spacing-paragraph);
     background: var(--rule);
   }
 
-  :is(#experience, #projects) .shell-lines > :last-child {
+  .shell-lines > :last-child {
     height: var(--spacing-heading-content);
     background: var(--tint);
     border-radius: var(--radius-tag);
