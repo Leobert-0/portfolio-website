@@ -7,10 +7,10 @@ Update this file after every completed build-plan item. Anyone reading it should
 ## Current Status
 
 **Phase:** 6, release.
-**Last completed:** Item 14, metadata, social preview and icons (24 December 2026).
-**In progress:** Item 17, Vercel deployment, on `feat/17-vercel-deployment`. Items 15 and 16 are merged and live, but each has one open point.
-**Next:** The owner merges item 17, then item 18 on the public address.
-**Blocked:** Item 15 needs the phone check, see Open Question 12. Keep LinkedIn out until verified.
+**Last completed:** Item 17, Vercel deployment (25 December 2026).
+**In progress:** Item 18, release check. All technical checks passed on the public address.
+**Next:** Close items 16 and 18 once the owner approves the sharing image description.
+**Blocked:** Only that approval. Keep LinkedIn out until verified.
 **Build target:** First public release (Phases 0 to 6)
 
 Review the [profile](../src/content/profile.ts), [About](../src/content/about.ts), [experience](../src/content/experience.ts), [projects](../src/content/projects.ts) and [site metadata](../src/content/site.ts) in source form. The [GitHub repository](https://github.com/Leobert-0/portfolio-website) holds the source. The site is live at [leobertjaspe.vercel.app](https://leobertjaspe.vercel.app).
@@ -84,12 +84,12 @@ Checked the direct dependencies against `package.json`, `package-lock.json` and 
 ### Phase 5: Quality and Content Approval
 
 - [x] 14 Metadata, social preview and icons (2026-12-24, `feat/14-metadata-and-social-preview`)
-- [ ] 15 Accessibility, browser and device review
+- [x] 15 Accessibility, browser and device review (2026-12-25, `feat/15-accessibility-browser-and-device-review`)
 - [ ] 16 Content approval
 
 ### Phase 6: Release
 
-- [ ] 17 Vercel deployment
+- [x] 17 Vercel deployment (2026-12-25, `feat/17-vercel-deployment`)
 - [ ] 18 Release check
 
 ### After the First Release (Phases 7 to 8)
@@ -202,7 +202,6 @@ Resolved in item 09. The Buttons paragraph of `ui-rules.md` mentions a button fo
 |---|---|---|---|
 | 6 | Can you verify the LinkedIn destination from the PDF opens your profile when signed in? The automated check reached a sign-up page. | Owner | Before including LinkedIn |
 | 7 | Keep text links or supply official black and white marks? | Owner | Optional, before replacing the text fallback |
-| 12 | On a real phone: does the page scroll normally, does the sun respond to a tap, does the section row stay at the top, and what happens after tapping “Download résumé”? Which phone and browser? | Owner | Item 15 |
 
 ---
 
@@ -211,7 +210,6 @@ Resolved in item 09. The Buttons paragraph of `ui-rules.md` mentions a button fo
 Text that is drafted but not approved. List the file and entry here, and remove it after approval.
 
 - Review the [image description](../src/app/opengraph-image.alt.txt).
-- Review the full page, project order and expanded details. Try scrolling and using the section links with a mouse, keyboard and touch.
 
 ---
 
@@ -223,7 +221,9 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 | 2026-12-25 | Firefox on Windows | 162.0.1 | 15 | Sizes in the browser tests | Both themes, default and reduced motion | The same checks passed, except touch drags, which need Chromium. Firefox does not scroll to a control that is partly in view. At least 66% of each focused control stayed visible in 54 combinations of width and height |
 | 2026-12-25 | WebKit on Windows (Playwright) | 27.2 | 15 | Sizes in the browser tests | Both themes, default and reduced motion | Axe, contrast, zoom and behavior passed. Skipped here: Tab order, browser text size and touch drags. This is Safari's engine, not Safari itself |
 | 2026-12-25 | Chrome on Windows, Lighthouse 13.9.1 mobile profile | 159.0.8154.113 | 15 | Mobile emulation | Default | Three runs: performance 99, accessibility, best practices and SEO 100. LCP 0.76 s, CLS 0, no third-party requests. The slowest of 36 recorded interaction events took 80 ms with a 4× slower processor, in Chromium 161 |
-| Pending | Real phone | | 15 | | | Owner skipped it for now on 2026-12-25 |
+| 2026-12-25 | Chromium, Firefox and WebKit on Windows, public address | 161.0.8219.4, 162.0.1, 27.2 | 18 | Sizes in the browser tests | Both themes, default and reduced motion | Chromium passed 79 tests, Firefox 78 with one skipped, WebKit 54 with 25 skipped. No console messages, failed requests or third-party hosts. HTTPS, saved theme, `Leobert-resume.pdf`, link preview data and all seven external links passed |
+| 2026-12-25 | Chrome on Windows, Lighthouse mobile profile, public address | 159 | 18 | Mobile emulation | Default | Three runs: performance 99, 99 and 100. Accessibility, best practices and SEO 100. LCP 0.9 s, CLS 0, blocking time 90 to 110 ms |
+| 2026-12-25 | Owner's phone, model and browser not stated | | 15, 18 | | | Owner tested the public address and reported that scrolling, the section row, the sun, project details and the résumé download work |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 14 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced motion | Verified P-02 with a 404 status, saved theme, visible focus and keyboard navigation home. Axe passed. No unexpected console errors. Checked the tab icon, social image dimensions and metadata without JavaScript |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 13 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, default and reduced motion | AC-11 and AC-12 passed. Checked pointer tracking, selection, scrolling, clicks, simulated touch, preference changes, navigation and chevrons. Axe and console checks passed |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 12 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, default and reduced motion | AC-06 to AC-08 passed. Verified click, tap, Enter, Space, reversal, saved light before rendering, blocked storage, focus, expansion and reading state. No separation between the button and disc wrapper during a full rise at 390px and 1440px. Axe and console checks passed |
@@ -243,6 +243,7 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 
 ## Notes
 
+- 2026-12-25: Item 17 is merged and live. The preview needs a Vercel login, so its browser tests ran on the public address after the merge instead, and all passed. The résumé now saves as `Leobert-resume.pdf` there.
 - 2026-12-25: The page now says “Leobert Jaspe”, on one line at all six window sizes in the checks. Chromium passed 79 tests, Firefox 78 with one skipped, and WebKit 54 with 25 skipped. Type checking, lint, nine unit tests, the content check and the static build passed.
 - 2026-12-25: Item 17. The owner connected Vercel, and `main` is live at the production address. The content check passes. The branch preview needs a Vercel login and sends `X-Robots-Tag: noindex`, so the browser tests could not open it. They ran against the public address instead. Everything passed there except the title and metadata tests, which need this branch, and the résumé file name, which is fixed here. On the local production build of this branch, Chromium passed 79 tests, Firefox 78 with one skipped, and WebKit 54 with 25 skipped. One WebKit spotlight test failed first, because it moved the mouse before the script started. The test now waits. After the merge, repeat the tests on the public address and check that the saved file is `Leobert-resume.pdf`.
 - 2026-12-25: The owner answered the item 16 questions. Three résumé lines were replaced in the PDF. A pixel comparison found changes only at those lines, all seven links kept their destinations, and the text extracts in the right order. The content check reports only the production URL. The suite now has 78 tests per browser: Chromium passed 78, Firefox 77 with one skipped, WebKit 53 with 25 skipped. Type checking, lint, nine unit tests and the static build passed.
