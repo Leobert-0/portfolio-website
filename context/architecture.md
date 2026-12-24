@@ -615,7 +615,7 @@ The host is Vercel, connected to the Git repository.
 
 - Every branch other than `main` gets a preview URL.
 - `main` publishes to production.
-- The site address is `[PLACEHOLDER: production URL]`. It is needed for metadata, the sitemap and the social preview.
+- The site address is `https://leobertjaspe.vercel.app`, set in `src/content/site.ts`. It is needed for metadata, the sitemap and the social preview.
 
 ---
 

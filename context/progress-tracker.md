@@ -6,14 +6,14 @@ Update this file after every completed build-plan item. Anyone reading it should
 
 ## Current Status
 
-**Phase:** 5, quality and content approval.
+**Phase:** 6, release.
 **Last completed:** Item 14, metadata, social preview and icons (24 December 2026).
-**In progress:** Item 16, content approval, on `content/16-content-approval`. Also item 15, accessibility, browser and device review. The automated part is finished on `feat/15-accessibility-browser-and-device-review`.
-**Next:** Item 17. The owner has a Vercel account through GitHub and chose a `.vercel.app` address.
-**Blocked:** Item 15 stays open because the owner skipped the phone check for now, see Open Question 12. Item 16 stays open until the production URL is set and the last rows below are approved. Keep LinkedIn out until verified.
+**In progress:** Item 17, Vercel deployment, on `feat/17-vercel-deployment`. Items 15 and 16 are merged and live, but each has one open point.
+**Next:** The owner merges item 17, then item 18 on the public address.
+**Blocked:** Item 15 needs the phone check, see Open Question 12. Item 16 needs approval of the six image descriptions. Keep LinkedIn out until verified.
 **Build target:** First public release (Phases 0 to 6)
 
-Review the [profile](../src/content/profile.ts), [About](../src/content/about.ts), [experience](../src/content/experience.ts), [projects](../src/content/projects.ts) and [site metadata](../src/content/site.ts) in source form. The [GitHub repository](https://github.com/Leobert-0/portfolio-website) holds the source. The site has not been deployed.
+Review the [profile](../src/content/profile.ts), [About](../src/content/about.ts), [experience](../src/content/experience.ts), [projects](../src/content/projects.ts) and [site metadata](../src/content/site.ts) in source form. The [GitHub repository](https://github.com/Leobert-0/portfolio-website) holds the source. The site is live at [leobertjaspe.vercel.app](https://leobertjaspe.vercel.app).
 
 ---
 
@@ -128,9 +128,9 @@ One row per content item. Status values: `missing`, `placeholder`, `drafted`, `a
 | Demo and repository links | `src/content/projects.ts` | approved | No | Owner approved four repositories and two demos on 2026-12-25. All opened that day |
 | GitHub and LinkedIn marks | `src/components/ui/` | missing | No | GitHub uses the text fallback. LinkedIn is omitted until verified |
 | Landscape artwork | `src/components/landscape/MountainScene.tsx` | approved | Yes | Owner approved the desktop and stacked artwork on 2026-12-24 |
-| Page title and description | `src/content/site.ts` | drafted | Yes | Review alongside the profile |
-| Production address | `src/content/site.ts` | placeholder | Yes | Owner deferred to item 17. Set the public HTTPS URL and rebuild to enable the canonical, image tags and sitemap entry |
-| Social preview image | `src/app/opengraph-image.png` | drafted | Yes | 1200 × 630 rendering of the approved landscape with a separate alt text file |
+| Page title and description | `src/content/site.ts` | approved | Yes | Owner approved the text on 2026-12-25 with the shorter name “Leobert Jaspe”. The title follows the same form |
+| Production address | `src/content/site.ts` | approved | Yes | Owner supplied `https://leobertjaspe.vercel.app` on 2026-12-25 |
+| Social preview image | `src/app/opengraph-image.png` | approved | Yes | 1200 × 630. Owner accepted it for now on 2026-12-25 |
 | Site icon | `src/app/icon.svg` | drafted | Yes | Sun and ridges checked at 16, 32 and 64 pixels |
 
 ---
@@ -201,7 +201,7 @@ Resolved in item 09. The Buttons paragraph of `ui-rules.md` mentions a button fo
 |---|---|---|---|
 | 6 | Can you verify the LinkedIn destination from the PDF opens your profile when signed in? The automated check reached a sign-up page. | Owner | Before including LinkedIn |
 | 7 | Keep text links or supply official black and white marks? | Owner | Optional, before replacing the text fallback |
-| 8 | Which `.vercel.app` name did Vercel assign? The owner chose this type of address on 2026-12-25. | Owner | Item 17 |
+| 15 | Should the large name on the page also change to “Leobert Jaspe”? The résumé uses the full name. | Owner | Item 18 |
 | 12 | On a real phone: does the page scroll normally, does the sun respond to a tap, does the section row stay at the top, and what happens after tapping “Download résumé”? Which phone and browser? | Owner | Item 15 |
 
 ---
@@ -210,8 +210,7 @@ Resolved in item 09. The Buttons paragraph of `ui-rules.md` mentions a button fo
 
 Text that is drafted but not approved. List the file and entry here, and remove it after approval.
 
-- `src/content/site.ts` — the page title and description.
-- Review the [social image](../src/app/opengraph-image.png), [image description](../src/app/opengraph-image.alt.txt) and [tab icon](../src/app/icon.svg).
+- Review the [image description](../src/app/opengraph-image.alt.txt) and [tab icon](../src/app/icon.svg).
 - `src/content/projects.ts` — the six image descriptions.
 - Review the full page, project order and expanded details. Try scrolling and using the section links with a mouse, keyboard and touch.
 
