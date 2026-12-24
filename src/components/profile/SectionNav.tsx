@@ -1,7 +1,8 @@
 "use client";
 
-import { type MouseEvent, useEffect, useRef } from "react";
+import { type MouseEvent, useRef } from "react";
 import type { SectionDefinition } from "@/content/types";
+import { useActiveSection } from "@/hooks/useActiveSection";
 
 type Props = { sections: SectionDefinition[] };
 
@@ -17,21 +18,7 @@ function keepKeyboardFocus(event: MouseEvent<HTMLAnchorElement>): void {
 
 export function SectionNav({ sections }: Props) {
   const navRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const nav = navRef.current;
-    const grid = nav?.closest<HTMLElement>("[data-scroll-surface]");
-    if (!nav || !grid) return;
-
-    const observer = new ResizeObserver(() => {
-      grid.style.setProperty("--space-nav-height", `${nav.offsetHeight}px`);
-    });
-    observer.observe(nav);
-    return () => {
-      observer.disconnect();
-      grid.style.removeProperty("--space-nav-height");
-    };
-  }, []);
+  const active = useActiveSection(navRef, sections);
 
   return (
     <nav
@@ -44,7 +31,7 @@ export function SectionNav({ sections }: Props) {
           key={id}
           href={`#${id}`}
           onClick={keepKeyboardFocus}
-          aria-current={id === "about" ? "location" : undefined}
+          aria-current={id === active ? "location" : undefined}
           className="relative flex min-h-11 items-center gap-[13px] text-nav uppercase split:min-h-[39px]"
         >
           {label}

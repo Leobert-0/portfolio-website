@@ -148,7 +148,8 @@ Item 07 added these server components under `src/components/`. Verified in split
 
 - Takes `sections: SectionDefinition[]`. Root classes `section-nav sticky top-0 z-10 mt-actions-nav flex flex-wrap gap-x-heading-content bg-paper px-gutter py-1.5 split:static split:flex-col split:flex-nowrap split:items-start split:bg-transparent split:py-0`.
 - Link classes `relative flex min-h-11 items-center gap-[13px] text-nav uppercase split:min-h-[39px]`. The current item has a teal underline in stacked mode or a longer line in split mode.
-- Verified both themes, both layouts, hover, keyboard focus, touch and wrapped navigation. About is current until item 10.
+- Verified both themes, both layouts, hover, keyboard focus, touch and wrapped navigation. About starts current in the HTML. With JavaScript, `useActiveSection` marks exactly one link based on the heading positions from `useScrollSurface`.
+- Item 10 verified all three current states, direct fragments, both scroll directions, layout changes and the end of a short Projects section before and after expanding a project.
 
 **BackToTop** — built, client, `src/components/ui/BackToTop.tsx`, R-10
 

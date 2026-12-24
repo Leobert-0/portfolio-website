@@ -6,11 +6,11 @@ Update this file after every completed build-plan item. Anyone reading it should
 
 ## Current Status
 
-**Phase:** 3, navigation and scrolling.
-**Last completed:** Item 09, section navigation and Back to top (24 December 2026).
+**Phase:** 3 complete. Navigation and scrolling are ready for owner review.
+**Last completed:** Item 10, active section tracking (24 December 2026).
 **In progress:** Nothing.
-**Next:** Item 10, active section tracking.
-**Blocked:** Nothing for item 10. Keep LinkedIn out until verified. Release still needs screenshots, alt text, a production URL and owner review.
+**Next:** Item 11, mountain landscape. The owner reviews the artwork before the sun control is added.
+**Blocked:** Nothing for item 11. Keep LinkedIn out until verified. Release still needs screenshots, alt text, a production URL and owner review.
 **Build target:** First public release (Phases 0 to 6)
 
 Review the [profile](../src/content/profile.ts), [About](../src/content/about.ts), [experience](../src/content/experience.ts), [projects](../src/content/projects.ts) and [site metadata](../src/content/site.ts) in source form. The [GitHub repository](https://github.com/Leobert-0/portfolio-website) holds the source. The site has not been deployed.
@@ -72,8 +72,8 @@ Checked the direct dependencies against `package.json`, `package-lock.json` and 
 
 ### Phase 3: Navigation and Scrolling
 
-- [x] 09 Section navigation and Back to top (2026-12-24, `feat/09-section-navigation`)
-- [ ] 10 Active section tracking
+- [x] 09 Section navigation and Back to top (2026-12-24, `093cb07` on `feat/09-section-navigation`)
+- [x] 10 Active section tracking (2026-12-24, `feat/10-active-section-tracking`)
 
 ### Phase 4: Landscape and Theme
 
@@ -178,6 +178,7 @@ The current decisions in short. Details are in the two tables below.
 | 2026-12-24 | Preserve the supplied date precision and show matching years once | Both roles have year-only dates. Missing outcomes take no space | formatExperienceDates.ts, ExperienceEntry.tsx, ExperienceSection.tsx |
 | 2026-12-24 | Pass server-rendered tags into each disclosure and reserve neutral thumbnail space | Keeps the tag list on the server and placeholder descriptions out of the page | ProjectsSection.tsx, ProjectEntry.tsx |
 | 2026-12-24 | Use a native top anchor inside the scrolling grid and measure wrapped navigation for `scroll-mt-nav-clearance` | The pinned header cannot serve as a reliable target. The derived clearance keeps headings below a wrapped row | PortfolioShell.tsx, SectionNav.tsx, BackToTop.tsx, tokens.css, ui-tokens.md |
+| 2026-12-24 | Share one observer and one frame per measurement across navigation, reading column and sections | Wrapping, resizing and disclosure changes can all move the reading line or change the end of the scroll area | useScrollSurface.ts, useActiveSection.ts, activeSection.ts, SectionNav.tsx |
 
 ---
 
@@ -202,7 +203,7 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 - `public/resume.pdf` — review the revised download before release.
 - `src/content/profile.ts`, `about.ts`, `site.ts` — review the introduction, personal wording and metadata.
 - `src/content/experience.ts` and `projects.ts` — review the two roles, all seven project descriptions, shared contributions and links.
-- Review the full page, project order and expanded details. Landscape artwork and project thumbnails still use decorative blocks.
+- Review the full page, project order and expanded details. Try scrolling and using the section links with a mouse, keyboard and touch. Landscape artwork and project thumbnails still use decorative blocks.
 
 ---
 
@@ -210,6 +211,7 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 
 | Date | Browser or device | Version | Item | Window size | Theme and motion | Result and notes |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 10 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced and default motion | AC-03, AC-04 and the tracking part of AC-13 passed. Verified both scroll directions, the two-pixel boundary, direct fragments, a 699px to 700px round trip and project expansion. Axe and browser console checks passed |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 09 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced and default motion | AC-05 passed with and without JavaScript. Verified Enter focus, wrapped navigation at 320px, touch navigation and Back to top. Axe and console checks passed |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 08 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced and default motion | AC-13 disclosure interactions passed for all seven projects by click, simulated touch, Enter and Space at 320px and 1440px. Multiple panels stayed open. Checked expanded layouts, axe and browser console at all six sizes |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 07 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced motion for visual review | Both roles appeared in order with a 12px gap before tags. Dates moved above titles at 535px with a 5px gap. Axe and browser console checks passed |
@@ -223,6 +225,8 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 ---
 
 ## Notes
+
+- 2026-12-24: Item 10 passed type checking, lint, eight unit tests, 25 browser tests and the static build. Smooth navigation at 390px and 1440px selected About, Experience, Projects and back in reverse order. The 15 outstanding content checks remain unchanged.
 
 - 2026-12-24: Item 09 passed type checking, lint, four unit tests, 20 browser tests and the static build. About stays current until item 10.
 
