@@ -13,12 +13,13 @@ export function ProjectsSection() {
       className="scroll-mt-nav-clearance split:scroll-mt-panel-y"
     >
       <SectionHeading sectionId="projects">Projects</SectionHeading>
-      <ul className="space-y-entries">
+      <ul className="project-list space-y-entries">
         {projects.map(({ thumbnail, technologies, ...project }) => (
           <ProjectEntry
             key={project.id}
             project={project}
             thumbnail={<ProjectThumbnail thumbnail={thumbnail} />}
+            preview={<ProjectThumbnail thumbnail={thumbnail} size="dialog" />}
           >
             <TechTagList technologies={technologies} label={`Technologies for ${project.title}`} />
           </ProjectEntry>

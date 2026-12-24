@@ -292,7 +292,7 @@ Docs: https://tailwindcss.com/docs
 Docs: https://lucide.dev/guide/packages/lucide-react
 
 - Purpose: interface icons.
-- Icons used: `ArrowDown`, `Download`, `ChevronDown`, `ArrowUp`, `Mail`, `ExternalLink`, `Lock`.
+- Icons used: `ArrowDown`, `Download`, `Maximize2`, `X`, `ArrowUp`, `Mail`, `ExternalLink`, `Lock`.
 - Import by name, so only used icons are shipped: `import { ArrowDown } from "lucide-react"`.
 - Set the size with the `size` prop. Icons take the text color.
 - An icon next to a visible label is decorative. An icon-only link gets its name from the link's `aria-label`.
@@ -301,7 +301,7 @@ Docs: https://lucide.dev/guide/packages/lucide-react
 
 ## GitHub and LinkedIn Marks
 
-Not a dependency. These are official image files, supplied by the owner.
+Not a dependency. These are official image files in `public/brand/`, downloaded on 2026-12-25 from https://brand.github.com/GitHub_Logos.zip and the in-logo pack on https://brand.linkedin.com/downloads.
 
 | Mark | Source | Rules that affect this project |
 |---|---|---|
@@ -314,7 +314,7 @@ Use the white versions in dark mode and the black versions in light mode. If the
 
 ## Animation Libraries
 
-Not applicable: CSS transitions cover every movement. Do not add Motion, GSAP or similar.
+Not applicable: CSS transitions and keyframes cover every movement. Do not add Motion, GSAP or similar.
 
 ---
 
@@ -499,14 +499,14 @@ Read the computed `overflow-y` of the element marked `data-scroll-surface`. The 
 ### Download the résumé
 
 ```tsx
-<a href="/resume.pdf" download={profile.resume.downloadName}>Download résumé</a>
+<a href="/resume.pdf" download={profile.resume.downloadName}>Resume</a>
 ```
 
 The `download` attribute works because the file is on the same site. A file name in the `Content-Disposition` response header takes priority over it, so `next.config.ts` sends the same name. Some mobile browsers open the PDF in a viewer instead and offer to save it there. Note what happens on a real phone in item 15.
 
 ### Track layout changes
 
-One `ResizeObserver` watches the reading column and the three sections. It covers expanded projects, loaded thumbnails and the arrival of the font.
+One `ResizeObserver` watches the reading column and the three sections. It covers loaded thumbnails and the arrival of the font.
 
 ### Save the theme safely
 

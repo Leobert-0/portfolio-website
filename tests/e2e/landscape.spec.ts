@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
+import { settled } from "./settled";
 
 test("AC-02 and AC-10 the landscape clears the profile and frames the sun in both layouts", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
+  await settled(page);
   const scene = page.locator(".scene");
   for (const theme of ["dark", "light"]) {
     await page.evaluate((value) => {

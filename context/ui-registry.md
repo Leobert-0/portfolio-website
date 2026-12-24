@@ -108,14 +108,13 @@ Item 06 added five server components. Reviewed in Chromium in both themes, split
 **SocialLinks** — built, `src/components/profile/SocialLinks.tsx`, R-05
 
 - Takes `links: ContactLink[]`. Renders the Contact navigation in the supplied order and returns nothing for an empty array.
-- Root classes `flex flex-wrap items-center gap-2 px-gutter pt-1.5 split:pt-0`. The top padding keeps the focus rings clear of the sticky row. Link classes `grid place-items-center transition-colors duration-(--motion-nav) hover:text-title focus-visible:text-title`.
-- Email adds `size-11 text-quiet` with a 20px Mail icon. Text links add `min-h-11 min-w-11 text-action text-teal`.
+- Root classes `-ml-[11px] flex flex-wrap items-center gap-2 px-gutter pt-1.5 split:pt-0`. The top padding keeps the focus rings clear of the sticky row. Link classes `contact-link grid size-11 place-items-center text-mark`.
+- Email uses a 20px Mail icon. GitHub and LinkedIn use `BrandMark`.
 - Verified GitHub and email at rest, hover and focus. Checked three, one and zero links using temporary data at 320px in both themes.
 
-**BrandMark** — built with text fallback, `src/components/ui/BrandMark.tsx`, R-05
+**BrandMark** — built, `src/components/ui/BrandMark.tsx`, R-05
 
-- Takes `name: "github" | "linkedin"`. Both variants render a plain span inheriting the link's classes. The link supplies the accessible name.
-- Official files are missing. Use text until the owner supplies the white and black marks. Only GitHub is currently linked.
+- Takes `name: "github" | "linkedin"`. Uses the official white files in `public/brand/` as masks, 21px tall, painted with the link's color. The link supplies the accessible name.
 
 ### Reading column content
 
@@ -136,15 +135,20 @@ Item 07 added these server components under `src/components/`. Verified in split
 
 **ProjectEntry** — built, client, `src/components/entries/ProjectEntry.tsx`, R-09
 
-- Takes `project: Omit<ProjectItem, "thumbnail" | "technologies">`, `thumbnail: ReactNode` and `children: ReactNode` for the tags. Each button controls its own details with `aria-expanded` and `aria-controls`. Collapsed details remain in the HTML with `hidden`.
+- Takes `project: Omit<ProjectItem, "thumbnail" | "technologies">`, `thumbnail: ReactNode`, `preview: ReactNode` for the larger image and `children: ReactNode` for the tags. The button opens the project's `ProjectDialog`.
 - Root classes `entry grid grid-cols-[24%_1fr] items-start gap-x-[4.3%]`.
-- Button classes `group flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 text-left`. Chevron classes `shrink-0 transition-transform duration-(--motion-nav) group-aria-expanded:rotate-180`. The shared `entry` styles in `globals.css` highlight rows on hover, focus within and expansion.
-- Optional links use `inline-flex min-h-11 items-center gap-1 hover:underline focus-visible:underline`. The link row is omitted when empty.
-- Verified collapsed and expanded states, hover, keyboard focus, multiple open projects, reduced motion and reserved thumbnail proportions. Reviewed split and stacked views in both themes. Checked zero and one link in the actual content and two links with temporary data.
+- Button classes `entry-action flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 text-left`, with a 16px Maximize2 icon. `entry-action` stretches the hit area over the row. The link row uses `relative z-[1]` to stay above it.
+- The shared `entry` styles highlight a row on hover, keyboard focus and while its dialog is open. `project-list` softens the other rows on hover.
+
+**ProjectDialog** — built, part of `ProjectEntry`, `src/components/entries/ProjectDialog.tsx`, R-09
+
+- Takes `ref`, `titleId`, `title`, `preview` and `children`. A native `<dialog>` labeled by its h2, with the classes `project-dialog` and `project-panel`.
+- The Close button comes first, so it receives focus. A click outside closes the dialog only if the press also began outside.
+- Verified mouse, touch, Enter, Space, Escape, focus return, a still page behind, and 20 to 32px browser text.
 
 **ProjectThumbnail** — built, server, `src/components/ui/ProjectThumbnail.tsx`, R-09
 
-- Takes `thumbnail: ProjectItem["thumbnail"]`. Renders `next/image` with `aspect-[330/204] w-full rounded-thumb bg-row object-cover text-tag` and `sizes="150px"`.
+- Takes `thumbnail: ProjectItem["thumbnail"]`. Renders `next/image` with `aspect-[330/204] w-full rounded-thumb bg-row object-cover text-tag` and `sizes="150px"`. `size="dialog"` renders the larger image, or nothing for a private project.
 - For a `private` project it renders a neutral block with the same proportions and a labeled 20px Lock icon in `text-quiet`.
 
 ### Section navigation
@@ -174,7 +178,7 @@ Item 07 added these server components under `src/components/`. Verified in split
 **SunToggle** — built, client, `src/components/landscape/SunToggle.tsx`, R-06
 
 - No props. Root classes `sun-toggle z-[3] cursor-pointer rounded-full bg-transparent`. One native button uses `useTheme` to label the next action, “Switch to light mode” or “Switch to dark mode”.
-- The disc lifts with a warm halo on hover and keyboard focus. Reduced motion keeps only the halo. The `--sun-rise`, ridge fill and disc opacity transitions reverse on activation. Nothing moves on load.
+- The disc lifts with a warm halo on hover and keyboard focus. Reduced motion keeps only the halo. The `--sun-rise`, ridge fill and disc opacity transitions reverse on activation. On load, only the `dawn` entrance moves the disc. The button stays in place.
 - Verified rest, hover, keyboard focus and reversal in split and stacked layouts. Both themes passed keyboard, simulated touch, reload, blocked storage, active section and expanded project checks.
 
 ### Not found page
@@ -207,7 +211,7 @@ Item 07 added these server components under `src/components/`. Verified in split
 
 ## Animation Components
 
-None planned. Motion uses CSS transitions and native browser APIs, so no animation library or wrapper components are needed.
+None. The entrance is a set of CSS keyframes in `globals.css`: `enter` for text, `rise` for the ridges, `dawn` for the sun, `appear` and `draw`. Each part sets `--step` to take its turn.
 
 ---
 
@@ -242,7 +246,7 @@ Check the window sizes in AC-01, AC-02 and AC-10 of `project-overview.md`.
 | ActionLink | Rest, hover, focus, wrapped onto two lines |
 | SectionNav | Each section current, hover and focus on a section that is not current |
 | SunToggle | Rest, hover, focus and mid-transition, in both themes |
-| ProjectEntry | Collapsed, expanded, no links, one link, two links |
+| ProjectEntry | Rest, hover beside others, dialog open, private, no links, one link, two links |
 | SocialLinks | Three links, one link, no links |
 | Spotlight | Resting, following, resting again with reduced motion |
 

@@ -97,6 +97,9 @@
   --row: rgb(130 169 218 / 0.075);
   --thumb: #445876;
   --focus: var(--title);
+  /* Official brand marks are only white or black. */
+  --mark: #fff;
+  --scrim: rgb(5 10 20 / 0.72);
 
   --ridge-1: #364966;
   --ridge-2: #293e5f;
@@ -128,6 +131,8 @@
   --tint: rgb(13 139 117 / 0.1);
   --row: rgb(63 133 134 / 0.07);
   --thumb: #b1c6c0;
+  --mark: #000;
+  --scrim: rgb(20 40 60 / 0.42);
 
   --ridge-1: #ebc7a9;
   --ridge-2: #c2ced0;
@@ -229,10 +234,12 @@
 
   --radius-thumb: 5px;
   --radius-row: 8px;
+  --radius-panel: 14px;
   --radius-tag: 24px;
   --radius-action: 50px;
 
   --ease-sunrise: cubic-bezier(0.36, 0, 0.18, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
 
   --spacing-name-title: 9px;
   --spacing-heading-content: 16px;
@@ -256,6 +263,7 @@
   --color-row: var(--row);
   --color-thumb: var(--thumb);
   --color-focus: var(--focus);
+  --color-mark: var(--mark);
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
 
@@ -342,6 +350,9 @@
 /* 5. Motion values that CSS and tests both read. */
 :root {
   --motion-nav: 240ms;
+  --motion-dialog: 320ms;
+  --motion-enter: 1300ms;
+  --motion-enter-step: 120ms;
   --motion-sun: 1250ms;
   --motion-disc: 1000ms;
   --motion-paper: 850ms;

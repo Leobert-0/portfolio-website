@@ -102,7 +102,7 @@ It is public and read-only. The owner maintains it through project files. There 
 - Exactly one navigation link has `aria-current="location"`.
 - Navigation never reorders, unmounts or hides content.
 - The sun toggles on click, tap, Enter and Space only. It can be reversed at any moment.
-- A theme change keeps the scroll position, focus, expanded projects and active section.
+- A theme change keeps the scroll position, focus and active section.
 - Pointer coordinates and scroll positions never go through React state on every event.
 - With reduced motion, theme changes and navigation are immediate, and the spotlight rests.
 

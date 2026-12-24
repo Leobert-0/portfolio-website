@@ -7,10 +7,10 @@ Update this file after every completed build-plan item. Anyone reading it should
 ## Current Status
 
 **Phase:** 6, release.
-**Last completed:** Item 17, Vercel deployment (25 December 2026).
-**In progress:** Item 18, release check. All technical checks passed on the public address.
-**Next:** Close items 16 and 18 once the owner approves the sharing image description.
-**Blocked:** Only that approval. Keep LinkedIn out until verified.
+**Last completed:** Item 18, release check (25 December 2026).
+**In progress:** Item 19, the owner's first round of feedback, on `feat/19-motion-and-project-dialog`.
+**Next:** The owner merges item 19. Repeat the live checks afterwards.
+**Blocked:** Nothing.
 **Build target:** First public release (Phases 0 to 6)
 
 Review the [profile](../src/content/profile.ts), [About](../src/content/about.ts), [experience](../src/content/experience.ts), [projects](../src/content/projects.ts) and [site metadata](../src/content/site.ts) in source form. The [GitHub repository](https://github.com/Leobert-0/portfolio-website) holds the source. The site is live at [leobertjaspe.vercel.app](https://leobertjaspe.vercel.app).
@@ -85,17 +85,18 @@ Checked the direct dependencies against `package.json`, `package-lock.json` and 
 
 - [x] 14 Metadata, social preview and icons (2026-12-24, `feat/14-metadata-and-social-preview`)
 - [x] 15 Accessibility, browser and device review (2026-12-25, `feat/15-accessibility-browser-and-device-review`)
-- [ ] 16 Content approval
+- [x] 16 Content approval (2026-12-25, `content/16-content-approval`)
 
 ### Phase 6: Release
 
 - [x] 17 Vercel deployment (2026-12-25, `feat/17-vercel-deployment`)
-- [ ] 18 Release check
+- [x] 18 Release check (2026-12-25, `docs/18-release-check`)
 
 ### After the First Release (Phases 7 to 8)
 
 - [ ] Phase 7: Content upkeep
 - [ ] Phase 8: Optional improvements
+  - [ ] 19 Entrance, brand marks, project focus and dialog (`feat/19-motion-and-project-dialog`)
 
 ---
 
@@ -111,7 +112,7 @@ One row per content item. Status values: `missing`, `placeholder`, `drafted`, `a
 | Professional title | `src/content/profile.ts` | approved | Yes | Role from the résumé headline |
 | Introduction | `src/content/profile.ts` | approved | Yes | Owner approved the page text on 2026-12-25 |
 | GitHub link | `src/content/profile.ts` | approved | No | Owner approved. Profile returned HTTP 200 |
-| LinkedIn link | `src/content/profile.ts` | missing | No | Owner approved. Omitted because LinkedIn redirected to a sign-up page |
+| LinkedIn link | `src/content/profile.ts` | approved | No | Owner confirmed on 2026-12-25 that it works |
 | Email address | `src/content/profile.ts` | approved | Yes | Owner approved. Matches the PDF mail link |
 | About paragraphs | `src/content/about.ts` | approved | Yes | Three paragraphs based on the résumé and owner notes |
 | Experience 1 · `setpoint-qa-engineer` | `src/content/experience.ts` | approved | Yes | Current role first. Year-only start |
@@ -126,7 +127,7 @@ One row per content item. Status values: `missing`, `placeholder`, `drafted`, `a
 | Project thumbnails | `public/projects/` | approved | Yes | Owner approved six images on 2026-12-25. ArgoNavis is private and shows a lock |
 | Thumbnail descriptions | `src/content/projects.ts` | approved | Yes | Owner approved them on 2026-12-25 and asked for the Rhodesian one to mention its statistics |
 | Demo and repository links | `src/content/projects.ts` | approved | No | Owner approved four repositories and two demos on 2026-12-25. All opened that day |
-| GitHub and LinkedIn marks | `src/components/ui/` | missing | No | GitHub uses the text fallback. LinkedIn is omitted until verified |
+| GitHub and LinkedIn marks | `public/brand/` | drafted | No | Official files from both brand pages. Owner reviews them with item 19 |
 | Landscape artwork | `src/components/landscape/MountainScene.tsx` | approved | Yes | Owner approved the desktop and stacked artwork on 2026-12-24 |
 | Page title and description | `src/content/site.ts` | approved | Yes | Owner approved the text on 2026-12-25 with the shorter name “Leobert Jaspe”. The title follows the same form |
 | Production address | `src/content/site.ts` | approved | Yes | Owner supplied `https://leobertjaspe.vercel.app` on 2026-12-25 |
@@ -191,6 +192,11 @@ The current decisions in short. Details are in the two tables below.
 | 2026-12-25 | Draft six thumbnails from public sources: the live Health Radar and Rhodesian sites, the owner's Atlag and Mirror Match repositories, and IronCore and Burial-DBMS run locally with their own sample data | Real screenshots without private data. The owner still approves each one | public/projects/, projects.ts |
 | 2026-12-25 | Render thumbnails on the server with `ProjectThumbnail`. A project marked `private` shows a lock instead of an image | The owner confirmed that ArgoNavis is exclusive to the company | ProjectThumbnail.tsx, ProjectsSection.tsx, ProjectEntry.tsx |
 | 2026-12-25 | Send the résumé's download name in a `Content-Disposition` header | On Vercel, the download was saved as `resume.pdf`, because its own header overrides the `download` attribute | next.config.ts, profile-actions.spec.ts, architecture.md, library-docs.md |
+| 2026-12-25 | Show project details in a native dialog instead of expanding inline | The owner asked for it. This replaces the inline expansion in `design.md` | ProjectEntry.tsx, ProjectDialog.tsx, globals.css, project-overview.md, ui-rules.md |
+| 2026-12-25 | Animate the content once on load with CSS only, starting at 30% opacity | The owner found the static page a weak first impression. Fully hidden text raised the Largest Contentful Paint from 0.9 to 2.9 seconds | globals.css, tokens.css, ui-rules.md |
+| 2026-12-25 | Label the PDF link “Resume” without accents or “Download” | The owner prefers it. The icon still shows that it downloads | ProfileActions.tsx, ui-rules.md |
+| 2026-12-25 | Use the official white GitHub and LinkedIn files as masks | One file serves both themes, and the marks stay pure white or black | BrandMark.tsx, public/brand/ |
+| 2026-12-25 | Soften the other projects while the pointer is on one | The owner asked for a stronger focus. It is limited to a mouse or trackpad | globals.css, ui-rules.md |
 
 ---
 
@@ -200,8 +206,6 @@ Resolved in item 09. The Buttons paragraph of `ui-rules.md` mentions a button fo
 
 | # | Question | Owner | Needed by |
 |---|---|---|---|
-| 6 | Can you verify the LinkedIn destination from the PDF opens your profile when signed in? The automated check reached a sign-up page. | Owner | Before including LinkedIn |
-| 7 | Keep text links or supply official black and white marks? | Owner | Optional, before replacing the text fallback |
 
 ---
 
@@ -209,7 +213,7 @@ Resolved in item 09. The Buttons paragraph of `ui-rules.md` mentions a button fo
 
 Text that is drafted but not approved. List the file and entry here, and remove it after approval.
 
-- Review the [image description](../src/app/opengraph-image.alt.txt).
+- Nothing is waiting.
 
 ---
 
@@ -221,6 +225,8 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 | 2026-12-25 | Firefox on Windows | 162.0.1 | 15 | Sizes in the browser tests | Both themes, default and reduced motion | The same checks passed, except touch drags, which need Chromium. Firefox does not scroll to a control that is partly in view. At least 66% of each focused control stayed visible in 54 combinations of width and height |
 | 2026-12-25 | WebKit on Windows (Playwright) | 27.2 | 15 | Sizes in the browser tests | Both themes, default and reduced motion | Axe, contrast, zoom and behavior passed. Skipped here: Tab order, browser text size and touch drags. This is Safari's engine, not Safari itself |
 | 2026-12-25 | Chrome on Windows, Lighthouse 13.9.1 mobile profile | 159.0.8154.113 | 15 | Mobile emulation | Default | Three runs: performance 99, accessibility, best practices and SEO 100. LCP 0.76 s, CLS 0, no third-party requests. The slowest of 36 recorded interaction events took 80 ms with a 4× slower processor, in Chromium 161 |
+| 2026-12-25 | Chromium, Firefox and WebKit on Windows, local build | 161.0.8219.4, 162.0.1, 27.2 | 19 | Sizes in the browser tests | Both themes, default and reduced motion | After the slower entrance: Chromium passed 86 tests, Firefox 85 with one skipped, WebKit 61 with 25 skipped. Lighthouse mobile, three runs: 100 in every category, LCP 0.9 s. Reviewed the entrance frames in Chromium at 1440 dark and 390 light |
+| 2026-12-25 | Chromium, Firefox and WebKit on Windows, local build | 161.0.8219.4, 162.0.1, 27.2 | 19 | Sizes in the browser tests | Both themes, default and reduced motion | Chromium passed 86 tests, Firefox 85 with one skipped, WebKit 61 with 25 skipped. Lighthouse mobile, three runs: 100 in every category, LCP 0.9 s, CLS 0. Reviewed the entrance, project focus and dialog in screenshots |
 | 2026-12-25 | Chromium, Firefox and WebKit on Windows, public address | 161.0.8219.4, 162.0.1, 27.2 | 18 | Sizes in the browser tests | Both themes, default and reduced motion | Chromium passed 79 tests, Firefox 78 with one skipped, WebKit 54 with 25 skipped. No console messages, failed requests or third-party hosts. HTTPS, saved theme, `Leobert-resume.pdf`, link preview data and all seven external links passed |
 | 2026-12-25 | Chrome on Windows, Lighthouse mobile profile, public address | 159 | 18 | Mobile emulation | Default | Three runs: performance 99, 99 and 100. Accessibility, best practices and SEO 100. LCP 0.9 s, CLS 0, blocking time 90 to 110 ms |
 | 2026-12-25 | Owner's phone, model and browser not stated | | 15, 18 | | | Owner tested the public address and reported that scrolling, the section row, the sun, project details and the résumé download work |
@@ -243,6 +249,7 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 
 ## Notes
 
+- 2026-12-25: The owner approved the sharing image description, which closed items 16 and 18. AC-01 to AC-16 passed on the public address that day, with the wording used before item 19. The owner then asked for a slower, more dramatic entrance.
 - 2026-12-25: Item 17 is merged and live. The preview needs a Vercel login, so its browser tests ran on the public address after the merge instead, and all passed. The résumé now saves as `Leobert-resume.pdf` there.
 - 2026-12-25: The page now says “Leobert Jaspe”, on one line at all six window sizes in the checks. Chromium passed 79 tests, Firefox 78 with one skipped, and WebKit 54 with 25 skipped. Type checking, lint, nine unit tests, the content check and the static build passed.
 - 2026-12-25: Item 17. The owner connected Vercel, and `main` is live at the production address. The content check passes. The branch preview needs a Vercel login and sends `X-Robots-Tag: noindex`, so the browser tests could not open it. They ran against the public address instead. Everything passed there except the title and metadata tests, which need this branch, and the résumé file name, which is fixed here. On the local production build of this branch, Chromium passed 79 tests, Firefox 78 with one skipped, and WebKit 54 with 25 skipped. One WebKit spotlight test failed first, because it moved the mouse before the script started. The test now waits. After the merge, repeat the tests on the public address and check that the saved file is `Leobert-resume.pdf`.

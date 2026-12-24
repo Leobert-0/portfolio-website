@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import type { SectionId } from "@/content/types";
+import { settled } from "./settled";
 
 test.use({ reducedMotion: "reduce" });
 
@@ -24,7 +25,7 @@ for (const width of [390, 1440]) {
   }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
+    await settled(page);
     await expectCurrent(page, "about");
 
     const nav = page.getByRole("navigation", { name: "Sections" });
@@ -50,22 +51,15 @@ for (const width of [390, 1440]) {
     await expectCurrent(page, "about");
   });
 
-  test(`AC-04 and AC-13 a short final section responds to expansion at ${width}px`, async ({
-    page,
-  }) => {
+  test(`AC-04 a short final section becomes current at the end at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
+    await settled(page);
     // Simulate a portfolio with only one project without changing the content files.
     await page.addStyleTag({ content: "#projects > ul > li:not(:first-child) { display: none }" });
     await scrollToEnd(page, 3);
     await expectCurrent(page, "experience");
     await scrollToEnd(page, 2);
-    await expectCurrent(page, "projects");
-    const project = page.getByRole("region", { name: "Projects" }).getByRole("button");
-    await project.click();
-    await expectCurrent(page, "experience");
-    await project.click();
     await expectCurrent(page, "projects");
   });
 }

@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { settled } from "./settled";
 
 async function expectUsable(page: Page, label: string): Promise<void> {
   const layout = await page.evaluate(() => {
@@ -26,6 +27,18 @@ async function expectUsable(page: Page, label: string): Promise<void> {
   if (layout.split) expect(layout.contactsBottom, label).toBeLessThan(layout.windowHeight);
   expect(layout.sceneHeight, label).toBeGreaterThanOrEqual(80);
 
+  // Long details scroll inside the dialog, and Close stays in reach.
+  await page.getByRole("region", { name: "Projects" }).getByRole("button").first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth), label).toBe(0);
+  await dialog.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+  await expect(dialog.getByRole("link").last()).toBeInViewport({ ratio: 1 });
+  const close = dialog.getByRole("button", { name: "Close project details" });
+  await expect(close).toBeInViewport({ ratio: 1 });
+  await close.click();
+  await expect(dialog).toBeHidden();
+
   const sun = page.locator(".sun-toggle");
   for (const theme of ["light", "dark"]) {
     await sun.click();
@@ -46,7 +59,7 @@ test.describe("page zoom", () => {
     test(`AC-14 the page works in the space left at ${width} × ${height}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
+      await settled(page);
       await expectUsable(page, `${width} × ${height}`);
     });
   }
@@ -81,7 +94,7 @@ for (const size of [20, 24, 32]) {
         await client.send("Page.setFontSizes", { fontSizes: { standard: size, fixed: size } });
       }
       await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
+      await settled(page);
       await expect(page.locator("html")).toHaveCSS("font-size", `${size}px`);
       await expectUsable(page, `${width} × ${height}`);
       await browser.close();

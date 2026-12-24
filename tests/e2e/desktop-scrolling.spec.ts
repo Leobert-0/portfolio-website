@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { settled } from "./settled";
 
 const desktopSizes = [
   { width: 1440, height: 900 },
@@ -15,7 +16,7 @@ async function checkScroll(page: Page, gesture: (x: number, y: number) => Promis
   for (const viewport of desktopSizes) {
     await page.setViewportSize(viewport);
     await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
+    await settled(page);
     const { width, height } = viewport;
     const pinnedPosition = await name.boundingBox();
     expect(pinnedPosition).not.toBeNull();

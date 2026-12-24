@@ -14,7 +14,7 @@ export function ProfileActions() {
         variant="secondary"
         icon={Download}
       >
-        Download résumé
+        Resume
       </ActionLink>
     </div>
   );
