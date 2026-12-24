@@ -1,7 +1,7 @@
 import type { Profile } from "./types";
 
 export const profile = {
-  name: "Leobert Vasquez Jaspe",
+  name: "Leobert Jaspe",
   title: "Junior Full-Stack Developer",
   introduction: "I build and test web apps that help teams manage bookings and memberships.",
   contactLinks: [

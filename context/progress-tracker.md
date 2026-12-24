@@ -10,7 +10,7 @@ Update this file after every completed build-plan item. Anyone reading it should
 **Last completed:** Item 14, metadata, social preview and icons (24 December 2026).
 **In progress:** Item 17, Vercel deployment, on `feat/17-vercel-deployment`. Items 15 and 16 are merged and live, but each has one open point.
 **Next:** The owner merges item 17, then item 18 on the public address.
-**Blocked:** Item 15 needs the phone check, see Open Question 12. Item 16 needs approval of the six image descriptions. Keep LinkedIn out until verified.
+**Blocked:** Item 15 needs the phone check, see Open Question 12. Keep LinkedIn out until verified.
 **Build target:** First public release (Phases 0 to 6)
 
 Review the [profile](../src/content/profile.ts), [About](../src/content/about.ts), [experience](../src/content/experience.ts), [projects](../src/content/projects.ts) and [site metadata](../src/content/site.ts) in source form. The [GitHub repository](https://github.com/Leobert-0/portfolio-website) holds the source. The site is live at [leobertjaspe.vercel.app](https://leobertjaspe.vercel.app).
@@ -107,7 +107,7 @@ One row per content item. Status values: `missing`, `placeholder`, `drafted`, `a
 |---|---|---|---|---|
 | Résumé PDF | `public/resume.pdf` | approved | Yes | Owner approved the file and its three new lines on 2026-12-25 |
 | Résumé download name | `src/content/profile.ts` | approved | Yes | Owner chose `Leobert-resume`. Verified the saved name `Leobert-resume.pdf` |
-| Name | `src/content/profile.ts` | approved | Yes | Full name from the résumé |
+| Name | `src/content/profile.ts` | approved | Yes | Owner chose “Leobert Jaspe” for the page on 2026-12-25. The résumé keeps the full name |
 | Professional title | `src/content/profile.ts` | approved | Yes | Role from the résumé headline |
 | Introduction | `src/content/profile.ts` | approved | Yes | Owner approved the page text on 2026-12-25 |
 | GitHub link | `src/content/profile.ts` | approved | No | Owner approved. Profile returned HTTP 200 |
@@ -124,14 +124,14 @@ One row per content item. Status values: `missing`, `placeholder`, `drafted`, `a
 | Project 6 · `ironcore-gym-management` | `src/content/projects.ts` | approved | Yes | Repository opens |
 | Project 7 · `mirror-match` | `src/content/projects.ts` | approved | Yes | In development. Repository opens |
 | Project thumbnails | `public/projects/` | approved | Yes | Owner approved six images on 2026-12-25. ArgoNavis is private and shows a lock |
-| Thumbnail descriptions | `src/content/projects.ts` | drafted | Yes | Six written from the images. Not shown to the owner separately |
+| Thumbnail descriptions | `src/content/projects.ts` | approved | Yes | Owner approved them on 2026-12-25 and asked for the Rhodesian one to mention its statistics |
 | Demo and repository links | `src/content/projects.ts` | approved | No | Owner approved four repositories and two demos on 2026-12-25. All opened that day |
 | GitHub and LinkedIn marks | `src/components/ui/` | missing | No | GitHub uses the text fallback. LinkedIn is omitted until verified |
 | Landscape artwork | `src/components/landscape/MountainScene.tsx` | approved | Yes | Owner approved the desktop and stacked artwork on 2026-12-24 |
 | Page title and description | `src/content/site.ts` | approved | Yes | Owner approved the text on 2026-12-25 with the shorter name “Leobert Jaspe”. The title follows the same form |
 | Production address | `src/content/site.ts` | approved | Yes | Owner supplied `https://leobertjaspe.vercel.app` on 2026-12-25 |
 | Social preview image | `src/app/opengraph-image.png` | approved | Yes | 1200 × 630. Owner accepted it for now on 2026-12-25 |
-| Site icon | `src/app/icon.svg` | drafted | Yes | Sun and ridges checked at 16, 32 and 64 pixels |
+| Site icon | `src/app/icon.svg` | approved | Yes | Owner accepted it for now on 2026-12-25. Sun and ridges checked at 16, 32 and 64 pixels |
 
 ---
 
@@ -202,7 +202,6 @@ Resolved in item 09. The Buttons paragraph of `ui-rules.md` mentions a button fo
 |---|---|---|---|
 | 6 | Can you verify the LinkedIn destination from the PDF opens your profile when signed in? The automated check reached a sign-up page. | Owner | Before including LinkedIn |
 | 7 | Keep text links or supply official black and white marks? | Owner | Optional, before replacing the text fallback |
-| 15 | Should the large name on the page also change to “Leobert Jaspe”? The résumé uses the full name. | Owner | Item 18 |
 | 12 | On a real phone: does the page scroll normally, does the sun respond to a tap, does the section row stay at the top, and what happens after tapping “Download résumé”? Which phone and browser? | Owner | Item 15 |
 
 ---
@@ -211,8 +210,7 @@ Resolved in item 09. The Buttons paragraph of `ui-rules.md` mentions a button fo
 
 Text that is drafted but not approved. List the file and entry here, and remove it after approval.
 
-- Review the [image description](../src/app/opengraph-image.alt.txt) and [tab icon](../src/app/icon.svg).
-- `src/content/projects.ts` — the six image descriptions.
+- Review the [image description](../src/app/opengraph-image.alt.txt).
 - Review the full page, project order and expanded details. Try scrolling and using the section links with a mouse, keyboard and touch.
 
 ---
@@ -245,6 +243,7 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 
 ## Notes
 
+- 2026-12-25: The page now says “Leobert Jaspe”, on one line at all six window sizes in the checks. Chromium passed 79 tests, Firefox 78 with one skipped, and WebKit 54 with 25 skipped. Type checking, lint, nine unit tests, the content check and the static build passed.
 - 2026-12-25: Item 17. The owner connected Vercel, and `main` is live at the production address. The content check passes. The branch preview needs a Vercel login and sends `X-Robots-Tag: noindex`, so the browser tests could not open it. They ran against the public address instead. Everything passed there except the title and metadata tests, which need this branch, and the résumé file name, which is fixed here. On the local production build of this branch, Chromium passed 79 tests, Firefox 78 with one skipped, and WebKit 54 with 25 skipped. One WebKit spotlight test failed first, because it moved the mouse before the script started. The test now waits. After the merge, repeat the tests on the public address and check that the saved file is `Leobert-resume.pdf`.
 - 2026-12-25: The owner answered the item 16 questions. Three résumé lines were replaced in the PDF. A pixel comparison found changes only at those lines, all seven links kept their destinations, and the text extracts in the right order. The content check reports only the production URL. The suite now has 78 tests per browser: Chromium passed 78, Firefox 77 with one skipped, WebKit 53 with 25 skipped. Type checking, lint, nine unit tests and the static build passed.
 - 2026-12-25: Item 16 is prepared and waits for the owner. The page text was compared with the résumé and the owner notes, and all seven public links opened. Six thumbnails and descriptions are drafted, each delivered at 25 KB or less. The content check now reports three open items: the ArgoNavis image, its description and the production URL. One WebKit run of the AC-03 test at 1440px failed once. It did not fail again in 219 further attempts, or with fonts, images, scripts and styles delayed. Record a trace if it returns.
