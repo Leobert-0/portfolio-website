@@ -357,6 +357,7 @@ The default Tailwind palette, type scale, radii, shadows and breakpoints are rem
   --spacing-title-intro: var(--space-title-intro);
   --spacing-intro-actions: var(--space-intro-actions);
   --spacing-actions-nav: var(--space-actions-nav);
+  --spacing-nav-clearance: calc(var(--space-nav-height, 3.5rem) + var(--spacing-paragraph));
   --spacing-sections: var(--space-sections);
 }
 
@@ -759,6 +760,7 @@ Split link:    flex h-[39px] items-center gap-[13px] text-nav uppercase text-qui
 Split line:    29px × 1px, current color; active 58px, teal
 Stacked row:   sticky top-0 z-10 flex flex-wrap bg-paper px-gutter
 Stacked link:  min-h-11; active: 2px teal underline
+Anchor clearance (derived): scroll-mt-nav-clearance uses the measured navigation height plus the paragraph gap. The fallback is one 44px row and 6px above and below for the focus ring, scaled with browser text.
 Active label:  text-title
 Hover, focus:  brighten the label only; never move the active marker
 ```

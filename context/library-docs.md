@@ -229,6 +229,8 @@ Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event
 - `scroll` events do not bubble from the split layout's scroll area, but they can be captured. One listener on `document` with `{ capture: true, passive: true }` receives scrolling from both surfaces.
 - A wheel or touch gesture scrolls the nearest scrollable ancestor under the pointer. The profile column must therefore sit inside the scroll area, pinned with `position: sticky`, and not beside it.
 - Anchors scroll nested containers correctly without JavaScript.
+- In Chromium, Enter on a section link can leave focus on the body after native fragment navigation. Restore focus with `focus({ preventScroll: true })` on the next frame only if the browser cleared it.
+- Observe the navigation height for wrapped rows. Set `--space-nav-height` on the grid so stacked scroll margins clear the entire navigation.
 - `scroll-margin-top` on a section keeps its heading clear of the sticky navigation.
 - `scrollTo({ behavior: "instant" })` ignores CSS smooth scrolling. Use it in tests.
 

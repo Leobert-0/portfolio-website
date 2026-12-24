@@ -7,7 +7,7 @@ export function ReadingColumn() {
     <main
       id="content"
       tabIndex={-1}
-      className="min-w-0 space-y-sections px-gutter pt-[26px] pb-panel-y split:pt-panel-y split:pl-[2cqw]"
+      className="min-w-0 scroll-mt-nav-clearance space-y-sections px-gutter pt-[26px] pb-panel-y split:scroll-mt-0 split:pt-panel-y split:pl-[2cqw]"
     >
       <AboutSection />
       <ExperienceSection />

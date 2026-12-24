@@ -61,18 +61,18 @@ Item 05 added four server components in `src/components/layout/`. All four take 
 **PortfolioShell** — built, `PortfolioShell.tsx`, P-01
 
 - Renders the skip link outside the query container, then the profile and reading column in document order.
-- Container classes `portfolio`. Grid classes `portfolio-grid grid grid-cols-1 split:grid-cols-[47%_53%] wide:grid-cols-[48%_52%]`.
+- Container classes `portfolio`. Grid classes `portfolio-grid relative grid grid-cols-1 split:grid-cols-[47%_53%] wide:grid-cols-[48%_52%]`.
 - Verified that the grid marked `data-scroll-surface` spans the window and scrolls in split mode. Only the document scrolls in stacked mode.
 
 **ProfilePanel** — built, `ProfilePanel.tsx`, R-02 through R-06
 
 - Root classes `contents split:sticky split:top-0 split:-mb-px split:flex split:h-dvh split:flex-col split:self-start`.
-- Verified the pinned profile, short desktop range and stacked positions. Item 06 added `ProfileIntro` and `SocialLinks`. Section navigation and artwork still use noninteractive blocks.
+- Verified the pinned profile, short desktop range and stacked positions. Item 06 added `ProfileIntro` and `SocialLinks`. Item 09 replaced the navigation block. Artwork still uses a noninteractive block.
 - Preserve the profile order and landscape slot when replacing the blocks. The negative bottom margin compensates for rounding at the last scroll position.
 
 **ReadingColumn** — built, `ReadingColumn.tsx`, R-07 through R-10
 
-- Root classes `min-w-0 space-y-sections px-gutter pt-[26px] pb-panel-y split:pt-panel-y split:pl-[2cqw]`.
+- Root classes `min-w-0 scroll-mt-nav-clearance space-y-sections px-gutter pt-[26px] pb-panel-y split:scroll-mt-0 split:pt-panel-y split:pl-[2cqw]`.
 - The `main` landmark has `id="content"` and `tabIndex={-1}`. It has no independent scroll area. Verified focus, heading order and scrolling in both layouts.
 - About, Experience and Projects render in order. Only the project thumbnails still use neutral blocks.
 
@@ -123,16 +123,16 @@ Item 07 added these server components under `src/components/`. Verified in split
 
 - **SectionHeading** — built, `ui/SectionHeading.tsx`, R-07 to R-09. Takes `sectionId: SectionId` and `children: string`. The h2 uses `mb-heading-content flex items-center gap-[15px] text-section text-title uppercase`. The decorative rule uses `h-px flex-1 bg-rule`.
 - **TechTagList** — built, `ui/TechTagList.tsx`, R-08 and R-09. Takes `technologies: string[]` and `label: string`. Root classes `mt-entry-tags flex flex-wrap gap-1.5`. Tags use `rounded-tag bg-tint px-2.5 py-[5px] text-tag text-teal`. Verified wrapping and an empty list, which renders nothing.
-- **AboutSection** — built, `sections/AboutSection.tsx`, R-07. No props. Root classes `scroll-mt-14 split:scroll-mt-panel-y`. Renders the supplied paragraphs with `space-y-paragraph text-about text-copy`.
-- **ExperienceSection** — built, `sections/ExperienceSection.tsx`, R-08. No props. Root classes `scroll-mt-14 split:scroll-mt-panel-y`. The ordered list preserves the supplied order and uses `space-y-entries`.
+- **AboutSection** — built, `sections/AboutSection.tsx`, R-07. No props. Root classes `scroll-mt-nav-clearance split:scroll-mt-panel-y`. Renders the supplied paragraphs with `space-y-paragraph text-about text-copy`.
+- **ExperienceSection** — built, `sections/ExperienceSection.tsx`, R-08. No props. Root classes `scroll-mt-nav-clearance split:scroll-mt-panel-y`. The ordered list preserves the supplied order and uses `space-y-entries`.
 - **ExperienceEntry** — built, `entries/ExperienceEntry.tsx`, R-08. Takes `role: ExperienceItem`. Root classes `entry grid gap-y-[5px] medium:grid-cols-[24%_1fr] medium:gap-x-[4.3%]`. An optional organization link uses `inline-flex min-h-11 items-center`. Verified both date layouts, unlinked roles without outcomes, and a temporary linked role with hover highlighting, an outcome and no tags.
 
 ### Projects
 
 **ProjectsSection** — built, server, `src/components/sections/ProjectsSection.tsx`, R-09
 
-- No props. Root classes `scroll-mt-14 split:scroll-mt-panel-y`. The list uses `space-y-entries`.
-- Preserves the supplied order, renders `SectionHeading` and passes server-rendered technology tags into each project. Back to top follows in item 09.
+- No props. Root classes `scroll-mt-nav-clearance split:scroll-mt-panel-y`. The list uses `space-y-entries`.
+- Preserves the supplied order, renders `SectionHeading` and passes server-rendered technology tags into each project. Ends with Back to top.
 
 **ProjectEntry** — built, client, `src/components/entries/ProjectEntry.tsx`, R-09
 
@@ -141,6 +141,19 @@ Item 07 added these server components under `src/components/`. Verified in split
 - Button classes `group flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 text-left`. Chevron classes `shrink-0 transition-transform duration-(--motion-nav) group-aria-expanded:rotate-180`. The shared `entry` styles in `globals.css` highlight rows on hover, focus within and expansion.
 - Optional links use `inline-flex min-h-11 items-center gap-1 hover:underline focus-visible:underline`. The link row is omitted when empty.
 - Verified collapsed and expanded states, hover, keyboard focus, multiple open projects, reduced motion and reserved thumbnail proportions. Reviewed split and stacked views in both themes. Checked zero and one link in the actual content and two links with temporary data.
+
+### Section navigation
+
+**SectionNav** — built, client, `src/components/profile/SectionNav.tsx`, R-04
+
+- Takes `sections: SectionDefinition[]`. Root classes `section-nav sticky top-0 z-10 mt-actions-nav flex flex-wrap gap-x-heading-content bg-paper px-gutter py-1.5 split:static split:flex-col split:flex-nowrap split:items-start split:bg-transparent split:py-0`.
+- Link classes `relative flex min-h-11 items-center gap-[13px] text-nav uppercase split:min-h-[39px]`. The current item has a teal underline in stacked mode or a longer line in split mode.
+- Verified both themes, both layouts, hover, keyboard focus, touch and wrapped navigation. About is current until item 10.
+
+**BackToTop** — built, client, `src/components/ui/BackToTop.tsx`, R-10
+
+- No props. Root classes `mt-entries inline-flex min-h-11 items-center gap-2 text-action text-quiet transition-colors duration-(--motion-nav) hover:text-title focus-visible:text-title`.
+- Native link to the absolute `#top` target in the scrolling grid. Verified rest, hover, keyboard focus, touch and return to the top in both themes and layouts, including without JavaScript.
 
 ---
 
@@ -163,18 +176,6 @@ None planned. Motion uses CSS transitions and native browser APIs, so no animati
 
 ## Planned Components
 
-### Content components
-
-**BackToTop**
-- Path: `src/components/ui/BackToTop.tsx`
-- Status: planned
-- Type: client
-- Responsibility: Returns the active scroll surface to its beginning.
-- Variants: none
-- States: rest, hover, focus
-- Props: none
-- Used by: R-10
-
 ### Illustration
 
 **MountainScene**
@@ -191,19 +192,6 @@ None planned. Motion uses CSS transitions and native browser APIs, so no animati
 ### Charts
 
 Not applicable: the page has no charts.
-
-### Navigation
-
-**SectionNav**
-- Path: `src/components/profile/SectionNav.tsx`
-- Status: planned
-- Type: client
-- Responsibility: Links to the three sections and marks the current one.
-- Variants: vertical in `split`, horizontal and sticky in `stacked`, chosen by CSS
-- States per link: rest, hover, focus, current
-- Props: `sections: SectionDefinition[]`
-- Used by: R-04
-- Notes: Uses `useActiveSection`. Exactly one link has `aria-current="location"`. The server renders About as current.
 
 ### Landscape and theme
 

@@ -1,4 +1,5 @@
 import { ProjectEntry } from "@/components/entries/ProjectEntry";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TechTagList } from "@/components/ui/TechTagList";
 import { projects } from "@/content/projects";
@@ -8,7 +9,7 @@ export function ProjectsSection() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-14 split:scroll-mt-panel-y"
+      className="scroll-mt-nav-clearance split:scroll-mt-panel-y"
     >
       <SectionHeading sectionId="projects">Projects</SectionHeading>
       <ul className="space-y-entries">
@@ -18,6 +19,7 @@ export function ProjectsSection() {
           </ProjectEntry>
         ))}
       </ul>
+      <BackToTop />
     </section>
   );
 }

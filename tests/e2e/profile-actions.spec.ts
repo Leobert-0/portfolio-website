@@ -44,7 +44,8 @@ test("the profile links keep their labels, targets and keyboard focus at 320px",
   await expect(resume).toHaveText("Download résumé");
   const contacts = page.getByRole("navigation", { name: "Contact" });
   await expect(contacts.getByRole("link")).toHaveCount(profile.contactLinks.length);
-  const links = [work, resume];
+  const sections = page.getByRole("navigation", { name: "Sections" });
+  const links = [work, resume, ...(await sections.getByRole("link").all())];
   for (const { label, href } of profile.contactLinks) {
     const link = contacts.getByRole("link", { name: label, exact: true });
     await expect(link).toHaveAttribute("href", href);

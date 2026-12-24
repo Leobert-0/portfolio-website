@@ -6,7 +6,7 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="scroll-mt-14 split:scroll-mt-panel-y"
+      className="scroll-mt-nav-clearance split:scroll-mt-panel-y"
     >
       <SectionHeading sectionId="about">About</SectionHeading>
       <div className="space-y-paragraph text-about text-copy">

@@ -7,7 +7,7 @@ export function ExperienceSection() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="scroll-mt-14 split:scroll-mt-panel-y"
+      className="scroll-mt-nav-clearance split:scroll-mt-panel-y"
     >
       <SectionHeading sectionId="experience">Experience</SectionHeading>
       <ol className="space-y-entries">
