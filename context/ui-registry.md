@@ -74,7 +74,7 @@ Item 05 added four server components in `src/components/layout/`. All four take 
 
 - Root classes `min-w-0 space-y-sections px-gutter pt-[26px] pb-panel-y split:pt-panel-y split:pl-[2cqw]`.
 - The `main` landmark has `id="content"` and `tabIndex={-1}`. It has no independent scroll area. Verified focus, heading order and scrolling in both layouts.
-- The section blocks and the `shell-heading` and `shell-lines` styles are temporary until items 07 and 08.
+- About and Experience use the drafted content. The Projects block remains temporary until item 08.
 
 **SkipLink** — built, `SkipLink.tsx`, R-01
 
@@ -117,6 +117,16 @@ Item 06 added five server components. Reviewed in Chromium in both themes, split
 - Takes `name: "github" | "linkedin"`. Both variants render a plain span inheriting the link's classes. The link supplies the accessible name.
 - Official files are missing. Use text until the owner supplies the white and black marks. Only GitHub is currently linked.
 
+### Reading column content
+
+Item 07 added these server components under `src/components/`. Verified in split and stacked layouts in both themes.
+
+- **SectionHeading** — built, `ui/SectionHeading.tsx`, R-07 to R-09. Takes `sectionId: SectionId` and `children: string`. The h2 uses `mb-heading-content flex items-center gap-[15px] text-section text-title uppercase`. The decorative rule uses `h-px flex-1 bg-rule`.
+- **TechTagList** — built, `ui/TechTagList.tsx`, R-08 and R-09. Takes `technologies: string[]` and `label: string`. Root classes `mt-entry-tags flex flex-wrap gap-1.5`. Tags use `rounded-tag bg-tint px-2.5 py-[5px] text-tag text-teal`. Verified wrapping and an empty list, which renders nothing.
+- **AboutSection** — built, `sections/AboutSection.tsx`, R-07. No props. Root classes `scroll-mt-14 split:scroll-mt-panel-y`. Renders the supplied paragraphs with `space-y-paragraph text-about text-copy`.
+- **ExperienceSection** — built, `sections/ExperienceSection.tsx`, R-08. No props. Root classes `scroll-mt-14 split:scroll-mt-panel-y`. The ordered list preserves the supplied order and uses `space-y-entries`.
+- **ExperienceEntry** — built, `entries/ExperienceEntry.tsx`, R-08. Takes `role: ExperienceItem`. Root classes `entry grid gap-y-[5px] medium:grid-cols-[24%_1fr] medium:gap-x-[4.3%]`. An optional organization link uses `inline-flex min-h-11 items-center`. Verified both date layouts, unlinked roles without outcomes, and a temporary linked role with hover highlighting, an outcome and no tags.
+
 ---
 
 ## Shared Style Foundation
@@ -139,26 +149,6 @@ None planned. Motion uses CSS transitions and native browser APIs, so no animati
 ## Planned Components
 
 ### Content components
-
-**SectionHeading**
-- Path: `src/components/ui/SectionHeading.tsx`
-- Status: planned
-- Type: server
-- Responsibility: An `h2` with its anchor-related ID, followed by a 1px rule that starts 15px after the text.
-- Variants: none
-- States: rest
-- Props: `sectionId`, `children`
-- Used by: R-07, R-08, R-09
-
-**TechTagList**
-- Path: `src/components/ui/TechTagList.tsx`
-- Status: planned
-- Type: server
-- Responsibility: A list of technology labels.
-- Variants: none
-- States: rest; renders nothing for an empty list
-- Props: `technologies: string[]`, `label` for assistive technology
-- Used by: R-08, R-09
 
 **BackToTop**
 - Path: `src/components/ui/BackToTop.tsx`
@@ -230,13 +220,10 @@ Not applicable: the page has no charts.
 
 | Component | Path | Type | Responsibility | States | Used by |
 |---|---|---|---|---|---|
-| AboutSection | `src/components/sections/AboutSection.tsx` | Server | Heading and paragraphs | Rest | R-07 |
-| ExperienceSection | `src/components/sections/ExperienceSection.tsx` | Server | Heading and the list of roles | Rest | R-08 |
 | ProjectsSection | `src/components/sections/ProjectsSection.tsx` | Server | Heading, the list of projects, Back to top | Rest | R-09, R-10 |
-| ExperienceEntry | `src/components/entries/ExperienceEntry.tsx` | Server | One role: dates, role, organization, contribution, outcome, tags | Rest; highlighted only if it has a link | R-08 |
 | ProjectEntry | `src/components/entries/ProjectEntry.tsx` | Client | One project, with its disclosure and links | Collapsed, expanded, hover, focus; with or without demo and repository links | R-09 |
 
-`ProjectEntry` props: `project: ProjectItem`. `ExperienceEntry` props: `role: ExperienceItem`. Both types come from `src/content/types.ts`. Project details stay in the HTML while collapsed, marked `hidden`.
+`ProjectEntry` props: `project: ProjectItem`. Project details stay in the HTML while collapsed, marked `hidden`.
 
 ### Admin console
 
@@ -264,7 +251,6 @@ Check the window sizes in AC-01, AC-02 and AC-10 of `project-overview.md`.
 | SectionNav | Each section current, hover and focus on a section that is not current |
 | SunToggle | Rest, hover, focus and mid-transition, in both themes |
 | ProjectEntry | Collapsed, expanded, no links, one link, two links |
-| ExperienceEntry | With and without an outcome |
 | SocialLinks | Three links, one link, no links |
 | Spotlight | Resting, following, off with reduced motion |
 
