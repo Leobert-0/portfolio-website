@@ -158,7 +158,7 @@ Item 07 added these server components under `src/components/`. Verified in split
 
 ### Landscape
 
-**MountainScene** — needs-review, server, `src/components/landscape/MountainScene.tsx`, R-06
+**MountainScene** — built, server, `src/components/landscape/MountainScene.tsx`, R-06
 
 - No props. Root classes `scene relative isolate h-full w-full split:h-auto split:max-w-[200cqh] split:aspect-[2/1]`. The scene is a size container.
 - Disc wrapper classes `sun-position pointer-events-none z-[1]`. The night gradient uses `sun-disc` with a `sun-day` layer visible in light mode.

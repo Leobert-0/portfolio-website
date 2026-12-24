@@ -7,10 +7,10 @@ Update this file after every completed build-plan item. Anyone reading it should
 ## Current Status
 
 **Phase:** 4, landscape and theme.
-**Last completed:** Item 10, active section tracking (24 December 2026).
-**In progress:** Item 11, mountain landscape. The artwork is ready for owner review.
-**Next:** Item 12, sun theme control, after approval of the artwork.
-**Blocked:** Item 11 needs owner approval. Keep LinkedIn out until verified. Release still needs screenshots, alt text, a production URL and owner review.
+**Last completed:** Item 11, mountain landscape (24 December 2026).
+**In progress:** Nothing.
+**Next:** Item 12, sun theme control.
+**Blocked:** Nothing for item 12. Keep LinkedIn out until verified. Release still needs screenshots, alt text, a production URL and owner review.
 **Build target:** First public release (Phases 0 to 6)
 
 Review the [profile](../src/content/profile.ts), [About](../src/content/about.ts), [experience](../src/content/experience.ts), [projects](../src/content/projects.ts) and [site metadata](../src/content/site.ts) in source form. The [GitHub repository](https://github.com/Leobert-0/portfolio-website) holds the source. The site has not been deployed.
@@ -77,7 +77,7 @@ Checked the direct dependencies against `package.json`, `package-lock.json` and 
 
 ### Phase 4: Landscape and Theme
 
-- [ ] 11 Mountain landscape (review on `feat/11-mountain-landscape`)
+- [x] 11 Mountain landscape (2026-12-24, `8e3a247` on `feat/11-mountain-landscape`)
 - [ ] 12 Sun theme control
 - [ ] 13 Spotlight and reduced motion
 
@@ -127,7 +127,7 @@ One row per content item. Status values: `missing`, `placeholder`, `drafted`, `a
 | Thumbnail descriptions | `src/content/projects.ts` | placeholder | Yes | Write alt text after inspecting each approved screenshot |
 | Demo and repository links | `src/content/projects.ts` | drafted | No | Checked four repositories and one demo on 2026-12-24. Confirm publication preferences |
 | GitHub and LinkedIn marks | `src/components/ui/` | missing | No | GitHub uses the text fallback. LinkedIn is omitted until verified |
-| Landscape artwork | `src/components/landscape/MountainScene.tsx` | drafted | Yes | Original SVG, awaiting owner review |
+| Landscape artwork | `src/components/landscape/MountainScene.tsx` | approved | Yes | Owner approved the desktop and stacked artwork on 2026-12-24 |
 | Page title and description | `src/content/site.ts` | drafted | Yes | Review alongside the profile |
 | Production address | `src/content/site.ts` | placeholder | Yes | Vercel address or custom domain |
 | Social preview image | `src/app/opengraph-image.png` | missing | Yes | Made in item 14 |
@@ -205,7 +205,6 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 - `src/content/profile.ts`, `about.ts`, `site.ts` — review the introduction, personal wording and metadata.
 - `src/content/experience.ts` and `projects.ts` — review the two roles, all seven project descriptions, shared contributions and links.
 - Review the full page, project order and expanded details. Try scrolling and using the section links with a mouse, keyboard and touch. Project thumbnails still use decorative blocks.
-- Review the mountain landscape in both themes and layouts before item 12.
 
 ---
 

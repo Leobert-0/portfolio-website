@@ -10,7 +10,7 @@ The profile links to my projects, résumé, GitHub and email. About, Experience 
 
 Use the section links to jump to About, Experience or Projects. The teal marker follows the section you're reading. On smaller screens the links stay at the top while you scroll. Back to top returns to the start of the page.
 
-The mountain illustration sits below the profile on desktop and mirrors across the top on smaller screens. The sun is static during artwork review. Blank thumbnails reserve space for project screenshots.
+The mountain illustration sits below the profile on desktop and mirrors across the top on smaller screens. The sun control comes next. Blank thumbnails reserve space for project screenshots.
 
 ## Run locally
 
