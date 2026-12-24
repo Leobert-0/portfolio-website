@@ -1,3 +1,4 @@
+import { Spotlight } from "@/components/effects/Spotlight";
 import { ProfilePanel } from "./ProfilePanel";
 import { ReadingColumn } from "./ReadingColumn";
 import { SkipLink } from "./SkipLink";
@@ -6,6 +7,7 @@ export function PortfolioShell() {
   return (
     <>
       <SkipLink />
+      <Spotlight />
       <div className="portfolio">
         <div
           data-scroll-surface

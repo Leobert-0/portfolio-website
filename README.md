@@ -12,6 +12,8 @@ Use the section links to jump to About, Experience or Projects. The teal marker 
 
 The mountain illustration sits below the profile on desktop and mirrors across the top on smaller screens. Click or tap the sun to switch between night and day. You can also focus it and press Enter or Space. The page starts in dark mode and remembers your choice when browser storage is available. Blank thumbnails reserve space for project screenshots.
 
+A soft glow follows the mouse. It stays still on touchscreens and when reduced motion is enabled. Reduced motion also makes theme changes and navigation immediate.
+
 ## Run locally
 
 Use Node.js 24 and npm. The first build needs internet access to download the Inter font. No environment variables are required.

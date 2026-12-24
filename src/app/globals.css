@@ -38,6 +38,15 @@
     pointer-events: none;
   }
 
+  .spotlight {
+    background: radial-gradient(
+      circle 385px at var(--spot-x, 18%) var(--spot-y, 16%),
+      var(--spot-core),
+      var(--spot-mid) 46%,
+      transparent
+    );
+  }
+
   .portfolio {
     container: portfolio / inline-size;
     position: relative;
