@@ -10,7 +10,7 @@ The profile links to my projects, résumé, GitHub and email. About, Experience 
 
 Use the section links to jump to About, Experience or Projects. The teal marker follows the section you're reading. On smaller screens the links stay at the top while you scroll. Back to top returns to the start of the page.
 
-The blank shapes reserve space for project screenshots and the mountain illustration. Both color palettes are in place. The sun control comes later.
+The mountain illustration sits below the profile on desktop and mirrors across the top on smaller screens. Click or tap the sun to switch between night and day. You can also focus it and press Enter or Space. The page starts in dark mode and remembers your choice when browser storage is available. Blank thumbnails reserve space for project screenshots.
 
 ## Run locally
 

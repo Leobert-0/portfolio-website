@@ -67,8 +67,8 @@ Item 05 added four server components in `src/components/layout/`. All four take 
 **ProfilePanel** — built, `ProfilePanel.tsx`, R-02 through R-06
 
 - Root classes `contents split:sticky split:top-0 split:-mb-px split:flex split:h-dvh split:flex-col split:self-start`.
-- Verified the pinned profile, short desktop range and stacked positions. Item 06 added `ProfileIntro` and `SocialLinks`. Item 09 replaced the navigation block. Artwork still uses a noninteractive block.
-- Preserve the profile order and landscape slot when replacing the blocks. The negative bottom margin compensates for rounding at the last scroll position.
+- Verified the pinned profile, short desktop range and stacked positions. Item 06 added `ProfileIntro` and `SocialLinks`. Item 09 replaced the navigation block. Item 11 fills the landscape slot with `MountainScene`.
+- Preserve the profile order and landscape slot. The negative bottom margin compensates for rounding at the last scroll position.
 
 **ReadingColumn** — built, `ReadingColumn.tsx`, R-07 through R-10
 
@@ -156,6 +156,21 @@ Item 07 added these server components under `src/components/`. Verified in split
 - No props. Root classes `mt-entries inline-flex min-h-11 items-center gap-2 text-action text-quiet transition-colors duration-(--motion-nav) hover:text-title focus-visible:text-title`.
 - Native link to the absolute `#top` target in the scrolling grid. Verified rest, hover, keyboard focus, touch and return to the top in both themes and layouts, including without JavaScript.
 
+### Landscape
+
+**MountainScene** — built, server, `src/components/landscape/MountainScene.tsx`, R-06
+
+- No props. Root classes `scene relative isolate h-full w-full split:h-auto split:max-w-[200cqh] split:aspect-[2/1]`. The scene is a size container.
+- Disc wrapper classes `sun-position pointer-events-none z-[1]`. The night gradient uses `sun-disc` with a `sun-day` layer visible in light mode.
+- SVG classes `mountains pointer-events-none absolute inset-0 z-[2] size-full`. Five ridges carry `contour` paths, with three birds above. Decorative layers are hidden from assistive technology.
+- Verified dark and light positions, the mirrored stacked band, wide window fade, contact clearance and partial night sun coverage. The transparent button shares the disc position and sits above the artwork in the Appearance landmark.
+
+**SunToggle** — built, client, `src/components/landscape/SunToggle.tsx`, R-06
+
+- No props. Root classes `sun-toggle z-[3] cursor-pointer rounded-full bg-transparent`. One native button uses `useTheme` to label the next action, “Switch to light mode” or “Switch to dark mode”.
+- The disc lifts with a warm halo on hover and keyboard focus. Reduced motion keeps only the halo. Position, ridge fill and disc opacity transitions reverse on activation.
+- Verified rest, hover, keyboard focus and reversal in split and stacked layouts. Both themes passed keyboard, simulated touch, reload, blocked storage, active section and expanded project checks.
+
 ---
 
 ## Shared Style Foundation
@@ -177,35 +192,9 @@ None planned. Motion uses CSS transitions and native browser APIs, so no animati
 
 ## Planned Components
 
-### Illustration
-
-**MountainScene**
-- Path: `src/components/landscape/MountainScene.tsx`
-- Status: planned
-- Type: server, with `SunToggle` inside
-- Responsibility: Draws the sun disc, five ridges, contour lines and three birds, and positions the sun.
-- Variants: `split` (2:1, bottom left, right edge fades) and `stacked` (115px band, mirrored, bottom edge fades), chosen by CSS
-- States: dark, light, transitioning, sun highlighted
-- Props: none
-- Used by: R-06
-- Notes: Its own size container. Everything decorative is `aria-hidden` and ignores pointer events. The hover state of the disc comes from the button through `:has()`.
-
 ### Charts
 
 Not applicable: the page has no charts.
-
-### Landscape and theme
-
-**SunToggle**
-- Path: `src/components/landscape/SunToggle.tsx`
-- Status: planned
-- Type: client
-- Responsibility: The only theme control. Flips `data-theme`, saves the choice and updates its label.
-- Variants: none
-- States: dark ("Switch to light mode"), light ("Switch to dark mode"), hover, focus, transitioning
-- Props: none
-- Used by: R-06
-- Notes: A transparent native button above the artwork. It can be activated at any moment, also during a transition. No `aria-pressed`, because the label already describes the next action.
 
 ### Effects
 
