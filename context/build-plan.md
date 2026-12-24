@@ -311,6 +311,7 @@ Ideas, not commitments. Each one needs the owner's decision and a scope change i
 
 ### Phase 8: Optional improvements
 
+- Item 19, requested by the owner on 2026-12-25: an entrance animation, the label "Resume", GitHub and LinkedIn marks, a hover focus on projects, and project details in a dialog. **Done when:** the updated AC-09 and AC-13 pass in all three browsers and the performance budgets hold.
 - A custom domain.
 - Privacy-friendly visit counts.
 - A separate page for one detailed project.

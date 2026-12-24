@@ -24,7 +24,8 @@
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
-    *::after {
+    *::after,
+    *::backdrop {
       scroll-behavior: auto !important;
       transition-duration: 0s !important;
       animation-duration: 0s !important;
@@ -225,13 +226,258 @@
     pointer-events: none;
   }
 
-  .entry:has(a, button):is(:hover, :focus-within, :has([aria-expanded="true"])) {
+  .entry:has(a, button):is(:hover, :has(:focus-visible, dialog[open])) {
     &::before {
       background: var(--row);
     }
 
     & h3 {
       color: var(--teal);
+    }
+  }
+
+  /* The whole row opens the project. Its links sit above this layer. */
+  .entry-action::after {
+    content: "";
+    position: absolute;
+    inset: -10px -12px;
+  }
+
+  /* Pointing at one project softens the others. */
+  @media (hover: hover) and (pointer: fine) {
+    .project-list > .entry {
+      transition:
+        opacity var(--motion-nav),
+        filter var(--motion-nav);
+    }
+
+    .project-list:has(> .entry:hover) > .entry:not(:hover) {
+      opacity: 0.4;
+      filter: blur(1.5px);
+    }
+  }
+
+  .brand-mark {
+    background: currentColor;
+    mask: var(--mark-file) center / contain no-repeat;
+  }
+
+  .brand-github {
+    --mark-file: url("/brand/github.svg");
+  }
+
+  .brand-linkedin {
+    --mark-file: url("/brand/linkedin.png");
+  }
+
+  @media (forced-colors: active) {
+    .brand-mark {
+      forced-color-adjust: none;
+      background: LinkText;
+    }
+  }
+
+  .contact-link {
+    transition: translate var(--motion-nav);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .contact-link:hover {
+      translate: 0 -2px;
+    }
+  }
+
+  /* In the stacked layout the page itself scrolls. Hold it, and keep the space of its scrollbar. */
+  @media (width < 700px) or (height < 40rem) {
+    html:has(.project-dialog[open]) {
+      overflow: hidden;
+      scrollbar-gutter: stable;
+    }
+  }
+
+  /* The dialog covers the window and scrolls long details itself. */
+  .project-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--thumb) transparent;
+    padding: var(--spacing-heading-content);
+    background: none;
+    color: var(--copy);
+    opacity: 0;
+    transition:
+      opacity var(--motion-dialog),
+      overlay var(--motion-dialog) allow-discrete,
+      display var(--motion-dialog) allow-discrete;
+
+    &[open] {
+      display: flex;
+      opacity: 1;
+    }
+
+    &::backdrop {
+      background: var(--scrim);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transition:
+        opacity var(--motion-dialog),
+        overlay var(--motion-dialog) allow-discrete,
+        display var(--motion-dialog) allow-discrete;
+    }
+
+    &[open]::backdrop {
+      opacity: 1;
+    }
+  }
+
+  .project-panel {
+    translate: 0 24px;
+    scale: 0.95;
+    transition:
+      translate var(--motion-dialog) var(--ease-enter),
+      scale var(--motion-dialog) var(--ease-enter);
+  }
+
+  .project-dialog[open] .project-panel {
+    translate: none;
+    scale: none;
+  }
+
+  @starting-style {
+    .project-dialog[open],
+    .project-dialog[open]::backdrop {
+      opacity: 0;
+    }
+
+    .project-dialog[open] .project-panel {
+      translate: 0 24px;
+      scale: 0.95;
+    }
+  }
+
+  /* Entrance: the content settles into place once, while the ridges rise. CSS only, so it needs */
+  /* no JavaScript. Sections themselves never move, because links scroll to them. */
+  @media (prefers-reduced-motion: no-preference) {
+    .portfolio-grid header > *,
+    .portfolio-grid nav,
+    .portfolio-grid main > section > h2,
+    .portfolio-grid main > section > div > p,
+    .portfolio-grid main > section > :is(ol, ul) > li {
+      animation: enter var(--motion-enter) var(--ease-enter) backwards;
+      animation-delay: calc(var(--step, 0) * var(--motion-enter-step));
+    }
+
+    .landscape-slot,
+    .spotlight {
+      animation: appear var(--motion-enter) backwards;
+    }
+
+    .portfolio-grid main > section > h2 > span {
+      transform-origin: left;
+      animation: draw var(--motion-enter) var(--ease-enter) backwards;
+      animation-delay: calc((var(--step, 0) + 2) * var(--motion-enter-step));
+    }
+
+    .mountains g {
+      animation: rise calc(var(--motion-enter) * 2) var(--ease-enter) backwards;
+      animation-delay: calc(var(--step, 0) * var(--motion-enter-step));
+    }
+
+    .portfolio-grid header > :nth-child(2) {
+      --step: 1;
+    }
+
+    .portfolio-grid header > :nth-child(3) {
+      --step: 2;
+    }
+
+    .portfolio-grid header > :nth-child(4) {
+      --step: 3;
+    }
+
+    .portfolio-grid nav {
+      --step: 4;
+    }
+
+    .portfolio-grid nav + nav {
+      --step: 5;
+    }
+
+    #about {
+      --first: 2;
+    }
+
+    #experience {
+      --first: 4;
+    }
+
+    #projects {
+      --first: 6;
+    }
+
+    .portfolio-grid main > section > * {
+      --step: var(--first);
+    }
+
+    .portfolio-grid main > section > * > :nth-child(1) {
+      --step: calc(var(--first) + 1);
+    }
+
+    .portfolio-grid main > section > * > :nth-child(2) {
+      --step: calc(var(--first) + 2);
+    }
+
+    .portfolio-grid main > section > * > :nth-child(n + 3) {
+      --step: calc(var(--first) + 3);
+    }
+
+    .mountains g:nth-child(2) {
+      --step: 1;
+    }
+
+    .mountains g:nth-child(3) {
+      --step: 2;
+    }
+
+    .mountains g:nth-child(4) {
+      --step: 3;
+    }
+
+    .mountains g:nth-child(n + 5) {
+      --step: 4;
+    }
+  }
+
+  /* Text starts faint instead of hidden, so slow phones show it with the first paint. */
+  @keyframes enter {
+    from {
+      opacity: 0.3;
+      translate: 0 20px;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 20px;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes draw {
+    from {
+      scale: 0 1;
     }
   }
 

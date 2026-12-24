@@ -191,16 +191,16 @@ Not applicable: visitors never register, and no personal data is collected, so n
 
 | Step | What happens | Notes |
 |---|---|---|
-| 1. Scan | Thumbnail, title, short problem statement and tags | Visible without expanding |
-| 2. Expand | A disclosure button reveals the contribution and result inline | Works with mouse, touch, Enter and Space |
-| 3. Verify | Live demo and repository links, outside the disclosure button | Shown only when verified |
-| 4. Collapse | The same button closes the details | The reading position stays stable |
+| 1. Scan | Thumbnail, title, short problem statement and tags | Visible in the list |
+| 2. Open | A dialog in the center shows the contribution and result | Works with mouse, touch, Enter and Space |
+| 3. Verify | Live demo and repository links, in the list and in the dialog | Shown only when verified |
+| 4. Close | Close, Escape or a click outside | Focus and the reading position are kept |
 
 ### Switch the theme with the sun (R-06)
 
 1. In dark mode, the sun sits partly behind the far ridge. Hovering or focusing it adds a warm glow and never changes the theme.
 2. Clicking, tapping, Enter or Space raises the sun over about 1.25 seconds while the whole interface turns to daylight.
-3. The scroll position, focus, expanded projects and active section stay the same.
+3. The scroll position, focus and active section stay the same.
 4. Activating the sun again reverses the animation, also in the middle of a transition.
 5. The choice is saved for later visits.
 
@@ -212,7 +212,7 @@ Not applicable: visitors never register, and no personal data is collected, so n
 
 ### Download the résumé or make contact (R-03, R-05)
 
-1. **Download résumé** saves the actual PDF in one activation.
+1. **Resume** saves the actual PDF in one activation.
 2. The GitHub, LinkedIn and email links open their destinations directly.
 3. A destination that has not been verified is left out, not shown as a dead link.
 
@@ -255,7 +255,7 @@ Field types are in `architecture.md` under Data Layer.
 - Two-column desktop layout with an independently scrolling reading column, and a stacked layout on smaller screens
 - "View my work" and one-click "Download résumé"
 - Section navigation with exactly one active item in both scroll directions
-- Expandable project details, with demo and repository links when available
+- Project details in a dialog, with demo and repository links when available
 - Accessible GitHub, LinkedIn and email links
 - Dark and light themes, controlled by the sun and remembered across visits
 - Soft cursor spotlight on devices with a fine pointer
@@ -337,13 +337,13 @@ The first release is successful when all of these pass:
 4. **AC-04 Short last section.** When a scrollable area is within 2px of its end, Projects is active, even if its heading never reaches the reading line.
 5. **AC-05 Navigation actions.** Navigation links and "View my work" bring the target heading into view, clear of any sticky navigation. The document order and the visible content are the same before and after.
 6. **AC-06 Theme change.** Click, tap, Enter and Space each toggle the theme. The sun takes 1250ms to rise or set. Activating it during the transition reverses it from its current position, with no jump. The accessible label always describes the next action.
-7. **AC-07 Theme stability.** Changing the theme keeps the exact scroll position, the focused element, expanded projects and the active section.
+7. **AC-07 Theme stability.** Changing the theme keeps the exact scroll position, the focused element and the active section.
 8. **AC-08 Theme memory.** The first visit is dark, whatever the system preference is. After a reload, the saved theme is applied before the first paint, with no sunrise animation. If browser storage is blocked, the switch still works for the current visit.
-9. **AC-09 Résumé download.** One activation of "Download résumé" downloads a file identical to `public/resume.pdf`, with the approved file name. No sign-in, dialog or preview page appears.
+9. **AC-09 Résumé download.** One activation of "Resume" downloads a file identical to `public/resume.pdf`, with the approved file name. No sign-in, dialog or preview page appears.
 10. **AC-10 Mobile layout.** At 390 × 844 and 320 × 640, the page scrolls normally and the section links stay available. The résumé button and the sun can be used without horizontal scrolling. The sun's target never overlaps the name, text or buttons.
 11. **AC-11 Reduced motion.** With reduced motion on, theme changes and navigation are immediate, the spotlight does not follow the pointer, and lines and chevrons change without movement. Every control and selected state stays visible.
 12. **AC-12 Spotlight.** With a fine pointer, the glow follows the pointer with at most one update per animation frame. It never blocks a click, text selection or scrolling. Touch input never moves it.
-13. **AC-13 Project details.** Each disclosure works with pointer, touch and keyboard, and reports its state through `aria-expanded`. The active section is recalculated after a project opens or closes.
+13. **AC-13 Project details.** Each project opens a dialog with pointer, touch and keyboard. Close, Escape and a click outside close it, focus returns to the project, and the page behind keeps its place.
 14. **AC-14 Accessibility.** Automated checks report no violations in either theme, in both layouts. Text keeps a contrast of at least 4.5:1 under the brightest part of the spotlight. Focus is always visible.
 15. **AC-15 Approved content.** No placeholder, sample identity or dead link remains. Every claim, date, image and link is marked `approved` in `progress-tracker.md`.
 16. **AC-16 Static and fast.** The production build reports `/` as static. The browser console is clean. The performance budgets in `code-standards.md` are met.

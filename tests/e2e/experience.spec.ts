@@ -2,9 +2,11 @@ import { expect, test } from "@playwright/test";
 import { about } from "@/content/about";
 import { experience } from "@/content/experience";
 import type { ExperienceItem } from "@/content/types";
+import { settled } from "./settled";
 
 test("About and Experience follow the content order without empty outcomes", async ({ page }) => {
   await page.goto("/");
+  await settled(page);
   const introduction = page.getByRole("region", { name: "About" });
   await expect(introduction.locator("p")).toHaveText(about.paragraphs);
   const roles = page.getByRole("region", { name: "Experience" }).locator("ol > li");
@@ -30,7 +32,7 @@ test("About and Experience follow the content order without empty outcomes", asy
 
 test("experience dates move above titles at 535px", async ({ page }) => {
   await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
+  await settled(page);
   const entries = page.getByRole("region", { name: "Experience" }).locator("ol > li");
   for (const width of [536, 535]) {
     await page.setViewportSize({ width, height: 768 });

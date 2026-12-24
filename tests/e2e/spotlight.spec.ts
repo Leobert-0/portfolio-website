@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { settled } from "./settled";
 
 async function moveUntilFollowed(page: Page, x: number, y: number): Promise<void> {
   await expect(async () => {
@@ -52,7 +53,7 @@ test("AC-12 the spotlight paints the last mouse position once per frame and igno
 
 test("AC-12 selection, scrolling and clicks pass through the fixed glow", async ({ page }) => {
   await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
+  await settled(page);
   const text = page.locator("#about p").first();
   const box = await text.boundingBox();
   if (!box) throw new Error("Missing About paragraph");
@@ -88,7 +89,7 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
+    await settled(page);
     await page.mouse.move(290, 240);
     await page.getByRole("button", { name: "Switch to light mode" }).click();
     await expect(page.getByRole("button", { name: "Switch to dark mode" })).toBeVisible();
@@ -98,8 +99,7 @@ for (const width of [390, 1440]) {
     await expect(projects).toBeInViewport();
     const project = page.getByRole("region", { name: "Projects" }).getByRole("button").first();
     await project.click();
-    await expect(project).toHaveAttribute("aria-expanded", "true");
-    await expect(project.locator("svg")).toHaveCSS("rotate", "180deg");
+    await expect(page.getByRole("dialog")).toHaveCSS("opacity", "1");
     await expect(page.locator(".spotlight")).toHaveCSS("background-image", /at 18% 16%/);
     const moving = await page.evaluate(() => {
       return Array.from(document.querySelectorAll("*"))

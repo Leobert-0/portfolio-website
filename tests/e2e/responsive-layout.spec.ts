@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { settled } from "./settled";
 
 const widths = [320, 390, 535, 536, 699, 700, 875, 876, 1024, 1440, 1920];
 
 test("AC-02 the scroll surface changes at the width and height boundaries", async ({ page }) => {
   await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
+  await settled(page);
   const surface = page.locator("[data-scroll-surface]");
   for (const height of [639, 640, 768]) {
     for (const width of widths) {
@@ -41,7 +42,7 @@ test("AC-02 the scroll surface changes at the width and height boundaries", asyn
 test("AC-02 the landscape has room below the laptop profile", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 650 });
   await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
+  await settled(page);
   const landscape = await page.locator("[data-landscape-slot]").boundingBox();
   if (!landscape) throw new Error("Missing landscape slot");
   expect(landscape.height).toBeGreaterThanOrEqual(140);

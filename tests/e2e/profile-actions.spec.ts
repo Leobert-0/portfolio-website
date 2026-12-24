@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import { profile } from "@/content/profile";
+import { settled } from "./settled";
 
 for (const input of ["mouse", "keyboard", "touch"]) {
   test.describe(input, () => {
@@ -14,7 +15,7 @@ for (const input of ["mouse", "keyboard", "touch"]) {
       page,
     }) => {
       await page.goto("/");
-      const link = page.getByRole("link", { name: "Download résumé" });
+      const link = page.getByRole("link", { name: "Resume" });
       const pending = page.waitForEvent("download");
       if (input === "touch") await link.tap();
       else if (input === "keyboard") await link.press("Enter");
@@ -44,12 +45,12 @@ test("the profile links keep their labels, targets and keyboard focus at 320px",
   await page.setViewportSize({ width: 320, height: 640 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
+  await settled(page);
 
   const work = page.getByRole("link", { name: "View my work" });
-  const resume = page.getByRole("link", { name: "Download résumé" });
+  const resume = page.getByRole("link", { name: "Resume" });
   await expect(work).toHaveText("View my work");
-  await expect(resume).toHaveText("Download résumé");
+  await expect(resume).toHaveText("Resume");
   const contacts = page.getByRole("navigation", { name: "Contact" });
   await expect(contacts.getByRole("link")).toHaveCount(profile.contactLinks.length);
   const sections = page.getByRole("navigation", { name: "Sections" });

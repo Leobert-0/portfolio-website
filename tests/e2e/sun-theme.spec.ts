@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { THEME_STORAGE_KEY } from "@/lib/constants";
+import { settled } from "./settled";
 
 async function expectTheme(page: Page, theme: "dark" | "light"): Promise<void> {
   const next = theme === "dark" ? "light" : "dark";
@@ -11,7 +12,7 @@ test("AC-06 hover and focus lift the disc without moving the button or changing 
   page,
 }) => {
   await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
+  await settled(page);
   const button = page.getByRole("button", { name: "Switch to light mode" });
   const disc = page.locator(".sun-disc");
   const initial = await button.boundingBox();
@@ -32,7 +33,7 @@ test("AC-06 reversing sunrise keeps the button aligned and returns to the night 
   page,
 }) => {
   await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
+  await settled(page);
   const sun = page.locator(".sun-toggle");
   const start = await sun.boundingBox();
   if (!start) throw new Error("Missing sun");
@@ -94,7 +95,6 @@ test.describe("immediate theme changes", () => {
       await page.goto("/");
       await page.getByRole("link", { name: "View my work" }).click();
       const project = page.getByRole("region", { name: "Projects" }).getByRole("button").first();
-      await project.click();
       await project.focus();
       const active = page.locator('[aria-current="location"]');
       await expect(active).toHaveAttribute("href", "#projects");
@@ -106,7 +106,6 @@ test.describe("immediate theme changes", () => {
       await page.locator(".sun-toggle").dispatchEvent("click");
       await expectTheme(page, "light");
       await expect(project).toBeFocused();
-      await expect(project).toHaveAttribute("aria-expanded", "true");
       await expect(active).toHaveAttribute("href", "#projects");
       expect(await offsets()).toEqual(before);
     });

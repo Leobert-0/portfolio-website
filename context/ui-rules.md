@@ -108,7 +108,7 @@ None. The page has no floating button, chat bubble or sticky call to action.
 Experience and project entries are flat rows, not cards.
 
 ```
-background:  none at rest; row color on hover, keyboard focus inside, or while expanded
+background:  none at rest; row color on hover, keyboard focus inside, or while its dialog is open
 radius:      rounded-row (8px)
 highlight:   extends 10px vertically and 12px horizontally without moving the content
 border:      none
@@ -144,12 +144,12 @@ shadow:      none
 | Button | Icon | Action |
 |---|---|---|
 | **View my work** (primary) | Lucide `ArrowDown` | Scrolls to `#projects` |
-| **Download résumé** (secondary) | Lucide `Download` | Downloads `/resume.pdf` |
+| **Resume** (secondary) | Lucide `Download` | Downloads `/resume.pdf` |
 
 - Exactly these two, in this order, directly below the introduction.
 - Both labels stay visible at every width. If a label would be cut off, the pair wraps onto two lines.
 - At least 44px tall, with a 50px radius and a 16px trailing icon.
-- Both are links, because one goes to a place and the other fetches a file. Native `<button>` elements are used only for the sun, project disclosures and Back to top.
+- Both are links, because one goes to a place and the other fetches a file. Native `<button>` elements are used only for the sun, opening and closing projects, and Back to top.
 - Never add a loading, success or disabled state.
 
 ---
@@ -183,28 +183,28 @@ Not applicable: there is no form. Contact happens through email, GitHub and Link
 ## Visitor-Facing Rules
 
 - The first screen answers who, what and where next, without scrolling or waiting.
-- Nothing appears on top of the page: no welcome screen, banner, popup or cookie notice.
-- Content is visible as soon as the page is painted. Nothing fades in on scroll.
+- Nothing appears on top of the page by itself: no welcome screen, banner or cookie notice. A project dialog opens only when the visitor asks for it.
+- On load, the text starts at 30% opacity and brightens as it rises into place, once, within about 1.6 seconds. It is never fully hidden, because hidden text breaks the Largest Contentful Paint budget. It needs no JavaScript and never blocks input. Nothing fades in on scroll.
 - The visitor stays in control of scrolling, zoom, text size, text selection and the cursor.
 - The page is complete without discovering the sun. The switch is a pleasant extra and never carries information.
 
 ---
 
-## Project Disclosure Rules
+## Project Dialog Rules
 
-- Collapsed, a project shows its thumbnail, title, short problem statement and tags.
-- Expanded, it also shows two labeled parts: **My contribution** and **Result**.
-- The control is a `<button>` with `aria-expanded` and `aria-controls`, and its name includes the project title.
-- A chevron rotates 180 degrees when the project is open.
-- Demo and repository links sit outside the button, so there are never two controls inside each other.
-- Several projects can be open at once. Opening one does not close another.
-- Opening a project must not move the button the visitor just activated.
+- In the list, a project shows its thumbnail, title, short problem statement, tags and links.
+- Activating it opens a native `<dialog>` in the center of the window. It repeats that summary with a larger image and adds two labeled parts: **My contribution** and **Result**.
+- The control is a `<button>` with `aria-haspopup="dialog"`, named after the project. Its hit area covers the whole row. Links in the row sit above it.
+- One dialog is open at a time. Close, Escape and a click outside the panel close it. Focus returns to the project, and the page keeps its place.
+- The page behind does not scroll. Details taller than the window scroll inside the dialog, and Close stays in reach.
+- A private project shows no image in its dialog.
+- With a mouse or trackpad, pointing at one project softens the others to 40% opacity with a 1.5px blur. Touch and keyboard focus never do this.
 
 ---
 
 ## Landscape and Sun Rules
 
-- Five layered ridges, fine contour lines and three small birds. The ridges never move.
+- Five layered ridges, fine contour lines and three small birds. The ridges rise once on load and then never move.
 - The artwork is original and made for this project. It does not copy a mountain, city or scene from a reference site.
 - The sun is the only theme control. There is no second toggle or menu.
 - In dark mode, the disc sits partly behind the farthest ridge, with enough showing to be recognized and selected.
@@ -263,7 +263,7 @@ Not applicable: there is no form. Contact happens through email, GitHub and Link
 
 - English, first person in About, clear and specific.
 - Sentence case for buttons, headings and labels. Natural capitalization for names and products.
-- Write "résumé" with accents in visible text. Use plain letters in file names.
+- Write "Resume" without accents in visible text. The owner chose this on 2026-12-25.
 - Use “Mar 2024 to Present” when months are supplied. For year-only dates, show “YYYY – Present” for a current role and a single year for a role that began and ended in the same year.
 - Links say where they go: "GitHub profile", "Live demo of Project name". Never "click here".
 - No jokes about loading, no invented quotes, no "passionate" or "ninja" language.
@@ -362,8 +362,8 @@ Top-to-bottom composition of each region. Component names come from `ui-registry
 ### R-09 Projects (P-01)
 
 1. Section heading with rule.
-2. Entries in the owner's order. Each has a thumbnail, title, problem, tags, disclosure button and any links.
-3. Expanded part: My contribution, then Result.
+2. Entries in the owner's order. Each has a thumbnail, title, problem, tags, a button that opens its dialog, and any links.
+3. Dialog: image, title, problem, tags, My contribution, Result, then the links.
 
 ### R-10 Back to top (P-01)
 
@@ -405,5 +405,5 @@ Personal text should sound like the owner, not like a template.
 - Never use orange or gold outside the sun and its light.
 - Never show a dead link, a "coming soon" label or a sample document.
 - Never add a location, clock, availability badge or decorative period after the name.
-- Never animate content into view.
+- Never animate content into view on scroll. The entrance on load is the only one.
 - Never publish a fact the owner did not supply.

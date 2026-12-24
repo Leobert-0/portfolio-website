@@ -82,7 +82,7 @@ test("keyboard navigation retains focus and clears a wrapped sticky row", async 
 
 test.describe("touch navigation", () => {
   test.use({ hasTouch: true });
-  test("smooth navigation and Back to top keep expanded projects open", async ({ page }) => {
+  test("smooth navigation and Back to top work around a project dialog", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Sections" });
@@ -100,8 +100,9 @@ test.describe("touch navigation", () => {
       .toBeLessThan(1);
     const project = page.getByRole("region", { name: "Projects" }).getByRole("button").first();
     await project.tap();
+    await page.getByRole("button", { name: "Close project details" }).tap();
+    await expect(page.getByRole("dialog")).toBeHidden();
     await page.getByRole("link", { name: "Back to top" }).tap();
     await expectAtTop(page);
-    await expect(project).toHaveAttribute("aria-expanded", "true");
   });
 });

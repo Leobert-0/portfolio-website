@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { projects } from "@/content/projects";
+import { settled } from "./settled";
 
-test("projects reserve thumbnails and expose only the supplied links outside the disclosure", async ({
+test("projects reserve thumbnails and expose only the supplied links outside the button", async ({
   page,
 }) => {
   await page.goto("/");
@@ -11,9 +12,9 @@ test("projects reserve thumbnails and expose only the supplied links outside the
   for (const [index, project] of projects.entries()) {
     const entry = entries.nth(index);
     const button = entry.getByRole("button", { name: project.title, exact: true });
-    await expect(button).toHaveAttribute("aria-expanded", "false");
+    await expect(button).toHaveAttribute("aria-haspopup", "dialog");
     await expect(button.locator("a")).toHaveCount(0);
-    await expect(entry.getByText(project.problem)).toBeVisible();
+    await expect(entry.getByRole("paragraph").filter({ hasText: project.problem })).toBeVisible();
     await expect(entry.getByRole("listitem")).toHaveText(project.technologies);
 
     const links = entry.getByRole("link");
@@ -49,42 +50,100 @@ test("projects reserve thumbnails and expose only the supplied links outside the
   }
 });
 
-test.describe("AC-13 independent project details", () => {
-  test.use({ reducedMotion: "reduce", hasTouch: true });
+for (const width of [320, 1440]) {
+  test.describe(`AC-13 project dialogs at ${width}px`, () => {
+    test.use({ reducedMotion: "reduce", hasTouch: true, viewport: { width, height: 768 } });
 
-  for (const width of [320, 1440]) {
-    test(`click, tap, Enter and Space toggle every project at ${width}px`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 768 });
+    test("click, tap, Enter and Space open the details, and closing restores focus", async ({
+      page,
+    }) => {
       await page.goto("/");
-      await page.evaluate(() => document.fonts.ready);
+      await settled(page);
       const section = page.getByRole("region", { name: "Projects" });
-      for (const project of projects) {
+      const offsets = () =>
+        page.locator("[data-scroll-surface]").evaluate((el) => [window.scrollY, el.scrollTop]);
+      for (const [index, project] of projects.entries()) {
         const button = section.getByRole("button", { name: project.title, exact: true });
-        const details = section.locator(`#${project.id}-details`);
-        await expect(button).toHaveAttribute("aria-controls", `${project.id}-details`);
-        await expect(details).toBeHidden();
+        const dialog = page.getByRole("dialog", { name: project.title, exact: true });
         await button.evaluate((el) => el.scrollIntoView({ block: "center" }));
-        const before = await button.boundingBox();
-        await button.click();
-        await expect(button).toHaveAttribute("aria-expanded", "true");
-        expect(await button.boundingBox()).toEqual(before);
-        await expect(details.getByText(project.contribution)).toBeVisible();
-        await expect(details.getByText(project.result)).toBeVisible();
-        await button.press("Space");
-        await expect(button).toHaveAttribute("aria-expanded", "false");
-        await expect(details).toBeHidden();
-        await button.press("Enter");
-        await expect(button).toHaveAttribute("aria-expanded", "true");
-        await expect(button).toBeFocused();
-        await button.tap();
-        await expect(button).toHaveAttribute("aria-expanded", "false");
-        await expect(details).toBeHidden();
-      }
+        const before = await offsets();
 
-      const buttons = section.getByRole("button");
-      await buttons.nth(0).click();
-      await buttons.nth(1).click();
-      await expect(section.getByRole("button", { expanded: true })).toHaveCount(2);
+        if (index % 4 === 0) await button.click();
+        else if (index % 4 === 1) await button.tap();
+        else await button.press(index % 4 === 2 ? "Enter" : "Space");
+        await expect(dialog).toBeVisible();
+        await expect(page.getByRole("dialog")).toHaveCount(1);
+        await expect(dialog.getByText(project.contribution)).toBeVisible();
+        await expect(dialog.getByText(project.result)).toBeVisible();
+        await expect(dialog.getByRole("listitem")).toHaveText(project.technologies);
+        await expect(dialog.getByRole("link")).toHaveCount(Object.keys(project.links).length);
+        const close = dialog.getByRole("button", { name: "Close project details" });
+        await expect(close).toBeFocused();
+
+        if (index % 3 === 0) await close.click();
+        else if (index % 3 === 1) await page.keyboard.press("Escape");
+        else await page.mouse.click(4, 400);
+        await expect(dialog).toBeHidden();
+        await expect(button).toBeFocused();
+        expect(await offsets()).toEqual(before);
+      }
     });
-  }
+
+    test("the page behind an open dialog does not scroll", async ({ page }) => {
+      await page.goto("/");
+      await settled(page);
+      const button = page.getByRole("region", { name: "Projects" }).getByRole("button").nth(1);
+      await button.click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+      const offsets = () =>
+        page.locator("[data-scroll-surface]").evaluate((el) => [window.scrollY, el.scrollTop]);
+      const before = await offsets();
+      for (const [x, y] of [
+        [4, 400],
+        [width / 2, 384],
+      ] as const) {
+        await page.mouse.move(x, y);
+        await page.mouse.wheel(0, 400);
+        await page.waitForTimeout(300);
+      }
+      expect(await offsets()).toEqual(before);
+    });
+  });
+}
+
+test("the whole row opens a project, while its link stays separate", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await settled(page);
+  const entry = page.locator("#projects li.entry").first();
+  const hits = await entry.evaluate((el) => {
+    el.scrollIntoView({ block: "center" });
+    const hit = (target: Element | null) => {
+      const box = target?.getBoundingClientRect();
+      if (!box) throw new Error("Missing target");
+      const found = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+      return found?.closest("a, button")?.tagName;
+    };
+    return [
+      hit(el.querySelector(":scope > img")),
+      hit(el.querySelector("p")),
+      hit(el.querySelector("a")),
+    ];
+  });
+  expect(hits).toEqual(["BUTTON", "BUTTON", "A"]);
+});
+
+test("pointing at one project softens only the others", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await settled(page);
+  const entries = page.locator("#projects li.entry");
+  await entries.nth(1).scrollIntoViewIfNeeded();
+  await entries.nth(1).hover();
+  await expect(entries.nth(1)).toHaveCSS("opacity", "1");
+  await expect(entries.nth(1)).toHaveCSS("filter", "none");
+  await expect(entries.nth(0)).toHaveCSS("opacity", "0.4");
+  await expect(entries.nth(2)).toHaveCSS("filter", "blur(1.5px)");
+  await page.mouse.move(4, 4);
+  await expect(entries.nth(0)).toHaveCSS("opacity", "1");
 });

@@ -551,7 +551,7 @@ Layout thresholds and durations exist only in CSS. JavaScript never repeats them
 |---|---|
 | Current section, split layout | Line extends from 29px to 58px and turns teal; label uses `text-title` |
 | Current section, stacked layout | 2px teal underline; label uses `text-title` |
-| Hovered, focused or expanded entry | `bg-row`, title in `text-teal` |
+| Hovered or focused entry, or one with an open dialog | `bg-row`, title in `text-teal` |
 
 ### Status
 
@@ -703,7 +703,11 @@ The design separates content with alignment, spacing and type, not with shadows.
 | `--motion-sun` | 1250ms | Sun path and ridge colors |
 | `--motion-disc` | 1000ms | Disc color crossfade |
 | `--motion-paper` | 850ms | Page colors |
+| `--motion-dialog` | 320ms | Opening and closing a project dialog |
+| `--motion-enter` | 800ms | Each part of the entrance. The ridges take twice as long |
+| `--motion-enter-step` | 70ms | Delay between one part and the next |
 | `--ease-sunrise` | `cubic-bezier(.36, 0, .18, 1)` | Sun path, ridges, page colors |
+| `--ease-enter` | `cubic-bezier(.16, 1, .3, 1)` | Entrance and dialog panel |
 
 - With reduced motion, every duration is 0 and smooth scrolling is off.
 - An element with its own `color` transition, such as a navigation label, trails the page blend by up to 240ms. That is expected and settles before the sun stops.
@@ -803,15 +807,24 @@ Stops:     --spot-core at 0, --spot-mid at 46%, transparent at 100%
 ### Contact links
 
 ```
-Row:    pt-1.5 split:pt-0 (derived), so the sticky row does not cover the focus rings
+Row:    pt-1.5 split:pt-0 (derived), so the sticky row does not cover the focus rings; -ml-[11px] aligns the marks with the text
 Link:   grid size-11 place-items-center
-Email:  Lucide Mail icon, 20px, text-quiet; hover and focus text-title
-Marks:  official GitHub and LinkedIn files, white in dark mode, black in light mode, 20px, never recolored
+Email:  Lucide Mail icon, 20px, in the color of the marks
+Hover:  a mouse lifts the link 2px
+Marks:  official GitHub and LinkedIn files, 21px tall, painted with --mark: white in dark mode, black in light mode
 ```
 
-### Sheets, dialogs, toasts
+### Project dialog
 
-Not applicable: nothing opens above the page.
+```
+Layer:     fixed inset-0, 100dvh, 16px padding, --scrim and a 6px blur on ::backdrop
+Panel:     w-full max-w-[34rem], rounded-panel, border-edge, bg-paper, centered
+Image:     330 / 204, at most 27dvh tall, cropped from the bottom
+Close:     size-11, border-edge, bg-paper, sticky at the top right
+Motion:    fades over --motion-dialog; the panel rises 24px and grows from 95%
+```
+
+Sheets and toasts are not used.
 
 ---
 
@@ -827,7 +840,7 @@ Not applicable: the page has no charts.
 - No default Tailwind color, type, radius, shadow or breakpoint classes.
 - Arbitrary values are allowed only where this file lists them.
 - Font sizes use `rem`. Fluid parts use `cqw`.
-- Layout changes use `medium`, `split` and `wide`, never viewport breakpoints.
+- Layout changes use `medium`, `split` and `wide`, never viewport breakpoints. The one exception holds the page behind a dialog, because `<html>` is outside the container.
 - Orange and gold belong to the sun and its light.
 - Any new token is added here first, with its source or the word "derived", and noted in `progress-tracker.md`.
 

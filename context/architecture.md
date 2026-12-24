@@ -206,7 +206,7 @@ The layout depends on the width of the portfolio container and the height of the
 | Content | Imported modules | Profile, experience, projects |
 | Theme | `data-theme` on `<html>`, plus `localStorage` | Dark, light |
 | Active section | `useState` in `SectionNav` | `about`, `experience`, `projects` |
-| Expanded projects | `useState` in each `ProjectEntry` | Open or closed |
+| Open project | The native `<dialog>` in each `ProjectEntry` | Open or closed |
 | Pointer position | CSS variables on `<html>`, never React state | `--spot-x`, `--spot-y` |
 
 The only client components are `SectionNav`, `SunToggle`, `ProjectEntry`, `BackToTop` and `Spotlight`. Everything else is a server component.
@@ -287,7 +287,7 @@ measure
 ```
 
 - One capture-phase, passive `scroll` listener on `document` covers both surfaces, so nothing is re-attached when the layout changes.
-- A `ResizeObserver` on the reading column and the three sections catches expanded projects, loaded images and font changes.
+- A `ResizeObserver` on the reading column and the three sections catches loaded images and font changes.
 - Work is limited to one measurement per animation frame.
 - Navigation links are ordinary anchors. The browser scrolls the correct surface, updates the URL and works without JavaScript. Smooth scrolling comes from CSS `scroll-behavior`.
 - The highlight always follows the visible position. A click never forces it.
@@ -350,7 +350,7 @@ The focus ring uses the title color, because teal is too faint against the light
 - **Thumbnails.** One WebP or PNG per project in `public/projects/`, at least 660 × 408 pixels, with the 330 × 204 proportions. Rendered with `next/image`, with a `sizes` value that matches the 24% column.
 - **Alt text.** Required in the content type. Describes what the image shows about the project.
 - **Social preview.** `src/app/opengraph-image.png`, 1200 × 630 pixels, using approved text only.
-- **Brand marks.** GitHub and LinkedIn marks come from each company's official brand page, not from an icon package. They are never recolored, because both companies forbid it. `BrandMark` shows the white version in dark mode and the black version in light mode.
+- **Brand marks.** GitHub and LinkedIn marks come from each company's official brand page, not from an icon package. They are never recolored, because both companies forbid it. The white files are in `public/brand/`. `BrandMark` uses them as masks and paints them white in dark mode and black in light mode.
 - **Loading.** Thumbnails load lazily and always reserve their space. Nothing on the page needs an image preload.
 
 ---
@@ -524,16 +524,15 @@ Not applicable: the page never uses a camera or microphone.
 
 ### Download the résumé
 
-1. The visitor activates "Download résumé".
+1. The visitor activates "Resume".
 2. The browser downloads `/resume.pdf` under the approved file name.
 3. The page does not change.
 
-### Expand a project
+### Open a project
 
-1. The visitor activates the disclosure button of a project.
-2. `ProjectEntry` toggles its state and sets `aria-expanded`.
-3. The details appear inline, below the summary.
-4. The `ResizeObserver` reports the new height, and the active section is measured again.
+1. The visitor activates a project.
+2. `ProjectEntry` calls `showModal()` on its `ProjectDialog`. The browser traps focus and makes the page inert.
+3. Close, Escape or a click outside the panel closes it, and the browser returns focus to the project.
 
 ### Publish a content update
 
@@ -656,7 +655,7 @@ Not applicable for the first release: the page is in English only, with `lang="e
 |---|---|---|
 | Pure logic | Vitest | `getActiveSection` with every edge-case rule, theme value parsing, date formatting, content order |
 | Content | `npm run check:content` | Remaining placeholders, missing files, empty links |
-| Behavior | Playwright | Scrolling, navigation, theme, download, disclosures, reduced motion, layout sizes |
+| Behavior | Playwright | Scrolling, navigation, theme, download, entrance, project dialogs, reduced motion, layout sizes |
 | Accessibility | Playwright with axe | Both themes and both layouts |
 | Visual review | A person, in a real browser | Landscape, sunrise, spotlight, text wrapping, focus rings |
 | Devices | A person, on a real phone | Touch on the sun, sticky navigation, résumé download |

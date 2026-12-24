@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { settled } from "./settled";
 
 test.use({ reducedMotion: "reduce" });
 
@@ -18,10 +19,14 @@ for (const [width, height] of [
     test.skip(browserName === "webkit", "Safari leaves links out of the plain Tab order.");
     await page.setViewportSize({ width, height });
     await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
+    await settled(page);
     const expected = await page
       .locator("a[href], button")
-      .evaluateAll((els) => els.map((el) => el.getAttribute("aria-label") ?? el.textContent));
+      .evaluateAll((els) =>
+        els
+          .filter((el) => el.checkVisibility())
+          .map((el) => el.getAttribute("aria-label") ?? el.textContent),
+      );
 
     for (const key of ["Tab", "Shift+Tab"]) {
       const names: (string | null)[] = [];

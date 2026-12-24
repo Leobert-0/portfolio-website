@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { THEME_STORAGE_KEY } from "@/lib/constants";
+import { settled } from "./settled";
 
 test.use({ reducedMotion: "reduce" });
 
@@ -16,15 +17,12 @@ async function openInTheme(page: Page, path: string, theme: string): Promise<voi
   ] as const);
   await page.goto(path);
   await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-  await page.evaluate(() => document.fonts.ready);
+  await settled(page);
 }
 
-async function expandProjects(page: Page): Promise<void> {
-  const buttons = page.getByRole("region", { name: "Projects" }).getByRole("button");
-  for (const button of await buttons.all()) {
-    await button.click();
-    await expect(button).toHaveAttribute("aria-expanded", "true");
-  }
+async function openProject(page: Page): Promise<void> {
+  await page.getByRole("region", { name: "Projects" }).getByRole("button").first().click();
+  await expect(page.getByRole("dialog")).toBeVisible();
 }
 
 for (const theme of ["dark", "light"]) {
@@ -41,7 +39,7 @@ for (const theme of ["dark", "light"]) {
       await expect(page.getByRole("main")).toBeVisible();
       await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(/\S/);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-      await expandProjects(page);
+      await openProject(page);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       expect(errors).toEqual([]);
     });
@@ -49,7 +47,7 @@ for (const theme of ["dark", "light"]) {
     test(`AC-14 text contrast under the spotlight, ${theme} and ${layout}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await openInTheme(page, "/", theme);
-      await expandProjects(page);
+      await openProject(page);
 
       // The browser blends every layer behind each text, with the center of the glow on top of
       // the page color. Axe cannot measure text over a gradient.
