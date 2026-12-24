@@ -43,6 +43,8 @@ npm run test:e2e
 
 Run `npm run check:content` to list outstanding content before publishing. It currently reports the missing screenshots, their descriptions, and the production URL.
 
+At deployment, set `site.url` in [site.ts](src/content/site.ts) to the public HTTPS address and rebuild. This enables the canonical link, social image tags and sitemap entry. Until then, Next.js can warn about the missing metadata base. The generated pages omit the local image URL.
+
 ## Project guide
 
 - [Content](src/content/) holds the profile, About text, experience, and projects.

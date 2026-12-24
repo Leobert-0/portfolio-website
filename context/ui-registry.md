@@ -171,6 +171,13 @@ Item 07 added these server components under `src/components/`. Verified in split
 - The disc lifts with a warm halo on hover and keyboard focus. Reduced motion keeps only the halo. Position, ridge fill and disc opacity transitions reverse on activation.
 - Verified rest, hover, keyboard focus and reversal in split and stacked layouts. Both themes passed keyboard, simulated touch, reload, blocked storage, active section and expanded project checks.
 
+### Not found page
+
+**NotFound** — built, server, `src/app/not-found.tsx`, P-02
+
+- No props. The full-height main landmark centers a heading, one sentence and a primary `ActionLink` back to the portfolio. The root layout supplies the font, colors and saved theme.
+- No landscape, spotlight or theme control. The link has a visible keyboard focus ring.
+
 ### Effects
 
 **Spotlight** — built, client, `src/components/effects/Spotlight.tsx`, P-01

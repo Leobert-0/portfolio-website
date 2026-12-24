@@ -6,11 +6,11 @@ Update this file after every completed build-plan item. Anyone reading it should
 
 ## Current Status
 
-**Phase:** 4, landscape and theme.
-**Last completed:** Item 13, spotlight and reduced motion (24 December 2026).
+**Phase:** 5, quality and content approval.
+**Last completed:** Item 14, metadata, social preview and icons (24 December 2026).
 **In progress:** Nothing.
-**Next:** Item 14, metadata, social preview and icons.
-**Blocked:** Nothing for item 14. Keep LinkedIn out until verified. Release still needs screenshots, alt text, a production URL and owner review.
+**Next:** Item 15, accessibility, browser and device review.
+**Blocked:** Nothing for item 15. Keep LinkedIn out until verified. Release still needs screenshots, alt text, a production URL and owner review.
 **Build target:** First public release (Phases 0 to 6)
 
 Review the [profile](../src/content/profile.ts), [About](../src/content/about.ts), [experience](../src/content/experience.ts), [projects](../src/content/projects.ts) and [site metadata](../src/content/site.ts) in source form. The [GitHub repository](https://github.com/Leobert-0/portfolio-website) holds the source. The site has not been deployed.
@@ -83,7 +83,7 @@ Checked the direct dependencies against `package.json`, `package-lock.json` and 
 
 ### Phase 5: Quality and Content Approval
 
-- [ ] 14 Metadata, social preview and icons
+- [x] 14 Metadata, social preview and icons (2026-12-24, `feat/14-metadata-and-social-preview`)
 - [ ] 15 Accessibility, browser and device review
 - [ ] 16 Content approval
 
@@ -129,9 +129,9 @@ One row per content item. Status values: `missing`, `placeholder`, `drafted`, `a
 | GitHub and LinkedIn marks | `src/components/ui/` | missing | No | GitHub uses the text fallback. LinkedIn is omitted until verified |
 | Landscape artwork | `src/components/landscape/MountainScene.tsx` | approved | Yes | Owner approved the desktop and stacked artwork on 2026-12-24 |
 | Page title and description | `src/content/site.ts` | drafted | Yes | Review alongside the profile |
-| Production address | `src/content/site.ts` | placeholder | Yes | Vercel address or custom domain |
-| Social preview image | `src/app/opengraph-image.png` | missing | Yes | Made in item 14 |
-| Site icon | `src/app/icon.svg` | missing | Yes | Made in item 14 |
+| Production address | `src/content/site.ts` | placeholder | Yes | Owner deferred to item 17. Set the public HTTPS URL and rebuild to enable the canonical, image tags and sitemap entry |
+| Social preview image | `src/app/opengraph-image.png` | drafted | Yes | 1200 × 630 rendering of the approved landscape with a separate alt text file |
+| Site icon | `src/app/icon.svg` | drafted | Yes | Sun and ridges checked at 16, 32 and 64 pixels |
 
 ---
 
@@ -182,6 +182,7 @@ The current decisions in short. Details are in the two tables below.
 | 2026-12-24 | Soften the outer edge by the available margin up to 16% of the scene and fade the stacked band below 63% | Blends the ridges into the page on wide windows and keeps the mirrored band clear of the name | MountainScene.tsx, globals.css, ui-tokens.md |
 | 2026-12-24 | Keep the button above the SVG and share its coordinates with the disc. Use the 32px spacing token for the halo blur | The focus ring stays visible across the ridges and CSS reverses the moving target and artwork together | MountainScene.tsx, SunToggle.tsx, globals.css, ui-tokens.md |
 | 2026-12-24 | Reset the fixed spotlight when motion or pointer preferences change | Stops tracking and restores the resting position without a reload | PortfolioShell.tsx, Spotlight.tsx, globals.css |
+| 2026-12-24 | Defer the production address to item 17 at the owner’s request. Export the canonical link and Open Graph metadata from the home page | Next.js applies the local file after layout metadata. Page overrides prevent localhost sharing links and keep the canonical off the 404 | layout.tsx, page.tsx, siteUrl.ts, not-found.tsx, robots.ts, sitemap.ts, library-docs.md |
 
 ---
 
@@ -205,6 +206,7 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 
 - `public/resume.pdf` — review the revised download before release.
 - `src/content/profile.ts`, `about.ts`, `site.ts` — review the introduction, personal wording and metadata.
+- Review the [social image](../src/app/opengraph-image.png), [image description](../src/app/opengraph-image.alt.txt) and [tab icon](../src/app/icon.svg).
 - `src/content/experience.ts` and `projects.ts` — review the two roles, all seven project descriptions, shared contributions and links.
 - Review the full page, project order and expanded details. Try scrolling and using the section links with a mouse, keyboard and touch. Project thumbnails still use decorative blocks.
 
@@ -214,6 +216,7 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 
 | Date | Browser or device | Version | Item | Window size | Theme and motion | Result and notes |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 14 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced motion | Verified P-02 with a 404 status, saved theme, visible focus and keyboard navigation home. Axe passed. No unexpected console errors. Checked the tab icon, social image dimensions and metadata without JavaScript |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 13 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, default and reduced motion | AC-11 and AC-12 passed. Checked pointer tracking, selection, scrolling, clicks, simulated touch, preference changes, navigation and chevrons. Axe and console checks passed |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 12 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, default and reduced motion | AC-06 to AC-08 passed. Verified click, tap, Enter, Space, reversal, saved light before rendering, blocked storage, focus, expansion and reading state. No separation between the button and disc wrapper during a full rise at 390px and 1440px. Axe and console checks passed |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 11 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced motion | Reviewed both layouts. Axe and browser console checks passed. The AC-02 and AC-10 geometry checks covered 110 combinations of theme, width and height, including actual sun coverage by the far ridge. Interaction follows in item 12 |
@@ -231,6 +234,8 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 ---
 
 ## Notes
+
+- 2026-12-24: Item 14 passed type checking, lint, nine unit tests, 41 browser tests and the static build. Next.js warns about metadataBase until deployment. Checked that the generated pages omit localhost links. A separate build with a test origin verified the canonical, absolute social image and alt text, robots reference and one-entry sitemap. The same 15 content checks remain open.
 
 - 2026-12-24: Item 13 passed type checking, lint, nine unit tests, 38 browser tests and the static build. Chromium delivers media query changes during rendering, so the test waits one frame before moving the pointer again.
 
