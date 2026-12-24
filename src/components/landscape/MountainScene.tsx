@@ -1,6 +1,11 @@
+import { SunToggle } from "./SunToggle";
+
 export function MountainScene() {
   return (
-    <div className="scene relative isolate h-full w-full split:h-auto split:max-w-[200cqh] split:aspect-[2/1]">
+    <aside
+      aria-label="Appearance"
+      className="scene relative isolate h-full w-full split:h-auto split:max-w-[200cqh] split:aspect-[2/1]"
+    >
       <div aria-hidden="true" className="sun-position pointer-events-none z-[1]">
         <div className="sun-disc">
           <div className="sun-day" />
@@ -54,6 +59,7 @@ export function MountainScene() {
           <path d="M335 58q5-2 10 1 3-5 9-6-5 3-9 9-4-3-10-4Z" />
         </g>
       </svg>
-    </div>
+      <SunToggle />
+    </aside>
   );
 }

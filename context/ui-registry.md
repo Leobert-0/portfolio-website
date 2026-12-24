@@ -163,7 +163,13 @@ Item 07 added these server components under `src/components/`. Verified in split
 - No props. Root classes `scene relative isolate h-full w-full split:h-auto split:max-w-[200cqh] split:aspect-[2/1]`. The scene is a size container.
 - Disc wrapper classes `sun-position pointer-events-none z-[1]`. The night gradient uses `sun-disc` with a `sun-day` layer visible in light mode.
 - SVG classes `mountains pointer-events-none absolute inset-0 z-[2] size-full`. Five ridges carry `contour` paths, with three birds above. Decorative layers are hidden from assistive technology.
-- Verified dark and light positions, the mirrored stacked band, wide window fade, contact clearance and partial night sun coverage. The transparent sun button and theme transitions belong to item 12.
+- Verified dark and light positions, the mirrored stacked band, wide window fade, contact clearance and partial night sun coverage. The transparent button shares the disc position and sits above the artwork in the Appearance landmark.
+
+**SunToggle** — built, client, `src/components/landscape/SunToggle.tsx`, R-06
+
+- No props. Root classes `sun-toggle z-[3] cursor-pointer rounded-full bg-transparent`. One native button uses `useTheme` to label the next action, “Switch to light mode” or “Switch to dark mode”.
+- The disc lifts with a warm halo on hover and keyboard focus. Reduced motion keeps only the halo. Position, ridge fill and disc opacity transitions reverse on activation.
+- Verified rest, hover, keyboard focus and reversal in split and stacked layouts. Both themes passed keyboard, simulated touch, reload, blocked storage, active section and expanded project checks.
 
 ---
 
@@ -189,19 +195,6 @@ None planned. Motion uses CSS transitions and native browser APIs, so no animati
 ### Charts
 
 Not applicable: the page has no charts.
-
-### Landscape and theme
-
-**SunToggle**
-- Path: `src/components/landscape/SunToggle.tsx`
-- Status: planned
-- Type: client
-- Responsibility: The only theme control. Flips `data-theme`, saves the choice and updates its label.
-- Variants: none
-- States: dark ("Switch to light mode"), light ("Switch to dark mode"), hover, focus, transitioning
-- Props: none
-- Used by: R-06
-- Notes: A transparent native button above the artwork. It can be activated at any moment, also during a transition. No `aria-pressed`, because the label already describes the next action.
 
 ### Effects
 

@@ -777,6 +777,7 @@ Position:  --sun-night-x/y or --sun-day-x/y, measured to the center of the disc
 Button:    --sun-hit square, transparent, on top of the artwork
 Disc:      --sun-disc of the button size
 Hover:     disc lifts 4px and scales to 1.06 with a halo; the button does not move
+Halo (derived): glow uses a 32px blur from the entries spacing token. Reduced motion keeps the glow without the lift or scale.
 ```
 
 Inside the scene, `cqw` means 1% of the scene, because the scene is its own container. Outside it, `cqw` means 1% of the portfolio.

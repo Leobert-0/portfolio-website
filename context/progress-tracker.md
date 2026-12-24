@@ -7,10 +7,10 @@ Update this file after every completed build-plan item. Anyone reading it should
 ## Current Status
 
 **Phase:** 4, landscape and theme.
-**Last completed:** Item 11, mountain landscape (24 December 2026).
+**Last completed:** Item 12, sun theme control (24 December 2026).
 **In progress:** Nothing.
-**Next:** Item 12, sun theme control.
-**Blocked:** Nothing for item 12. Keep LinkedIn out until verified. Release still needs screenshots, alt text, a production URL and owner review.
+**Next:** Item 13, spotlight and reduced motion review.
+**Blocked:** Nothing for item 13. Keep LinkedIn out until verified. Release still needs screenshots, alt text, a production URL and owner review.
 **Build target:** First public release (Phases 0 to 6)
 
 Review the [profile](../src/content/profile.ts), [About](../src/content/about.ts), [experience](../src/content/experience.ts), [projects](../src/content/projects.ts) and [site metadata](../src/content/site.ts) in source form. The [GitHub repository](https://github.com/Leobert-0/portfolio-website) holds the source. The site has not been deployed.
@@ -78,7 +78,7 @@ Checked the direct dependencies against `package.json`, `package-lock.json` and 
 ### Phase 4: Landscape and Theme
 
 - [x] 11 Mountain landscape (2026-12-24, `8e3a247` on `feat/11-mountain-landscape`)
-- [ ] 12 Sun theme control
+- [x] 12 Sun theme control (2026-12-24, `feat/12-sun-theme-control`)
 - [ ] 13 Spotlight and reduced motion
 
 ### Phase 5: Quality and Content Approval
@@ -180,6 +180,7 @@ The current decisions in short. Details are in the two tables below.
 | 2026-12-24 | Use a native top anchor inside the scrolling grid and measure wrapped navigation for `scroll-mt-nav-clearance` | The pinned header cannot serve as a reliable target. The derived clearance keeps headings below a wrapped row | PortfolioShell.tsx, SectionNav.tsx, BackToTop.tsx, tokens.css, ui-tokens.md |
 | 2026-12-24 | Share one observer and one frame per measurement across navigation, reading column and sections | Wrapping, resizing and disclosure changes can all move the reading line or change the end of the scroll area | useScrollSurface.ts, useActiveSection.ts, activeSection.ts, SectionNav.tsx |
 | 2026-12-24 | Soften the outer edge by the available margin up to 16% of the scene and fade the stacked band below 63% | Blends the ridges into the page on wide windows and keeps the mirrored band clear of the name | MountainScene.tsx, globals.css, ui-tokens.md |
+| 2026-12-24 | Keep the button above the SVG and share its coordinates with the disc. Use the 32px spacing token for the halo blur | The focus ring stays visible across the ridges and CSS reverses the moving target and artwork together | MountainScene.tsx, SunToggle.tsx, globals.css, ui-tokens.md |
 
 ---
 
@@ -212,6 +213,7 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 
 | Date | Browser or device | Version | Item | Window size | Theme and motion | Result and notes |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 12 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, default and reduced motion | AC-06 to AC-08 passed. Verified click, tap, Enter, Space, reversal, saved light before rendering, blocked storage, focus, expansion and reading state. No separation between the button and disc wrapper during a full rise at 390px and 1440px. Axe and console checks passed |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 11 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced motion | Reviewed both layouts. Axe and browser console checks passed. The AC-02 and AC-10 geometry checks covered 110 combinations of theme, width and height, including actual sun coverage by the far ridge. Interaction follows in item 12 |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 10 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced and default motion | AC-03, AC-04 and the tracking part of AC-13 passed. Verified both scroll directions, the two-pixel boundary, direct fragments, a 699px to 700px round trip and project expansion. Axe and browser console checks passed |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 09 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced and default motion | AC-05 passed with and without JavaScript. Verified Enter focus, wrapped navigation at 320px, touch navigation and Back to top. Axe and console checks passed |
@@ -227,6 +229,8 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 ---
 
 ## Notes
+
+- 2026-12-24: Item 12 passed type checking, lint, nine unit tests, 33 browser tests and the static production build. The sun moved for 1250ms, the gradient blended for 1000ms and page colors changed over 850ms. Reloading a saved light preference caused no startup animation.
 
 - 2026-12-24: Item 11 passed type checking, lint, eight unit tests, 26 browser tests and the static production build.
 

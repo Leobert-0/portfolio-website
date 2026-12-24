@@ -64,13 +64,20 @@
     --sun-y: var(--sun-day-y);
   }
 
-  .sun-position {
+  .sun-position,
+  .sun-toggle {
     position: absolute;
     left: var(--sun-x);
     top: var(--sun-y);
     translate: -50% -50%;
     width: var(--sun-hit);
     height: var(--sun-hit);
+    transition:
+      left var(--motion-sun) var(--ease-sunrise),
+      top var(--motion-sun) var(--ease-sunrise);
+  }
+
+  .sun-position {
     display: grid;
     place-items: center;
   }
@@ -80,6 +87,19 @@
     height: var(--sun-disc);
     border-radius: 50%;
     background: var(--sun-night);
+    transition:
+      transform var(--motion-nav),
+      box-shadow var(--motion-nav);
+  }
+
+  .scene:has(.sun-toggle:is(:hover, :focus-visible)) .sun-disc {
+    box-shadow: 0 0 var(--spacing-entries) var(--sun-halo);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scene:has(.sun-toggle:is(:hover, :focus-visible)) .sun-disc {
+      transform: translateY(-4px) scale(1.06);
+    }
   }
 
   .sun-day {
@@ -87,6 +107,7 @@
     border-radius: inherit;
     background: var(--sun-day);
     opacity: 0;
+    transition: opacity var(--motion-disc) var(--ease-sunrise);
   }
 
   [data-theme="light"] .sun-day {
@@ -112,6 +133,10 @@
       scale: none;
       mask-image: var(--scene-edge);
     }
+  }
+
+  .mountains g {
+    transition: fill var(--motion-sun) var(--ease-sunrise);
   }
 
   .contour {
