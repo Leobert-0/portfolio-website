@@ -67,7 +67,7 @@ Item 05 added four server components in `src/components/layout/`. All four take 
 **ProfilePanel** — built, `ProfilePanel.tsx`, R-02 through R-06
 
 - Root classes `contents split:sticky split:top-0 split:-mb-px split:flex split:h-dvh split:flex-col split:self-start`.
-- Verified the pinned profile, short desktop range and stacked positions. The real name, title and introduction are in place for measurement. Actions, navigation, contact marks and artwork are noninteractive blocks.
+- Verified the pinned profile, short desktop range and stacked positions. Item 06 added `ProfileIntro` and `SocialLinks`. Section navigation and artwork still use noninteractive blocks.
 - Preserve the profile order and landscape slot when replacing the blocks. The negative bottom margin compensates for rounding at the last scroll position.
 
 **ReadingColumn** — built, `ReadingColumn.tsx`, R-07 through R-10
@@ -80,6 +80,42 @@ Item 05 added four server components in `src/components/layout/`. All four take 
 
 - Root classes `skip-link fixed top-heading-content left-heading-content z-[100] inline-flex min-h-11 items-center rounded-action bg-teal px-heading-content text-action text-ink`.
 - Verified hidden rest state, visible first Tab focus and native Enter navigation to the reading column.
+
+### Profile and contact links
+
+Item 06 added five server components. Reviewed in Chromium in both themes, split and stacked.
+
+**ProfileIntro** — built, `src/components/profile/ProfileIntro.tsx`, R-02
+
+- No props. The header contains the only `h1`, professional title, introduction and `ProfileActions`.
+- Root classes `col-start-1 px-gutter pt-panel-y medium:row-start-1 split:pr-[1cqw] wide:pr-[2cqw]`.
+- Verified single-line and wrapped names, including the medium layout beside the landscape.
+
+**ProfileActions** — built, `src/components/profile/ProfileActions.tsx`, R-03
+
+- No props. Pairs the Projects anchor with the résumé download using `ActionLink`.
+- Root classes `mt-intro-actions flex flex-wrap gap-2 @max-[348px]/portfolio:gap-1.5 wide:gap-2.5`.
+- Verified both labels fit at 320px and the pair wraps at a larger browser text size. Both actions work without JavaScript.
+
+**ActionLink** — built, `src/components/ui/ActionLink.tsx`, R-03
+
+- Props are `href: string`, `variant: "primary" | "secondary"`, `icon: LucideIcon`, `download?: string` and `children: string`.
+- Root classes `inline-flex min-h-11 items-center gap-2 rounded-action border px-[clamp(12px,1.6cqw,19px)] text-action transition-colors duration-(--motion-nav)`. The trailing decorative icon uses `shrink-0` at 16px.
+- Primary classes `border-teal bg-teal text-ink hover:border-fill hover:bg-fill focus-visible:border-fill focus-visible:bg-fill`.
+- Secondary classes `border-edge bg-transparent text-title hover:border-teal hover:bg-tint hover:text-teal focus-visible:border-teal focus-visible:bg-tint focus-visible:text-teal`.
+- Verified rest, hover, keyboard focus and reduced motion. Mouse, keyboard and simulated touch downloads matched the PDF and approved filename.
+
+**SocialLinks** — built, `src/components/profile/SocialLinks.tsx`, R-05
+
+- Takes `links: ContactLink[]`. Renders the Contact navigation in the supplied order and returns nothing for an empty array.
+- Root classes `flex flex-wrap items-center gap-2 px-gutter`. Link classes `grid place-items-center transition-colors duration-(--motion-nav) hover:text-title focus-visible:text-title`.
+- Email adds `size-11 text-quiet` with a 20px Mail icon. Text links add `min-h-11 min-w-11 text-action text-teal`.
+- Verified GitHub and email at rest, hover and focus. Checked three, one and zero links using temporary data at 320px in both themes.
+
+**BrandMark** — built with text fallback, `src/components/ui/BrandMark.tsx`, R-05
+
+- Takes `name: "github" | "linkedin"`. Both variants render a plain span inheriting the link's classes. The link supplies the accessible name.
+- Official files are missing. Use text until the owner supplies the white and black marks. Only GitHub is currently linked.
 
 ---
 
@@ -102,19 +138,6 @@ None planned. Motion uses CSS transitions and native browser APIs, so no animati
 
 ## Planned Components
 
-### Brand
-
-**BrandMark**
-- Path: `src/components/ui/BrandMark.tsx`
-- Status: planned
-- Type: server
-- Responsibility: Shows an official GitHub or LinkedIn mark.
-- Variants: `github`, `linkedin`
-- States: white version in dark mode, black version in light mode. CSS chooses, so there is no flash and no script.
-- Props: `name`
-- Used by: R-05
-- Notes: Uses the official files, unmodified. Decorative, because the link around it has the accessible name. Lucide has no brand icons in version 1.
-
 ### Content components
 
 **SectionHeading**
@@ -136,16 +159,6 @@ None planned. Motion uses CSS transitions and native browser APIs, so no animati
 - States: rest; renders nothing for an empty list
 - Props: `technologies: string[]`, `label` for assistive technology
 - Used by: R-08, R-09
-
-**ActionLink**
-- Path: `src/components/ui/ActionLink.tsx`
-- Status: planned
-- Type: server
-- Responsibility: A pill-shaped link with a trailing icon.
-- Variants: `primary`, `secondary`
-- States: rest, hover, focus
-- Props: `href`, `variant`, `icon`, `download?`, `children`
-- Used by: R-03
 
 **BackToTop**
 - Path: `src/components/ui/BackToTop.tsx`
@@ -187,13 +200,6 @@ Not applicable: the page has no charts.
 - Used by: R-04
 - Notes: Uses `useActiveSection`. Exactly one link has `aria-current="location"`. The server renders About as current.
 
-### Profile
-
-| Component | Path | Type | Responsibility | Used by |
-|---|---|---|---|---|
-| ProfileIntro | `src/components/profile/ProfileIntro.tsx` | Server | Name as the only `h1`, title, introduction | R-02 |
-| ProfileActions | `src/components/profile/ProfileActions.tsx` | Server | The two `ActionLink` buttons, wrapping when needed | R-03 |
-
 ### Landscape and theme
 
 **SunToggle**
@@ -219,21 +225,6 @@ Not applicable: the page has no charts.
 - Props: none
 - Used by: P-01, outside the portfolio container
 - Notes: Writes CSS variables, never React state. Resting on touch devices and with reduced motion.
-
-### Contact and résumé
-
-**SocialLinks**
-- Path: `src/components/profile/SocialLinks.tsx`
-- Status: planned
-- Type: server
-- Responsibility: Verified GitHub, LinkedIn and email links.
-- Variants: none
-- States: rest, hover, focus; renders nothing when no link is verified
-- Props: `links: ContactLink[]`
-- Used by: R-05
-- Notes: Inside `<nav aria-label="Contact">`. The email icon is Lucide `Mail`; the other two use `BrandMark`.
-
-The résumé has no component of its own. It is the secondary `ActionLink` in `ProfileActions`.
 
 ### Sections and entries
 

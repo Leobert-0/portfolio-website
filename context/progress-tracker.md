@@ -6,11 +6,11 @@ Update this file after every completed build-plan item. Anyone reading it should
 
 ## Current Status
 
-**Phase:** 1 complete. The responsive shell is ready for owner review.
-**Last completed:** Item 05, layout shell (24 December 2026).
+**Phase:** 2, content sections.
+**Last completed:** Item 06, profile introduction, actions and contact links (24 December 2026).
 **In progress:** Nothing.
-**Next:** Item 06, profile introduction, actions and verified contact links. The profile text already in the shell provides the sizing baseline.
-**Blocked:** Nothing for item 06. Keep LinkedIn out until verified and use text links if official marks are unavailable. Release still needs screenshots, alt text, a production URL and owner review.
+**Next:** Item 07, About and Experience. Replace the two reading column placeholders with the drafted content.
+**Blocked:** Nothing for item 07. Keep LinkedIn out until verified. Release still needs screenshots, alt text, a production URL and owner review.
 **Build target:** First public release (Phases 0 to 6)
 
 Review the [profile](../src/content/profile.ts), [About](../src/content/about.ts), [experience](../src/content/experience.ts), [projects](../src/content/projects.ts) and [site metadata](../src/content/site.ts) in source form. The [GitHub repository](https://github.com/Leobert-0/portfolio-website) holds the source. The site has not been deployed.
@@ -66,7 +66,7 @@ Checked the direct dependencies against `package.json`, `package-lock.json` and 
 
 ### Phase 2: Content Sections
 
-- [ ] 06 Profile introduction, actions and contact links
+- [x] 06 Profile introduction, actions and contact links (2026-12-24, [feat/06-profile-actions-and-contact-links](https://github.com/Leobert-0/portfolio-website/tree/feat/06-profile-actions-and-contact-links))
 - [ ] 07 About and Experience
 - [ ] 08 Projects with expandable details
 
@@ -106,7 +106,7 @@ One row per content item. Status values: `missing`, `placeholder`, `drafted`, `a
 | Content | File | Status | Required | Notes |
 |---|---|---|---|---|
 | Résumé PDF | `public/resume.pdf` | drafted | Yes | Phone number and telephone link removed. Dates updated. Review the revised PDF before release |
-| Résumé download name | `src/content/profile.ts` | drafted | Yes | Based on the full name. Owner review pending |
+| Résumé download name | `src/content/profile.ts` | approved | Yes | Owner chose `Leobert-resume`. Verified the saved name `Leobert-resume.pdf` |
 | Name | `src/content/profile.ts` | drafted | Yes | Full name from the résumé |
 | Professional title | `src/content/profile.ts` | drafted | Yes | Role from the résumé headline |
 | Introduction | `src/content/profile.ts` | drafted | Yes | Review the focus on bookings and memberships |
@@ -126,7 +126,7 @@ One row per content item. Status values: `missing`, `placeholder`, `drafted`, `a
 | Project thumbnails | `public/projects/` | missing | Yes | Seven images, one per project ID. Reserve 660 × 408 until real dimensions are known |
 | Thumbnail descriptions | `src/content/projects.ts` | placeholder | Yes | Write alt text after inspecting each approved screenshot |
 | Demo and repository links | `src/content/projects.ts` | drafted | No | Checked four repositories and one demo on 2026-12-24. Confirm publication preferences |
-| GitHub and LinkedIn marks | `src/components/ui/` | missing | No | Official files. Text links are the fallback |
+| GitHub and LinkedIn marks | `src/components/ui/` | missing | No | GitHub uses the text fallback. LinkedIn is omitted until verified |
 | Landscape artwork | `src/components/landscape/` | missing | Yes | Original SVG, made in item 11 |
 | Page title and description | `src/content/site.ts` | drafted | Yes | Review alongside the profile |
 | Production address | `src/content/site.ts` | placeholder | Yes | Vercel address or custom domain |
@@ -173,6 +173,8 @@ The current decisions in short. Details are in the two tables below.
 | 2026-12-24 | Run production browser tests on loopback port 3100 | Reusing port 3000 could test the active development server | playwright.config.ts, library-docs.md |
 | 2026-12-24 | Use the right two fifths of the medium stacked layout for the landscape and fit the desktop artwork slot to its remaining height | Keeps the drafted name clear of the artwork at 536px and above | ui-tokens.md, ProfilePanel.tsx, globals.css |
 | 2026-12-24 | Allow one pixel at the sticky profile's bottom boundary | Rounding a fractional scroll height caused the profile to shift by up to half a pixel at the end in Chromium. The AC-01 tests now check that position | ui-tokens.md, ProfilePanel.tsx, desktop-scrolling.spec.ts |
+| 2026-12-24 | Serve the original PDF with the download name `Leobert-resume.pdf` | The owner chose the filename. The source stays at `public/resume.pdf` | profile.ts, ProfileActions.tsx, ActionLink.tsx, profile-actions.spec.ts |
+| 2026-12-24 | Use the documented GitHub text fallback and a Mail icon | Official marks were unavailable. Only the two verified links appear | ProfilePanel.tsx, SocialLinks.tsx, BrandMark.tsx, ui-registry.md |
 
 ---
 
@@ -181,8 +183,8 @@ The current decisions in short. Details are in the two tables below.
 | # | Question | Owner | Needed by |
 |---|---|---|---|
 | 4 | Does the draft describe your part in the shared map accurately? Which individual tasks, if any, should be called out? | Owner | Item 16 |
-| 6 | Can you verify the LinkedIn destination from the PDF opens your profile when signed in? The automated check reached a sign-up page. | Owner | Item 06 |
-| 7 | Official GitHub and LinkedIn marks, or plain text links? Default: official marks | Owner | Item 06 |
+| 6 | Can you verify the LinkedIn destination from the PDF opens your profile when signed in? The automated check reached a sign-up page. | Owner | Before including LinkedIn |
+| 7 | Keep text links or supply official black and white marks? | Owner | Optional, before replacing the text fallback |
 | 8 | Vercel address or custom domain? | Owner | Item 17 |
 | 11 | Which screenshots may be published for the seven projects? May the four linked repositories and the live demo appear on the page? | Owner | Item 16 |
 
@@ -193,9 +195,9 @@ The current decisions in short. Details are in the two tables below.
 Text that is drafted but not approved. List the file and entry here, and remove it after approval.
 
 - `public/resume.pdf` — review the revised download before release.
-- `src/content/profile.ts`, `about.ts`, `site.ts` — review the introduction, download name, personal wording and metadata.
+- `src/content/profile.ts`, `about.ts`, `site.ts` — review the introduction, personal wording and metadata.
 - `src/content/experience.ts` and `projects.ts` — review the two roles, all seven project descriptions, shared contributions and links.
-- Phase 1 — review the desktop and stacked proportions. The controls, artwork and reading entries still use decorative blocks.
+- Review the desktop and stacked proportions with the profile actions and contacts. Section navigation, artwork and reading entries still use decorative blocks.
 
 ---
 
@@ -203,6 +205,7 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 
 | Date | Browser or device | Version | Item | Window size | Theme and motion | Result and notes |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 06 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes, reduced motion for visual and focus checks, default motion for downloads | AC-09 passed by click, Enter and simulated tap. File bytes and filename matched. Hover, keyboard focus, 44px targets, axe and browser console passed at all six sizes. Both labels fit at 320px and wrap with larger text. The laptop landscape slot remains 184px tall |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 05 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both themes with reduced motion, default motion for scrolling tests | AC-01 and AC-02 passed. Wheel and simulated touch worked across the window. All 33 width and height combinations had one scroll surface and no horizontal overflow. Skip link, End key and axe passed at the six review sizes in both themes |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 04 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Dark and light, reduced motion for snapshots | Both palettes matched. All 11 text styles used Inter. Weights 550, 650 and 730 rendered distinctly. Sample buttons, gradients and colors reviewed. Default palette, type, radius and breakpoint probes produced no CSS |
 | 2026-12-24 | Chromium on Windows | 161.0.8219.4 | 03 | 1440 × 900, 1366 × 650, 1024 × 768, 699 × 768, 390 × 844, 320 × 640 | Both theme attributes, unstyled | Scaffold unchanged. No overflow or console errors. Separate default viewport axe scan passed |
@@ -212,6 +215,8 @@ Text that is drafted but not approved. List the file and entry here, and remove 
 ---
 
 ## Notes
+
+- 2026-12-24: Item 06 passed type checking, lint, two unit tests, 11 browser tests and the static build. The Projects anchor worked in both layouts without JavaScript. The same 15 content checks remain open. Real phone verification is scheduled for item 15.
 
 - 2026-12-24: Phase 1 checkpoint. The sample page was removed. The shell shows the drafted name, title and introduction. At 1366 × 650, 184px remained for the landscape after the contact gap, above the 140px requirement. Recheck once the actual buttons and navigation are present. Type checking, lint, two unit tests, six browser tests and the static build passed. The same 15 content checks remain open.
 - 2026-12-24: Phase 0 checkpoint. Type checking, lint, both unit tests, static production build and Playwright with axe passed. Verified the project order against the owner notes. The content check reports exactly 15 pending items (seven image files, seven descriptions and one production URL). The image paths reserve filenames for future use. Use neutral blocks until the files arrive.
